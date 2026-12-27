@@ -79,9 +79,9 @@ if(!posts)posts='[Read the blog]('+blog+'/posts)'
 const lunar=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'UTC'}).formatToParts(now)
 const part=k=>Number(lunar.find(x=>x.type===k)?.value)
 const festive=(part('month')===1&&part('day')<=7)||(part('month')===12&&part('day')>=29)?'Lunar New Year':/^12-2[4-6]/.test(today.slice(5))?'Christmas':today.endsWith('01-01')?'New Year':''
-const colors={0:['344960','876755','ffe0ad'],2:['173660','35699a','9fe9ff'],7:['502e42','945037','ffe2a0'],3:['103747','28616c','b4f8da'],6:['151d44','434886','cfc8ff']}
-const light=[0,2,7][day%3],dark=[3,6][day%2]
-const pick=[0,2,7,3,6].filter(x=>x!==light&&x!==dark).sort(()=>Math.random()-.5)
+const colors={40:['201c49','624b8f','a4e5fa'],43:['193750','565079','ffd69e'],65:['492b4c','92526c','ffd9cb'],0:['344960','876755','ffe0ad'],2:['173660','35699a','9fe9ff'],7:['502e42','945037','ffe2a0'],3:['103747','28616c','b4f8da'],6:['151d44','434886','cfc8ff']}
+const light=[0,2,7,43,65][day%5],dark=[3,6,40][day%3]
+const pick=[0,2,7,3,6,40,43,65].filter(x=>x!==light&&x!==dark).sort((a,b)=>Math.sin(day*31+a*73)-Math.sin(day*31+b*73)).slice(0,3)
 const quotes=['A little motion makes a button feel alive.','Start with one useful button.','Leave room for a little play.','Every quiet detail gets its turn.','A good tool feels familiar on the first click.','Build the tiny thing you wish existed.','The best part of a prototype is pressing play.']
 const quote=quotes[day%quotes.length]
 for(const [mode,id] of [['day',light],['dusk',dark]]){
@@ -101,7 +101,7 @@ const recent=repos.sort((a,b)=>b.pushed_at.localeCompare(a.pushed_at)).slice(0,3
  const projects=['Keyboard-Test','24-hour-clock','Small-fan','Portable-mini-air-conditioner']
  function card(i){
  const repo=projects[i],demo='https://game.anan666.cn/'+repo+'/',title=names[i]
- return `<td align="center" width="50%" valign="top"><h3>${title}</h3><a href="${demo}"><img width="${i<2?96:53}%" src="./demo${i}.webp" alt="${title}"></a><p><a href="${demo}"><b>Try it ↗</b></a>　·　<a href="${base}/${repo}">Source</a></p></td>`
+ return `<td align="center" width="50%" valign="top"><h3>${title}</h3><a href="${demo}"><img width="100%" src="./show${i}.gif" alt="${title}"></a><p><a href="${demo}"><b>Try it ↗</b></a>　·　<a href="${base}/${repo}">Source</a></p></td>`
  }
  const md=`<div align="center">
 
@@ -116,7 +116,9 @@ ${picture('profile/day.svg','profile/dusk.svg','Hi, I’m Anan!')}
 
 ### ✦ About me
 
-I build small web tools and recreate everyday objects in the browser. Try the fan and watch the blades coast to a stop.
+I'm Anan. I like turning a simple question into a page you can play with. Can you check every key on a keyboard? How long should a desk fan take to spin down?
+
+I build many of these experiments in a single HTML file. You can open one, take it apart, and change how it works. I also write about [what I build](https://anan666.cn/posts) and share [illustrations I like](https://anan666.cn/gallery).
 
 Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, PHP, SQLite">
 
@@ -129,7 +131,8 @@ Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, P
 
 [Message Board source](${base}/message-board)　·　**[Browse all repositories →](${base}?tab=repositories)**
 
-### ✦ GitHub activity
+<details>
+<summary><strong>✦ GitHub activity, streaks & milestones</strong></summary>
 
 ${picture('profile/day-stats.svg','profile/dusk-stats.svg','Projects, stars, languages and 30-day contributions')}
 
@@ -141,6 +144,8 @@ ${picture('profile/day-stats.svg','profile/dusk-stats.svg','Projects, stars, lan
 
 ${[repos.length>=10?'🏆 10+ projects':'',stars>=10?'🏆 10+ stars':'',languages.length>=3?'🏆 3+ primary languages':''].filter(Boolean).join('　 · 　')}
 
+</details>
+
 ### ✦ Recently pushed
 
 ${recent}
@@ -151,9 +156,12 @@ ${recent}
 ${posts}
 <!-- posts -->
 
-### ✦ Contribution trail
+<details>
+<summary><strong>✦ Watch the contribution snake</strong></summary>
 
 ${picture('profile/snake.svg','profile/night.svg','Contribution snake')}
+
+</details>
 
 ### ✦ [Gallery ↗](${blog}/gallery)
 
@@ -170,3 +178,4 @@ ${pick.map(id=>`<a href="${blog}/gallery"><img src="./sky${id}.webp" width="32%"
 ${picture('profile/day-wave.svg','profile/dusk-wave.svg','')}
 `
 write('README.md',md)
+
