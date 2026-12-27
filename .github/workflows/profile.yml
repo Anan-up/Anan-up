@@ -19,7 +19,6 @@ jobs:
           sparse-checkout: |
             /tide.mjs
             /README.md
-            /README.zh-CN.md
             /profile/
       - uses: Platane/snk/svg-only@v3
         continue-on-error: true
@@ -28,7 +27,7 @@ jobs:
           outputs: |
             profile/snake.svg?color_snake=%23e59854&color_dots=%23edf2fa,%23cedef6,%2398bde8,%236c96cf,%23405b91
             profile/night.svg?palette=github-dark&color_snake=%23ffc886
-      - name: Build bilingual profile and themes
+      - name: Build English profile and themes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -36,8 +35,8 @@ jobs:
           gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md README.zh-CN.md profile/*.svg
+          git add README.md profile/*.svg
           git diff --cached --quiet && exit 0
-          git commit -m 'Refresh bilingual profile, gallery and activity'
+          git commit -m 'Refresh English profile, gallery and activity'
           git pull --rebase origin main
           git push origin HEAD:main
