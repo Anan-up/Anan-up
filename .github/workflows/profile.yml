@@ -2,7 +2,7 @@ name: Daily profile studio
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/profile.yml']
+    paths: ['.github/workflows/profile.yml', 'tide.mjs']
   schedule:
     - cron: '17 3 * * *'
 permissions:
@@ -16,21 +16,22 @@ jobs:
         with:
           persist-credentials: false
       - uses: Platane/snk/svg-only@v3
+        continue-on-error: true
         with:
           github_user_name: Anan-up
           outputs: |
             profile/snake.svg?color_snake=%23e59854&color_dots=%23edf2fa,%23cedef6,%2398bde8,%236c96cf,%23405b91
             profile/night.svg?palette=github-dark&color_snake=%23ffc886
-      - name: Refresh profile and contribution art
+      - name: Build bilingual profile and themes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node studio.mjs
+          node tide.mjs
           gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md profile/activity.svg profile/snake.svg profile/night.svg
+          git add README.md README.zh-CN.md profile/*.svg
           git diff --cached --quiet && exit 0
-          git commit -m 'Update gallery, blog, stats and contribution art'
+          git commit -m 'Refresh bilingual profile, gallery and activity'
           git pull --rebase origin main
           git push origin HEAD:main
