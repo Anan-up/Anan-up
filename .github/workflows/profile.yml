@@ -1,4 +1,4 @@
-name: Profile snake
+name: Daily profile studio
 on:
   workflow_dispatch:
   push:
@@ -21,15 +21,16 @@ jobs:
           outputs: |
             profile/snake.svg?color_snake=%23e59854&color_dots=%23edf2fa,%23cedef6,%2398bde8,%236c96cf,%23405b91
             profile/night.svg?palette=github-dark&color_snake=%23ffc886
-      - name: Update the two contribution images
+      - name: Refresh profile and contribution art
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          node studio.mjs
           gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add profile/snake.svg profile/night.svg
+          git add README.md profile/activity.svg profile/snake.svg profile/night.svg
           git diff --cached --quiet && exit 0
-          git commit -m 'Refresh contribution art'
+          git commit -m 'Update gallery, blog, stats and contribution art'
           git pull --rebase origin main
           git push origin HEAD:main
