@@ -15,6 +15,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tide.mjs
+            /README.md
+            /README.zh-CN.md
+            /profile/
       - uses: Platane/snk/svg-only@v3
         continue-on-error: true
         with:
