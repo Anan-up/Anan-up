@@ -1,59 +1,48 @@
 <div align="center">
 
-<a href="https://anan666.cn/gallery"><picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./sky6.jpeg">
-  <img width="100%" src="./sky7.png" alt="Anan's gallery · artwork of the day">
-</picture></a>
+**English** · [简体中文](./README.zh-CN.md)
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=23&pause=2200&color=739ACA&center=true&vCenter=true&width=520&height=54&lines=Hi%2C+I%27m+Anan%21;Welcome+to+my+little+web+studio." alt="Hi, I'm Anan!">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./sky3.webp"><img width="100%" src="./sky0.webp" alt="Anan · Gallery"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Hi, I’m Anan!"></picture>
 
-[![Repositories](https://img.shields.io/badge/Repositories-405B91?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Anan-up?tab=repositories)
-[![Blog](https://img.shields.io/badge/Blog-F3D5A4?style=for-the-badge&logo=rss&logoColor=513E32)](https://anan666.cn/posts)
-[![Gallery](https://img.shields.io/badge/Gallery-C9DEF6?style=for-the-badge&logo=googlephotos&logoColor=304B73)](https://anan666.cn/gallery)
-[![Guestbook](https://img.shields.io/badge/Guestbook-607FA4?style=for-the-badge&logo=bookstack&logoColor=white)](https://anan666.cn/guestbook)
+**[Repositories](https://github.com/Anan-up?tab=repositories)　·　[Blog](https://anan666.cn/posts)　·　[Gallery](https://anan666.cn/gallery)　·　[Guestbook](https://anan666.cn/guestbook)**
+
+*Every quiet detail gets its turn.*
 
 </div>
 
 ### ✦ About me
 
-I’m Anan. I build small web tools and recreate everyday objects in the browser. My favorite details are the ones you can feel, like a fan slowing to a stop or a key lighting up as you type.
+I build small web tools and recreate everyday objects in the browser. Try the fan and watch the blades coast to a stop.
 
-### ✦ Tech stack
-
-![HTML, CSS, JavaScript, PHP and SQLite](https://skillicons.dev/icons?i=html,css,js,php,sqlite&theme=light)
-
-### ✦ GitHub activity
-
-<img src="./profile/activity.svg" width="100%" alt="14 projects, 15 stars and 91 contributions in the last 30 days">
-
-<sub>Projects and stars cover original public repositories, excluding this profile. Languages are counted by repository.</sub>
-
-### 🏆 Milestones
-
-![Projects](https://img.shields.io/badge/Projects-14-99CFF2?style=flat-square&labelColor=234264)
-![Stars](https://img.shields.io/badge/Stars-15-F3D5A4?style=flat-square&labelColor=234264)
-![Active days](https://img.shields.io/badge/Active_days-9_of_30-BFD8FF?style=flat-square&labelColor=234264)
-
-🏆 **Project Builder** · 10+ public projects  
-🏆 **Star Collector** · 10+ stars  
-🏆 **Multilingual** · 3+ primary languages
-
-<sub>Personal milestones based on public repository data.</sub>
+Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, PHP, SQLite">
 
 ### ✦ Featured projects
 
 <table>
-<tr>
-<td width="50%" valign="top"><h3><a href="https://github.com/Anan-up/Keyboard-Test">Keyboard Test</a></h3><p>Light up a 108-key layout and measure your actions per minute.</p><code>HTML · JavaScript</code></td>
-<td width="50%" valign="top"><h3><a href="https://github.com/Anan-up/message-board">Message Board</a></h3><p>Host a community board with uploads, likes and moderation.</p><code>PHP · SQLite</code></td>
-</tr>
-<tr>
-<td width="50%" valign="top"><h3><a href="https://github.com/Anan-up/Small-fan">Small Fan</a></h3><p>Try three speeds, turn on oscillation and watch the blades coast to a stop.</p><code>CSS · JavaScript</code></td>
-<td width="50%" valign="top"><h3><a href="https://github.com/Anan-up/Portable-mini-air-conditioner">Mini Air Conditioner</a></h3><p>Switch between heating and cooling with animated airflow and sound.</p><code>HTML · JavaScript</code></td>
-</tr>
+<tr><td align="center" width="50%" valign="top"><h3>Keyboard Test</h3><a href="https://game.anan666.cn/Keyboard-Test/"><img width="96%" src="./demo0.webp" alt="Keyboard Test"></a><p><a href="https://game.anan666.cn/Keyboard-Test/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/Keyboard-Test">Source</a></p></td><td align="center" width="50%" valign="top"><h3>24-Hour Clock</h3><a href="https://game.anan666.cn/24-hour-clock/"><img width="96%" src="./demo1.webp" alt="24-Hour Clock"></a><p><a href="https://game.anan666.cn/24-hour-clock/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/24-hour-clock">Source</a></p></td></tr>
+<tr><td align="center" width="50%" valign="top"><h3>Small Fan</h3><a href="https://game.anan666.cn/Small-fan/"><img width="53%" src="./demo2.webp" alt="Small Fan"></a><p><a href="https://game.anan666.cn/Small-fan/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/Small-fan">Source</a></p></td><td align="center" width="50%" valign="top"><h3>Mini Air Conditioner</h3><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><img width="53%" src="./demo3.webp" alt="Mini Air Conditioner"></a><p><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/Portable-mini-air-conditioner">Source</a></p></td></tr>
 </table>
 
-**[Browse all repositories →](https://github.com/Anan-up?tab=repositories)**
+[Message Board source](https://github.com/Anan-up/message-board)　·　**[Browse all repositories →](https://github.com/Anan-up?tab=repositories)**
+
+### ✦ GitHub activity
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-stats.svg"><img width="100%" src="./profile/day-stats.svg" alt="Projects, stars, languages and 30-day contributions"></picture>
+
+| Days on GitHub | Current streak | Longest streak |
+| :---: | :---: | :---: |
+| **511** | **2** | **5** |
+
+<sub>Joined Aug 3, 2025. Streaks use the public calendar through yesterday plus today if active. Project totals exclude forks and this profile.</sub>
+
+🏆 10+ projects　 · 　🏆 10+ stars　 · 　🏆 3+ primary languages
+
+### ✦ Recently pushed
+
+- 2026-12-27　[Mac-desktop-web](https://github.com/Anan-up/Mac-desktop-web)
+- 2026-12-26　[Portable-mini-air-conditioner](https://github.com/Anan-up/Portable-mini-air-conditioner)
+- 2026-12-26　[Small-fan](https://github.com/Anan-up/Small-fan)
 
 ### ✦ Latest posts
 
@@ -65,23 +54,20 @@ I’m Anan. I build small web tools and recreate everyday objects in the browser
 - `2026-10-11`  [Music Video Test](https://anan666.cn/post/test-mv)
 <!-- posts -->
 
-[Visit the blog →](https://anan666.cn/posts)   ·   [Leave a message →](https://anan666.cn/guestbook)
-
 ### ✦ Contribution trail
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="./profile/night.svg">
-  <img width="100%" src="./profile/snake.svg" alt="A snake tracing my GitHub contributions">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/night.svg"><img width="100%" src="./profile/snake.svg" alt="Contribution snake"></picture>
+
+### ✦ [Gallery ↗](https://anan666.cn/gallery)
 
 <div align="center">
 
-<a href="https://anan666.cn/gallery"><img width="42%" src="./%E8%8A%99%E8%8A%99.png" alt="More from the gallery"></a>
+<a href="https://anan666.cn/gallery"><img src="./sky2.webp" width="32%" alt="Gallery · 2"></a> <a href="https://anan666.cn/gallery"><img src="./sky6.webp" width="32%" alt="Gallery · 6"></a> <a href="https://anan666.cn/gallery"><img src="./sky7.webp" width="32%" alt="Gallery · 7"></a>
 
-**[Explore the gallery](https://anan666.cn/gallery) · [Sign my guestbook](https://anan666.cn/guestbook)**
+**[Sign my guestbook →](https://anan666.cn/guestbook)**
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
 </div>
 
-<img width="100%" alt="" src="https://capsule-render.vercel.app/api?type=waving&color=0:405B91,55:98BDE8,100:F3D5A4&height=82&section=footer">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-wave.svg"><img width="100%" src="./profile/day-wave.svg" alt=""></picture>
