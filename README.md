@@ -1,7 +1,5 @@
 <div align="center">
 
-**English** · [简体中文](./README.zh-CN.md)
-
 <picture><source media="(prefers-color-scheme: dark)" srcset="./sky3.webp"><img width="100%" src="./sky0.webp" alt="Anan · Gallery"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Hi, I’m Anan!"></picture>
 
@@ -62,7 +60,7 @@ Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, P
 
 <div align="center">
 
-<a href="https://anan666.cn/gallery"><img src="./sky2.webp" width="32%" alt="Gallery · 2"></a> <a href="https://anan666.cn/gallery"><img src="./sky7.webp" width="32%" alt="Gallery · 7"></a> <a href="https://anan666.cn/gallery"><img src="./sky6.webp" width="32%" alt="Gallery · 6"></a>
+<a href="https://anan666.cn/gallery"><img src="./sky2.webp" width="32%" alt="Gallery · 2"></a> <a href="https://anan666.cn/gallery"><img src="./sky6.webp" width="32%" alt="Gallery · 6"></a> <a href="https://anan666.cn/gallery"><img src="./sky7.webp" width="32%" alt="Gallery · 7"></a>
 
 **[Sign my guestbook →](https://anan666.cn/guestbook)**
 

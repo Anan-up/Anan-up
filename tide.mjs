@@ -82,7 +82,7 @@ const festive=(part('month')===1&&part('day')<=7)||(part('month')===12&&part('da
 const colors={0:['344960','876755','ffe0ad'],2:['173660','35699a','9fe9ff'],7:['502e42','945037','ffe2a0'],3:['103747','28616c','b4f8da'],6:['151d44','434886','cfc8ff']}
 const light=[0,2,7][day%3],dark=[3,6][day%2]
 const pick=[0,2,7,3,6].filter(x=>x!==light&&x!==dark).sort(()=>Math.random()-.5)
-const quotes=[['A little motion makes a button feel alive.','一点动效，就能让按钮鲜活起来。'],['Start with one useful button.','从一个好用的按钮开始。'],['Leave room for a little play.','给好奇心留点空间。'],['Every quiet detail gets its turn.','小细节也有发光的时候。'],['A good tool feels familiar on the first click.','好工具，第一次点击就能上手。'],['Build the tiny thing you wish existed.','把想要的小工具做出来。'],['The best part of a prototype is pressing play.','做原型最有趣的一刻，是按下运行键。']]
+const quotes=['A little motion makes a button feel alive.','Start with one useful button.','Leave room for a little play.','Every quiet detail gets its turn.','A good tool feels familiar on the first click.','Build the tiny thing you wish existed.','The best part of a prototype is pressing play.']
 const quote=quotes[day%quotes.length]
 for(const [mode,id] of [['day',light],['dusk',dark]]){
  const [a,b,c]=festive==='Christmas'?['0d2835','195344','ffdb97']:festive?['5f1729','a53742','ffdb82']:colors[id]
@@ -97,75 +97,71 @@ function picture(src,night,alt){
  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./${night}"><img width="100%" src="./${src}" alt="${alt}"></picture>`
 }
 const recent=repos.sort((a,b)=>b.pushed_at.localeCompare(a.pushed_at)).slice(0,3).map(r=>'- '+r.pushed_at.slice(0,10)+'　['+r.name+']('+base+'/'+r.name+')').join('\n')
-for(const zh of [false,true]){
- const t=(en,cn)=>zh?cn:en
  const names=['Keyboard Test','24-Hour Clock','Small Fan','Mini Air Conditioner']
  const projects=['Keyboard-Test','24-hour-clock','Small-fan','Portable-mini-air-conditioner']
  function card(i){
- const repo=projects[i],demo='https://game.anan666.cn/'+repo+'/',title=t(names[i],['键盘测试','网页时钟','桌面风扇','便携空调'][i])
- return `<td align="center" width="50%" valign="top"><h3>${title}</h3><a href="${demo}"><img width="${i<2?96:53}%" src="./demo${i}.webp" alt="${title}"></a><p><a href="${demo}"><b>${t('Try it','在线体验')} ↗</b></a>　·　<a href="${base}/${repo}">${t('Source','源码')}</a></p></td>`
+ const repo=projects[i],demo='https://game.anan666.cn/'+repo+'/',title=names[i]
+ return `<td align="center" width="50%" valign="top"><h3>${title}</h3><a href="${demo}"><img width="${i<2?96:53}%" src="./demo${i}.webp" alt="${title}"></a><p><a href="${demo}"><b>Try it ↗</b></a>　·　<a href="${base}/${repo}">Source</a></p></td>`
  }
  const md=`<div align="center">
-
-${zh?'[English]('+base+') · **简体中文**':'**English** · [简体中文](./README.zh-CN.md)'}
 
 ${picture('sky'+light+'.webp','sky'+dark+'.webp','Anan · Gallery')}
 ${picture('profile/day.svg','profile/dusk.svg','Hi, I’m Anan!')}
 
-**[${t('Repositories','全部仓库')}](${base}?tab=repositories)　·　[${t('Blog','博客')}](${blog}/posts)　·　[${t('Gallery','照片墙')}](${blog}/gallery)　·　[${t('Guestbook','留言板')}](${blog}/guestbook)**
+**[Repositories](${base}?tab=repositories)　·　[Blog](${blog}/posts)　·　[Gallery](${blog}/gallery)　·　[Guestbook](${blog}/guestbook)**
 
-*${quote[Number(zh)]}*
+*${quote}*
 
 </div>
 
-### ✦ ${t('About me','关于我')}
+### ✦ About me
 
-${t('I build small web tools and recreate everyday objects in the browser. Try the fan and watch the blades coast to a stop.','我是 Anan，喜欢做轻巧的网页工具，也喜欢把日常物件搬进浏览器。试试关掉小风扇，看扇叶慢慢停下来。')}
+I build small web tools and recreate everyday objects in the browser. Try the fan and watch the blades coast to a stop.
 
-${t('Tech stack','技术栈')}　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, PHP, SQLite">
+Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, PHP, SQLite">
 
-### ✦ ${t('Featured projects','精选项目')}
+### ✦ Featured projects
 
 <table>
 <tr>${card(0)}${card(1)}</tr>
 <tr>${card(2)}${card(3)}</tr>
 </table>
 
-[${t('Message Board source','留言板源码')}](${base}/message-board)　·　**[${t('Browse all repositories','浏览全部仓库')} →](${base}?tab=repositories)**
+[Message Board source](${base}/message-board)　·　**[Browse all repositories →](${base}?tab=repositories)**
 
-### ✦ ${t('GitHub activity','GitHub 活跃度')}
+### ✦ GitHub activity
 
-${picture('profile/day-stats.svg','profile/dusk-stats.svg',t('Projects, stars, languages and 30-day contributions','项目、星标、语言及近三十天贡献'))}
+${picture('profile/day-stats.svg','profile/dusk-stats.svg','Projects, stars, languages and 30-day contributions')}
 
-| ${t('Days on GitHub','加入天数')} | ${t('Current streak','当前连续贡献天数')} | ${t(complete?'Longest streak':'Longest observed streak','最长连续贡献天数')} |
+| Days on GitHub | Current streak | ${complete?'Longest streak':'Longest observed streak'} |
 | :---: | :---: | :---: |
 | **${age}** | **${run}** | **${longest}** |
 
-<sub>${t('Joined Aug 3, 2025. Streaks use the public calendar through yesterday plus today if active. Project totals exclude forks and this profile.','2025 年 8 月 3 日加入。连续天数按公开日历统计至昨日，今天已有贡献时计入今天。项目统计不含复刻仓库及主页。')}</sub>
+<sub>Joined Aug 3, 2025. Streaks use the public calendar through yesterday plus today if active. Project totals exclude forks and this profile.</sub>
 
-${[repos.length>=10?t('🏆 10+ projects','🏆 10+ 个项目'):'',stars>=10?t('🏆 10+ stars','🏆 10+ 颗星'):'',languages.length>=3?t('🏆 3+ primary languages','🏆 3+ 种主要语言'):''].filter(Boolean).join('　 · 　')}
+${[repos.length>=10?'🏆 10+ projects':'',stars>=10?'🏆 10+ stars':'',languages.length>=3?'🏆 3+ primary languages':''].filter(Boolean).join('　 · 　')}
 
-### ✦ ${t('Recently pushed','最近推送')}
+### ✦ Recently pushed
 
 ${recent}
 
-### ✦ ${t('Latest posts','最新文章')}
+### ✦ Latest posts
 
 <!-- posts -->
-${zh?posts.replace('NIT University Life Simulator','NIT 大学生活模拟器').replace('Gomoku','五子棋').replace('Audio Instructions','指令音频').replace('Audio Test','音频测试').replace('Music Video Test','视频测试'):posts}
+${posts}
 <!-- posts -->
 
-### ✦ ${t('Contribution trail','贡献轨迹')}
+### ✦ Contribution trail
 
 ${picture('profile/snake.svg','profile/night.svg','Contribution snake')}
 
-### ✦ [${t('Gallery','照片墙')} ↗](${blog}/gallery)
+### ✦ [Gallery ↗](${blog}/gallery)
 
 <div align="center">
 
 ${pick.map(id=>`<a href="${blog}/gallery"><img src="./sky${id}.webp" width="32%" alt="Gallery · ${id}"></a>`).join(' ')}
 
-**[${t('Sign my guestbook','给我留言')} →](${blog}/guestbook)**
+**[Sign my guestbook →](${blog}/guestbook)**
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
@@ -173,8 +169,4 @@ ${pick.map(id=>`<a href="${blog}/gallery"><img src="./sky${id}.webp" width="32%"
 
 ${picture('profile/day-wave.svg','profile/dusk-wave.svg','')}
 `
- write(zh?'README.zh-CN.md':'README.md',md)
-}
-
-
-
+write('README.md',md)
