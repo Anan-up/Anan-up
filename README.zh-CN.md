@@ -62,7 +62,7 @@
 
 <div align="center">
 
-<a href="https://anan666.cn/gallery"><img src="./sky2.webp" width="32%" alt="Gallery · 2"></a> <a href="https://anan666.cn/gallery"><img src="./sky6.webp" width="32%" alt="Gallery · 6"></a> <a href="https://anan666.cn/gallery"><img src="./sky7.webp" width="32%" alt="Gallery · 7"></a>
+<a href="https://anan666.cn/gallery"><img src="./sky2.webp" width="32%" alt="Gallery · 2"></a> <a href="https://anan666.cn/gallery"><img src="./sky7.webp" width="32%" alt="Gallery · 7"></a> <a href="https://anan666.cn/gallery"><img src="./sky6.webp" width="32%" alt="Gallery · 6"></a>
 
 **[给我留言 →](https://anan666.cn/guestbook)**
 
