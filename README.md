@@ -1,11 +1,11 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./sky3.webp"><img width="100%" src="./sky65.webp" alt="Anan · Gallery"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./sky6.webp"><img width="100%" src="./sky0.webp" alt="Anan · Gallery"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Hi, I’m Anan!"></picture>
 
 **[Repositories](https://github.com/Anan-up?tab=repositories)　·　[Blog](https://anan666.cn/posts)　·　[Gallery](https://anan666.cn/gallery)　·　[Guestbook](https://anan666.cn/guestbook)**
 
-*Every quiet detail gets its turn.*
+*A good tool feels familiar on the first click.*
 
 </div>
 
@@ -33,7 +33,7 @@ Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, P
 
 | Days on GitHub | Current streak | Longest streak |
 | :---: | :---: | :---: |
-| **511** | **2** | **5** |
+| **512** | **3** | **5** |
 
 <sub>Joined Aug 3, 2025. Streaks use the public calendar through yesterday plus today if active. Project totals exclude forks and this profile.</sub>
 
@@ -68,7 +68,7 @@ Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, P
 
 <div align="center">
 
-<a href="https://anan666.cn/gallery"><img src="./sky43.webp" width="32%" alt="Gallery · 43"></a> <a href="https://anan666.cn/gallery"><img src="./sky6.webp" width="32%" alt="Gallery · 6"></a> <a href="https://anan666.cn/gallery"><img src="./sky40.webp" width="32%" alt="Gallery · 40"></a>
+<a href="https://anan666.cn/gallery"><img src="./sky43.webp" width="32%" alt="Gallery · 43"></a> <a href="https://anan666.cn/gallery"><img src="./sky40.webp" width="32%" alt="Gallery · 40"></a> <a href="https://anan666.cn/gallery"><img src="./sky3.webp" width="32%" alt="Gallery · 3"></a>
 
 **[Sign my guestbook →](https://anan666.cn/guestbook)**
 
