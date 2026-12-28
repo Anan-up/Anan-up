@@ -1,35 +1,41 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./sky6.webp"><img width="100%" src="./sky0.webp" alt="Anan · Gallery"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Hi, I’m Anan!"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan · Tiny tools and playful web experiments"></picture>
 
-**[Repositories](https://github.com/Anan-up?tab=repositories)　·　[Blog](https://anan666.cn/posts)　·　[Gallery](https://anan666.cn/gallery)　·　[Guestbook](https://anan666.cn/guestbook)**
-
-*A good tool feels familiar on the first click.*
+**[Repositories](https://github.com/Anan-up?tab=repositories) · [Blog](https://anan666.cn/posts) · [Gallery](https://anan666.cn/gallery) · [Guestbook](https://anan666.cn/guestbook)**
 
 </div>
 
-### ✦ About me
+### Hi, I'm Anan.
 
-I'm Anan. I like turning a simple question into a page you can play with. Can you check every key on a keyboard? How long should a desk fan take to spin down?
+I turn everyday objects into things you can play with in a browser. My [desk fan](https://game.anan666.cn/Small-fan/) has three speeds, a moving head and just enough inertia to keep spinning after you switch it off.
 
-I build many of these experiments in a single HTML file. You can open one, take it apart, and change how it works. I also write about [what I build](https://anan666.cn/posts) and share [illustrations I like](https://anan666.cn/gallery).
+Many of my projects fit in one HTML file. Open one, change a few lines and see what happens.
 
-Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, PHP, SQLite">
+<img src="./assets/toolbox.svg" width="210" alt="HTML, CSS, JavaScript, PHP, SQLite">
 
-### ✦ Featured projects
+### Featured projects
 
 <table>
-<tr><td align="center" width="50%" valign="top"><h3>Keyboard Test</h3><a href="https://game.anan666.cn/Keyboard-Test/"><img width="100%" src="./show0.gif" alt="Keyboard Test"></a><p><a href="https://game.anan666.cn/Keyboard-Test/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/Keyboard-Test">Source</a></p></td><td align="center" width="50%" valign="top"><h3>24-Hour Clock</h3><a href="https://game.anan666.cn/24-hour-clock/"><img width="100%" src="./show1.gif" alt="24-Hour Clock"></a><p><a href="https://game.anan666.cn/24-hour-clock/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/24-hour-clock">Source</a></p></td></tr>
-<tr><td align="center" width="50%" valign="top"><h3>Small Fan</h3><a href="https://game.anan666.cn/Small-fan/"><img width="100%" src="./show2.gif" alt="Small Fan"></a><p><a href="https://game.anan666.cn/Small-fan/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/Small-fan">Source</a></p></td><td align="center" width="50%" valign="top"><h3>Mini Air Conditioner</h3><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><img width="100%" src="./show3.gif" alt="Mini Air Conditioner"></a><p><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><b>Try it ↗</b></a>　·　<a href="https://github.com/Anan-up/Portable-mini-air-conditioner">Source</a></p></td></tr>
+<tr><td width="46%"><a href="https://game.anan666.cn/Keyboard-Test/"><img width="100%" src="./assets/demos/show0.gif" alt="Keyboard Test demo"></a></td><td width="54%"><b>Keyboard Test</b><br><sub>Keyboard events</sub><p>Test each key and track your typing speed.</p><a href="https://game.anan666.cn/Keyboard-Test/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Keyboard-Test">Code</a></td></tr>
+<tr><td width="46%"><a href="https://game.anan666.cn/24-hour-clock/"><img width="100%" src="./assets/demos/show1.gif" alt="24-Hour Clock demo"></a></td><td width="54%"><b>24-Hour Clock</b><br><sub>Date API</sub><p>Switch between 12 and 24 hours.</p><a href="https://game.anan666.cn/24-hour-clock/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/24-hour-clock">Code</a></td></tr>
+<tr><td width="46%"><a href="https://game.anan666.cn/Small-fan/"><img width="100%" src="./assets/demos/show2.gif" alt="Small Fan demo"></a></td><td width="54%"><b>Small Fan</b><br><sub>JavaScript motion</sub><p>Pick a speed and let the blades coast to a stop.</p><a href="https://game.anan666.cn/Small-fan/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Small-fan">Code</a></td></tr>
+<tr><td width="46%"><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><img width="100%" src="./assets/demos/show3.gif" alt="Mini Air Conditioner demo"></a></td><td width="54%"><b>Mini Air Conditioner</b><br><sub>Web Audio</sub><p>Set the temperature and follow the airflow.</p><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Portable-mini-air-conditioner">Code</a></td></tr>
 </table>
 
 [Message Board source](https://github.com/Anan-up/message-board)　·　**[Browse all repositories →](https://github.com/Anan-up?tab=repositories)**
 
 <details>
-<summary><strong>✦ GitHub activity, streaks & milestones</strong></summary>
+<summary><strong>✦ GitHub activity & annual report</strong></summary>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-stats.svg"><img width="100%" src="./profile/day-stats.svg" alt="Projects, stars, languages and 30-day contributions"></picture>
+
+#### Year in review
+
+| Year | Contributions | Active days | Best day (MM-DD) |
+| --- | ---: | ---: | --- |
+| 2026 YTD | 412 | 27 | 08-25 · 47 |
+| 2025 | 1 | 1 | 08-03 · 1 |
 
 | Days on GitHub | Current streak | Longest streak |
 | :---: | :---: | :---: |
@@ -68,7 +74,9 @@ Tech stack　 <img src="./toolbox.svg" width="244" alt="HTML, CSS, JavaScript, P
 
 <div align="center">
 
-<a href="https://anan666.cn/gallery"><img src="./sky43.webp" width="32%" alt="Gallery · 43"></a> <a href="https://anan666.cn/gallery"><img src="./sky40.webp" width="32%" alt="Gallery · 40"></a> <a href="https://anan666.cn/gallery"><img src="./sky3.webp" width="32%" alt="Gallery · 3"></a>
+<a href="https://anan666.cn/gallery"><img src="./assets/gallery/sky43.webp" width="32%" alt="Gallery · 43"></a> <a href="https://anan666.cn/gallery"><img src="./assets/gallery/sky40.webp" width="32%" alt="Gallery · 40"></a> <a href="https://anan666.cn/gallery"><img src="./assets/gallery/sky3.webp" width="32%" alt="Gallery · 3"></a>
+
+*A good tool feels familiar on the first click.*
 
 **[Sign my guestbook →](https://anan666.cn/guestbook)**
 
