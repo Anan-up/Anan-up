@@ -32,10 +32,8 @@ Many of my projects fit in one HTML file. Open one, change a few lines and see w
 
 #### Year in review
 
-| Year | Contributions | Active days | Best day (MM-DD) |
-| --- | ---: | ---: | --- |
-| 2026 YTD | 413 | 27 | 08-25 · 47 |
-| 2025 | 1 | 1 | 08-03 · 1 |
+- **2026 YTD** · 414 contributions across 27 active days. Peak on Aug 25 (47).
+- **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
 | :---: | :---: | :---: |
