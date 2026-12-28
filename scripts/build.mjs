@@ -79,9 +79,69 @@ if(!posts)posts='[Read the blog]('+blog+'/posts)'
 const lunar=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'UTC'}).formatToParts(now)
 const part=k=>Number(lunar.find(x=>x.type===k)?.value)
 const festive=(part('month')===1&&part('day')<=7)||(part('month')===12&&part('day')>=29)?'Lunar New Year':/^12-2[4-6]/.test(today.slice(5))?'Christmas':today.endsWith('01-01')?'New Year':''
-const colors={40:['142844','385e91','ffd3dc'],43:['193750','565079','ffd69e'],65:['492b4c','92526c','ffd9cb'],0:['344960','876755','ffe0ad'],2:['173660','35699a','9fe9ff'],7:['502e42','945037','ffe2a0'],3:['103747','28616c','b4f8da'],6:['151d44','434886','cfc8ff']}
-const light=[0,2,7,43,65][day%5],dark=[3,6,40][day%3]
-const pick=[0,2,7,3,6,40,43,65].filter(x=>x!==light&&x!==dark).sort((a,b)=>Math.sin(day*31+a*73)-Math.sin(day*31+b*73)).slice(0,3)
+const colors={"0":["243248","596c7d","dee2de"],"2":["203855","4e799f","d5eefb"],"3":["17314c","386988","c1e0e7"],"6":["1b3251","436994","cbe0f1"],"7":["242e3f","596065","ded8c8"],"40":["112a4b","2a5686","b5d0e5"],"43":["0d2547","1e487b","aac3dc"],"65":["242d48","5a5f7d","dfd7dd"]}
+import {execFileSync} from 'node:child_process'
+const artDay=Math.floor((now.getTime()+8*3600000)/86400000)
+const hour=(now.getUTCHours()+8)%24
+const dayTime=hour>=6&&hour<18
+const greeting=dayTime?'Good day':'Good evening'
+const light=[0,2,7,43,65][artDay%5],dark=[3,6,40][artDay%3]
+const pick=[0,2,7,3,6,40,43,65].filter(x=>x!==light&&x!==dark).sort((a,b)=>Math.sin(artDay*31+a*73)-Math.sin(artDay*31+b*73)).slice(0,4)
+function palette(id){
+ const path='assets/gallery/sky'+id+'.webp'
+ let pixels
+ try{
+   pixels=execFileSync('python3',['-c','import sys; from PIL import Image; sys.stdout.buffer.write(Image.open(sys.argv[1]).convert("RGB").resize((36,24)).tobytes())',path],{timeout:4500,stdio:['ignore','pipe','ignore']})
+ }catch{
+   try{pixels=execFileSync('convert',[path,'-resize','36x24!','-depth','8','rgb:-'],{timeout:4500,stdio:['ignore','pipe','ignore']})}
+   catch{return colors[id]}
+ }
+ const groups=new Map()
+ for(let i=0;i<pixels.length-2;i+=3){
+   const v=[...pixels.subarray(i,i+3)],hi=Math.max(...v),lo=Math.min(...v)
+   if(hi<75||hi-lo<18)continue
+   const key=v.map(n=>n>>5).join('')
+   const t=groups.get(key)||[0,0,0,0]
+   v.forEach((n,k)=>t[k]+=n);t[3]++;groups.set(key,t)
+ }
+ const score=t=>Math.sqrt(t[3])*(Math.max(...t.slice(0,3))-Math.min(...t.slice(0,3)))/t[3]
+ const top=[...groups.values()].sort((a,b)=>score(b)-score(a))[0]
+ if(!top)return colors[id]
+ const mix=(base,f)=>base.map((n,k)=>Math.round(n*(1-f)+f*top[k]/top[3]).toString(16).padStart(2,'0')).join('')
+ return [mix([8,30,59],.14),mix([23,69,111],.36),mix([230,250,255],.32)]
+}
+const groups=[
+ ['Tools',['Keyboard-Test','Lan-Drop','screencast-lite','Image-Viewer','Minimal-Player','24-hour-clock','message-board']],
+ ['Games',['Gomoku','NIT-University-Life-Simulator']],
+ ['Creative',['Small-fan','Portable-mini-air-conditioner','Minimalist-Drawing-Board','Mac-desktop-web','Windows-Blue-Screen-Update-Webpage']]
+]
+const grouped=new Set(groups.flatMap(g=>g[1]))
+const other=repos.filter(r=>!grouped.has(r.name)).map(r=>r.name)
+if(other.length)groups.push(['More',other])
+const pretty={'24-hour-clock':'24-Hour Clock','Mac-desktop-web':'Mac Desktop','message-board':'Message Board','Portable-mini-air-conditioner':'Mini AC','Small-fan':'Desk Fan','NIT-University-Life-Simulator':'NIT Life','Minimalist-Drawing-Board':'Drawing Board','Windows-Blue-Screen-Update-Webpage':'Windows Simulator','screencast-lite':'Screencast Lite'}
+const catalog=groups.map(([group,items])=>{
+ const links=items.filter(n=>repos.some(r=>r.name===n)).map(n=>'['+(pretty[n]||n.replaceAll('-',' '))+']('+base+'/'+n+')')
+ return '**'+group+'  ·  '+links.length+'**  \n'+links.join(' · ')
+}).join('\n\n')
+const data={}
+let sampled=0
+for(const repo of repos){
+ try{
+ const response=await(await get(repo.languages_url,{headers})).json()
+ for(const lang of Object.keys(response))data[lang]=(data[lang]||0)+1
+ sampled++
+ }catch{console.warn('Skipped language data for',repo.name)}
+}
+const dimensions=Object.entries(data).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,6)
+const round=n=>Math.round(n*10)/10
+const textAt=(x,y,value,size=22,color='#ecf8ff',anchor='middle',weight=600)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${weight}">${value}</text>`
+const defs=`<defs><linearGradient id="ocean" x2="1" y2="1"><stop stop-color="#081c38"/><stop offset=".6" stop-color="#153f62"/><stop offset="1" stop-color="#135771"/></linearGradient><linearGradient id="gem" x2=".6" y2="1"><stop stop-color="#f9fdff"/><stop offset=".55" stop-color="#6ce5ff"/><stop offset="1" stop-color="#287abf"/></linearGradient></defs>`
+function panel(name,w,h,body){
+ write('profile/'+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}">${defs}<rect width="${w}" height="${h}" rx="24" fill="url(#ocean)"/><rect x="7" y="7" width="${w-14}" height="${h-14}" rx="19" fill="none" stroke="#8edaff" stroke-opacity=".3"/>${body}</svg>`)
+}
+const bubbles=(count,w,h)=>Array.from({length:count},(_,i)=>`<g transform="translate(${(i*131+11)%w} ${(i*59+28)%h})"><g opacity=".5"><circle r="${4+i%7}" stroke="white" stroke-width="1.5" fill="#70ddff" fill-opacity=".13"/><circle cx="-2" cy="-2" r="1.4" fill="white"/><animateTransform attributeName="transform" type="translate" from="0 45" to="8 -84" dur="${6+i%6}s" begin="-${i*2.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.75;.5;0" dur="${6+i%6}s" begin="-${i*2.3}s" repeatCount="indefinite"/></g></g>`).join('')
+const ripples=(x,y)=>[0,2,4].map(i=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="2" fill="none" stroke="#aeeeff" stroke-width="1.5"><animate attributeName="rx" values="5;110" dur="6s" begin="-${i}s" repeatCount="indefinite"/><animate attributeName="ry" values="1;14" dur="6s" begin="-${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="6s" begin="-${i}s" repeatCount="indefinite"/></ellipse>`).join('')
+
 const quotes=['A little motion makes a button feel alive.','Start with one useful button.','Leave room for a little play.','Every quiet detail gets its turn.','A good tool feels familiar on the first click.','Build the tiny thing you wish existed.','The best part of a prototype is pressing play.']
 const quote=quotes[day%quotes.length]
 const season=Math.floor(((now.getUTCMonth()+1)%12)/3)
@@ -101,12 +161,55 @@ const report=y=>{
 }
 const years=Array.from({length:year-2024},(_,i)=>report(year-i)).filter(Boolean).join('\n')
 
+const gold='#ffdb96',ice='#a0eaff'
+const rings=[60,76,86].map((r,i)=>`<circle cx="120" cy="116" r="${r}" fill="none" stroke="${i===1?gold:ice}" stroke-dasharray="${i===0?'1 0':i===1?'4 11':'60 30'}" opacity=".65"><animateTransform attributeName="transform" type="rotate" from="0 120 116" to="${i===1?-360:360} 120 116" dur="${36+i*20}s" repeatCount="indefinite"/></circle>`).join('')
+panel('passport',800,235,`${rings}<g transform="translate(70 63)">${mark}</g>${ripples(120,190)}
+${textAt(238,52,'ANAN   /   WEB MAKER',21,gold,'start')}${textAt(236,107,greeting+', traveler!',40,'white','start')}
+${textAt(238,148,'Class  ·  Builder      Element  ·  Water',23,ice,'start')}
+${textAt(238,191,'Joined Aug 2025    /    '+(dayTime?'Day':'Night')+' shift · UTC+8',20,'#e4f3ff','start',400)}
+<path d="M735 38l9 15-9 15-9-15Z" fill="url(#gem)"/>${bubbles(3,80,40)}`)
+if(dimensions.length>=3){
+ const pos=(i,r)=>[round(320+Math.sin(i*2*Math.PI/dimensions.length)*r),round(231-Math.cos(i*2*Math.PI/dimensions.length)*r)]
+ const coords=f=>dimensions.map((d,i)=>pos(i,f(d)).join(',')).join(' ')
+ let graph=[.25,.5,.75,1].map(n=>`<polygon points="${coords(()=>135*n)}" fill="none" stroke="#7cc9ec" opacity=".37"/>`).join('')
+ graph+=dimensions.map((d,i)=>`<path d="M320 231L${pos(i,135)}" stroke="#9adaff" opacity=".35"/>`).join('')
+ graph+=`<polygon points="${coords(d=>135*d[1]/sampled)}" stroke="#99f3ff" stroke-width="3" fill="#6adfff" fill-opacity=".36"/>`
+ dimensions.forEach(([lang,count],i)=>{
+ const [x,y]=pos(i,135*count/sampled),[lx,ly]=pos(i,173)
+ graph+=`<circle cx="${x}" cy="${y}" r="5" fill="${gold}"/>`+textAt(lx,ly+6,escape(lang)+' · '+count,21)
+ })
+ panel('radar',640,470,graph+textAt(320,448,'REPOSITORIES BY LANGUAGE   /   '+sampled+' SAMPLED',16,ice))
+}
+const radar=dimensions.length>=3?'<img width="100%" src="./profile/radar.svg" alt="Repository counts by language">\n\n'+dimensions.map(([l,n])=>l+' '+n).join(' · ')+'  \nA repository may use more than one language.':'Language coverage is temporarily unavailable.'
+const badges=[[repos.length,'Projects','M0 -19v38M-19 0h38M-13 -13l26 26M13 -13l-26 26'],[stars,'Stars','M0 -24L6 -7L23 -7L10 4L14 21L0 11L-14 21L-10 4L-23 -7L-6 -7Z'],[longest,'Streak days','M-14 -5L0 -23L14 -5L0 21Z']]
+panel('badges',780,218,badges.map(([n,name,path],i)=>`<g transform="translate(${130+260*i} 71)">
+ <path d="M-26 18L-37 59L0 45L37 59L26 18" fill="#2d75ad"/>
+ <path d="M0 -51L44 -25V25L0 51L-44 25V-25Z" fill="url(#gem)" stroke="${gold}" stroke-width="2"/>
+ <path d="M0 -51V51L-44 25V-25Z" fill="#0667a5" opacity=".38"/>
+ <path d="M0 -38L33 -19V19L0 38L-33 19V-19Z" fill="#0c3358"/>
+ <path d="${path}" stroke="${gold}" fill="${i?gold:'none'}" stroke-width="3"/>
+ ${textAt(0,94,n,33,'#fff')}${textAt(0,122,name,21,ice)}</g>`).join(''))
+function thumbnail(n){
+ const path='assets/gallery/sky'+n+'.webp'
+ try{return execFileSync('python3',['-c','import sys; from PIL import Image; im=Image.open(sys.argv[1]); im.thumbnail((560,360)); im.save(sys.stdout.buffer,"WEBP",quality=82)',path],{timeout:5000,stdio:['ignore','pipe','ignore']}).toString('base64')}
+ catch{return fs.readFileSync(path).toString('base64')}
+}
+const reel=pick.map((n,i)=>`<image x="${i*320}" y="0" width="310" height="180" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,${thumbnail(n)}"/>`).join('')
+write('profile/reel.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 950 180"><defs><g id="strip">${reel}</g><clipPath id="mask"><rect width="950" height="180" rx="18"/></clipPath></defs><g clip-path="url(#mask)"><g><use xlink:href="#strip"/><use xlink:href="#strip" x="1280"/><animateTransform attributeName="transform" type="translate" values="0 0;-1280 0" dur="52s" repeatCount="indefinite"/></g></g></svg>`)
+panel('guestbook',800,132,`${bubbles(5,780,120)}<g transform="translate(39 37)" stroke="${gold}" stroke-width="4" fill="none"><rect width="82" height="56" rx="6"/><path d="M2 4l39 29L80 4M3 52l26-26M79 52L53 26"/></g>
+ ${textAt(158,60,'Sign my guestbook',34,'white','start')}${textAt(159,94,'What should I build next?',22,ice,'start',400)}
+ <path d="M705 66h48m-20-20 20 20-20 20" stroke="${gold}" stroke-width="4" fill="none" stroke-linecap="round"/>`)
+const sprite=['..........b....b.','..........bb..bb.','b.........bbbbbb.','bb.......bwwwwwwb','.b.......bwbwwbwb','.bbbbbbbbbwwppwwb','..bwwwwwbbbbbbbb.','..bwwwwwwwccccb..','..bwwwwwwwwwwb...','..bbbbbbbbbbbb...']
+const cat=sprite.map((row,y)=>[...row].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1" height="1" fill="${({b:'#173655',w:'#f7fcff',p:'#ff91a6',c:'#4ec7ed'})[c]}"/>`).join('')).join('')
+const paws=[3,6,10,13].map((x,i)=>`<path fill="#173655" d="M${x} 10h2v2h-2Z"><animateTransform attributeName="transform" type="translate" values="-1 0;0 -1;1 0;0 0" calcMode="discrete" begin="${i%2?'-.3s':'0s'}" dur=".6s" repeatCount="indefinite"/></path>`).join('')
+write('profile/shore.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 76"><path fill="#70cff3" opacity=".4" d="M0 63Q100 48 200 63T400 63T600 63T800 63V76H0Z"/><path stroke="#67ccef" d="M0 61H800"/><g><animateTransform attributeName="transform" type="translate" values="6 12;726 12;726 12;6 12;6 12" keyTimes="0;.48;.5;.98;1" dur="28s" repeatCount="indefinite"/><g transform="scale(4)" shape-rendering="crispEdges"><g><animateTransform attributeName="transform" type="translate" values="0 0;17 0;0 0" calcMode="discrete" keyTimes="0;.49;.99" dur="28s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1" calcMode="discrete" keyTimes="0;.49;.99" dur="28s" repeatCount="indefinite"/>${cat}${paws}</g></g></g></g></svg>`)
+
 for(const [mode,id] of [['day',light],['dusk',dark]]){
- const [a,b,c]=festive==='Christmas'?['0d2835','195344','ffdb97']:festive?['5f1729','a53742','ffdb82']:colors[id]
+ const [a,b,c]=festive==='Christmas'?['0d2835','195344','ffdb97']:festive?['5f1729','a53742','ffdb82']:palette(id)
  const stars=Array.from({length:16},(_,i)=>`<g transform="translate(${(i*137+17)%870} ${10+(i*53)%103})"><path fill="#${c}" d="M0 -5 Q0 0 4 0 Q0 0 0 5 Q0 0 -4 0 Q0 0 0 -5"><animate attributeName="opacity" values=".15;1;.15" dur="${3+i%4}s" begin="-${i*.6}s" repeatCount="indefinite"/></path><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;3 -7;0 0" dur="${5+i%6}s" repeatCount="indefinite"/></g>`).join('')
  const waves=[85,96,106].map((y,i)=>`<path fill="#${c}" opacity=".${i+1}" d="M0 ${y} q110 -22 220 0 t220 0 220 0 220 0 220 0 220 0 v70 H0Z"><animateTransform attributeName="transform" type="translate" from="-440 0" to="0 0" dur="${13+i*6}s" repeatCount="indefinite"/></path>`).join('')
  const art=fs.readFileSync('assets/gallery/sky'+id+'.webp').toString('base64')
- const hue=festive?c:accent
+ const hue=season===0?c:accent
  const flecks=Array.from({length:23},(_,i)=>{
  const x=(i*113+31)%950,y=(i*197+12)%320
  const dot=[`<path d="M-4 0H4M0 -4V4M-3 -3L3 3M-3 3L3 -3" stroke="white"/>`,`<path d="M0 0Q-9 -7 1 -12Q10 -7 0 0Z" fill="#ffcedd"/>`,`<circle r="5" stroke="#c0fcff" fill="none" stroke-width="1.5"/>`,`<path d="M0 0Q-4 -9 9 -10Q12 0 0 0Z" fill="#ffbe71"/>`][season]
@@ -117,7 +220,7 @@ for(const [mode,id] of [['day',light],['dusk',dark]]){
  <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#${a}" stop-opacity="0"/><stop offset=".5" stop-color="#${a}" stop-opacity=".05"/><stop offset=".84" stop-color="#081d34" stop-opacity=".91"/><stop offset="1" stop-color="#07192d"/></linearGradient>
  <linearGradient id="glint"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
  <g clip-path="url(#rim)"><rect width="960" height="500" fill="#${a}"/><image width="960" height="500" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,${art}"/>
- <rect width="960" height="500" fill="url(#veil)"/>${flecks}
+ <rect width="960" height="500" fill="url(#veil)"/>${flecks}${bubbles(14,960,340)}${ripples(730,457)}
  <g transform="translate(60 294)">${stars}</g>
  <g transform="translate(42 333) scale(.94)">${mark}</g>
  <g font-family="Verdana,Arial,sans-serif"><text x="156" y="394" fill="white" font-size="69" font-weight="bold" letter-spacing="-3">Anan</text>
@@ -150,7 +253,7 @@ ${picture('profile/day.svg','profile/dusk.svg','Anan · Tiny tools and playful w
 
 </div>
 
-### Hi, I'm Anan.
+<img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · ${greeting}, traveler!">
 
 I turn everyday objects into things you can play with in a browser. My [desk fan](https://game.anan666.cn/Small-fan/) has three speeds, a moving head and just enough inertia to keep spinning after you switch it off.
 
@@ -164,12 +267,22 @@ Many of my projects fit in one HTML file. Open one, change a few lines and see w
 ${projects.map((_,i)=>card(i)).join('\n')}
 </table>
 
-[Message Board source](${base}/message-board)　·　**[Browse all repositories →](${base}?tab=repositories)**
+### Project map
+
+${catalog}
+
+**[Browse all repositories →](${base}?tab=repositories)**
+
+<img width="100%" src="./profile/badges.svg" alt="Personal milestones · ${repos.length} projects · ${stars} stars · ${longest} streak days">
 
 <details>
-<summary><strong>✦ GitHub activity & annual report</strong></summary>
+<summary><strong>✦ GitHub activity, language radar & annual report</strong></summary>
 
 ${picture('profile/day-stats.svg','profile/dusk-stats.svg','Projects, stars, languages and 30-day contributions')}
+
+#### Language radar
+
+${radar}
 
 #### Year in review
 
@@ -181,7 +294,6 @@ ${years}
 
 <sub>Joined Aug 3, 2025. Streaks use the public calendar through yesterday plus today if active. Project totals exclude forks and this profile.</sub>
 
-${[repos.length>=10?'🏆 10+ projects':'',stars>=10?'🏆 10+ stars':'',languages.length>=3?'🏆 3+ primary languages':''].filter(Boolean).join('　 · 　')}
 
 </details>
 
@@ -206,15 +318,17 @@ ${picture('profile/snake.svg','profile/night.svg','Contribution snake')}
 
 <div align="center">
 
-${pick.map(id=>`<a href="${blog}/gallery"><img src="./assets/gallery/sky${id}.webp" width="32%" alt="Gallery · ${id}"></a>`).join(' ')}
+<a href="${blog}/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
 
 *${quote}*
 
-**[Sign my guestbook →](${blog}/guestbook)**
+<a href="${blog}/guestbook"><img width="100%" alt="Sign my guestbook" src="./profile/guestbook.svg"></a>
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
 </div>
+
+<img width="100%" src="./profile/shore.svg" alt="Pixel cat walking along the shore">
 
 ${picture('profile/day-wave.svg','profile/dusk-wave.svg','')}
 `
