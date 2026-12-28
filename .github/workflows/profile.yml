@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths: ['.github/workflows/profile.yml', 'scripts/build.mjs', 'assets/gallery/**']
   schedule:
-    - cron: '17 3 * * *'
+    - cron: '17 10,22 * * *'
 concurrency:
   group: profile-refresh
   cancel-in-progress: false
