@@ -6,7 +6,7 @@
 
 </div>
 
-### Hi, I'm Anan.
+<img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good day, traveler!">
 
 I turn everyday objects into things you can play with in a browser. My [desk fan](https://game.anan666.cn/Small-fan/) has three speeds, a moving head and just enough inertia to keep spinning after you switch it off.
 
@@ -23,16 +23,36 @@ Many of my projects fit in one HTML file. Open one, change a few lines and see w
 <tr><td width="46%"><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><img width="100%" src="./assets/demos/show3.gif" alt="Mini Air Conditioner demo"></a></td><td width="54%"><b>Mini Air Conditioner</b><br><sub>Web Audio</sub><p>Set the temperature and follow the airflow.</p><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Portable-mini-air-conditioner">Code</a></td></tr>
 </table>
 
-[Message Board source](https://github.com/Anan-up/message-board)　·　**[Browse all repositories →](https://github.com/Anan-up?tab=repositories)**
+### Project map
+
+**Tools  ·  7**  
+[Keyboard Test](https://github.com/Anan-up/Keyboard-Test) · [Lan Drop](https://github.com/Anan-up/Lan-Drop) · [Screencast Lite](https://github.com/Anan-up/screencast-lite) · [Image Viewer](https://github.com/Anan-up/Image-Viewer) · [Minimal Player](https://github.com/Anan-up/Minimal-Player) · [24-Hour Clock](https://github.com/Anan-up/24-hour-clock) · [Message Board](https://github.com/Anan-up/message-board)
+
+**Games  ·  2**  
+[Gomoku](https://github.com/Anan-up/Gomoku) · [NIT Life](https://github.com/Anan-up/NIT-University-Life-Simulator)
+
+**Creative  ·  5**  
+[Desk Fan](https://github.com/Anan-up/Small-fan) · [Mini AC](https://github.com/Anan-up/Portable-mini-air-conditioner) · [Drawing Board](https://github.com/Anan-up/Minimalist-Drawing-Board) · [Mac Desktop](https://github.com/Anan-up/Mac-desktop-web) · [Windows Simulator](https://github.com/Anan-up/Windows-Blue-Screen-Update-Webpage)
+
+**[Browse all repositories →](https://github.com/Anan-up?tab=repositories)**
+
+<img width="100%" src="./profile/badges.svg" alt="Personal milestones · 14 projects · 15 stars · 5 streak days">
 
 <details>
-<summary><strong>✦ GitHub activity & annual report</strong></summary>
+<summary><strong>✦ GitHub activity, language radar & annual report</strong></summary>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-stats.svg"><img width="100%" src="./profile/day-stats.svg" alt="Projects, stars, languages and 30-day contributions"></picture>
 
+#### Language radar
+
+<img width="100%" src="./profile/radar.svg" alt="Repository counts by language">
+
+HTML 13 · CSS 4 · JavaScript 4 · PHP 1 · Python 1 · Shell 1  
+A repository may use more than one language.
+
 #### Year in review
 
-- **2026 YTD** · 414 contributions across 27 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 415 contributions across 27 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
@@ -41,7 +61,6 @@ Many of my projects fit in one HTML file. Open one, change a few lines and see w
 
 <sub>Joined Aug 3, 2025. Streaks use the public calendar through yesterday plus today if active. Project totals exclude forks and this profile.</sub>
 
-🏆 10+ projects　 · 　🏆 10+ stars　 · 　🏆 3+ primary languages
 
 </details>
 
@@ -72,14 +91,16 @@ Many of my projects fit in one HTML file. Open one, change a few lines and see w
 
 <div align="center">
 
-<a href="https://anan666.cn/gallery"><img src="./assets/gallery/sky43.webp" width="32%" alt="Gallery · 43"></a> <a href="https://anan666.cn/gallery"><img src="./assets/gallery/sky40.webp" width="32%" alt="Gallery · 40"></a> <a href="https://anan666.cn/gallery"><img src="./assets/gallery/sky3.webp" width="32%" alt="Gallery · 3"></a>
+<a href="https://anan666.cn/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
 
 *A good tool feels familiar on the first click.*
 
-**[Sign my guestbook →](https://anan666.cn/guestbook)**
+<a href="https://anan666.cn/guestbook"><img width="100%" alt="Sign my guestbook" src="./profile/guestbook.svg"></a>
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
 </div>
+
+<img width="100%" src="./profile/shore.svg" alt="Pixel cat walking along the shore">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-wave.svg"><img width="100%" src="./profile/day-wave.svg" alt=""></picture>
