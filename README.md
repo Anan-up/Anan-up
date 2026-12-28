@@ -6,7 +6,7 @@
 
 </div>
 
-<img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good day, traveler!">
+<img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good evening, traveler!">
 
 <sub>Level 5 · Each public calendar contribution earns 1 XP. Every 100 XP adds a level.</sub>
 
@@ -27,7 +27,7 @@ Many of my projects fit in one HTML file. Open one, change a few lines and see w
 <tr><td width="46%"><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><img width="100%" src="./assets/demos/show3.gif" alt="Mini Air Conditioner demo"></a></td><td width="54%"><a href="https://github.com/Anan-up/Portable-mini-air-conditioner"><img width="100%" src="./profile/cover-3.svg" alt="Mini Air Conditioner"></a><br><sub>Web Audio</sub><p>Set the temperature and follow the airflow.</p><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Portable-mini-air-conditioner">Code</a></td></tr>
 </table>
 
-**Daily pick · [screencast lite ↗](https://github.com/Anan-up/screencast-lite)**
+**Daily pick · [Small fan ↗](https://github.com/Anan-up/Small-fan)**
 
 ### Project map
 
@@ -105,15 +105,15 @@ A repository may use more than one language.
 
 ### ✦ [Gallery ↗](https://anan666.cn/gallery)
 
-[Daily wallpaper ↗](./assets/gallery/sky43.webp) · 2026-12-28
+[Daily wallpaper ↗](./assets/gallery/sky0.webp) · 2026-12-29
 
-<a href="./assets/gallery/sky43.webp"><img width="100%" src="./assets/gallery/sky43.webp" alt="Daily gallery selection"></a>
+<a href="./assets/gallery/sky0.webp"><img width="100%" src="./assets/gallery/sky0.webp" alt="Daily gallery selection"></a>
 
 <div align="center">
 
 <a href="https://anan666.cn/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
 
-*“A good tool feels familiar on the first click.”*  
+*“Build the tiny thing you wish existed.”*  
 <sub>Daily note</sub>
 
 <a href="https://anan666.cn/guestbook"><img width="100%" alt="Sign my guestbook" src="./profile/guestbook.svg"></a>
