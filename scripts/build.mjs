@@ -76,9 +76,10 @@ try{
  if(list.length===5)posts=list.map(({date,slug},i)=>'- `'+date+'`  ['+(titles[slug]||(/^[a-z][\w-]*$/i.test(slug)&&!slug.startsWith('draft-')?slug.replace(/[-_]/g,' ').replace(/\b\w/g,s=>s.toUpperCase()):'Blog post '+(i+1)))+']('+blog+'/post/'+slug+')').join('\n')
 }catch{console.warn('Keeping previous posts')}
 if(!posts)posts='[Read the blog]('+blog+'/posts)'
-const lunar=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'UTC'}).formatToParts(now)
+const local=new Date(now.getTime()+28800000).toISOString().slice(0,10)
+const lunar=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'Asia/Shanghai'}).formatToParts(now)
 const part=k=>Number(lunar.find(x=>x.type===k)?.value)
-const festive=(part('month')===1&&part('day')<=7)||(part('month')===12&&part('day')>=29)?'Lunar New Year':/^12-2[4-6]/.test(today.slice(5))?'Christmas':today.endsWith('01-01')?'New Year':''
+const festive=(part('month')===1&&part('day')<=7)||(part('month')===12&&part('day')>=29)?'Lunar New Year':/^12-2[4-6]/.test(local.slice(5))?'Christmas':local.endsWith('01-01')?'New Year':''
 const colors={"0":["243248","596c7d","dee2de"],"2":["203855","4e799f","d5eefb"],"3":["17314c","386988","c1e0e7"],"6":["1b3251","436994","cbe0f1"],"7":["242e3f","596065","ded8c8"],"40":["112a4b","2a5686","b5d0e5"],"43":["0d2547","1e487b","aac3dc"],"65":["242d48","5a5f7d","dfd7dd"]}
 import {execFileSync} from 'node:child_process'
 const artDay=Math.floor((now.getTime()+8*3600000)/86400000)
@@ -137,13 +138,13 @@ const round=n=>Math.round(n*10)/10
 const textAt=(x,y,value,size=22,color='#ecf8ff',anchor='middle',weight=600)=>`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${weight}">${value}</text>`
 const defs=`<defs><linearGradient id="ocean" x2="1" y2="1"><stop stop-color="#081c38"/><stop offset=".6" stop-color="#153f62"/><stop offset="1" stop-color="#135771"/></linearGradient><linearGradient id="gem" x2=".6" y2="1"><stop stop-color="#f9fdff"/><stop offset=".55" stop-color="#6ce5ff"/><stop offset="1" stop-color="#287abf"/></linearGradient></defs>`
 function panel(name,w,h,body){
- write('profile/'+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}">${defs}<rect width="${w}" height="${h}" rx="24" fill="url(#ocean)"/><rect x="7" y="7" width="${w-14}" height="${h-14}" rx="19" fill="none" stroke="#8edaff" stroke-opacity=".3"/>${body}</svg>`)
+ write('profile/'+name+'.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${w} ${h}">${defs}<defs><linearGradient id="glass" x2=".35" y2="1"><stop stop-color="white" stop-opacity=".17"/><stop offset=".52" stop-color="#bbecff" stop-opacity=".03"/><stop offset="1" stop-color="#65b9ff" stop-opacity=".15"/></linearGradient></defs><rect width="${w}" height="${h}" rx="24" fill="url(#ocean)"/><rect x="7" y="7" width="${w-14}" height="${h-14}" rx="19" fill="url(#glass)" stroke="#bcf5ff" stroke-opacity=".3"/>${body}</svg>`)
 }
 const bubbles=(count,w,h)=>Array.from({length:count},(_,i)=>`<g transform="translate(${(i*131+11)%w} ${(i*59+28)%h})"><g opacity=".5"><circle r="${4+i%7}" stroke="white" stroke-width="1.5" fill="#70ddff" fill-opacity=".13"/><circle cx="-2" cy="-2" r="1.4" fill="white"/><animateTransform attributeName="transform" type="translate" from="0 45" to="8 -84" dur="${6+i%6}s" begin="-${i*2.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.75;.5;0" dur="${6+i%6}s" begin="-${i*2.3}s" repeatCount="indefinite"/></g></g>`).join('')
 const ripples=(x,y)=>[0,2,4].map(i=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="2" fill="none" stroke="#aeeeff" stroke-width="1.5"><animate attributeName="rx" values="5;110" dur="6s" begin="-${i}s" repeatCount="indefinite"/><animate attributeName="ry" values="1;14" dur="6s" begin="-${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".8;0" dur="6s" begin="-${i}s" repeatCount="indefinite"/></ellipse>`).join('')
 
 const quotes=['A little motion makes a button feel alive.','Start with one useful button.','Leave room for a little play.','Every quiet detail gets its turn.','A good tool feels familiar on the first click.','Build the tiny thing you wish existed.','The best part of a prototype is pressing play.']
-const quote=quotes[day%quotes.length]
+const quote=quotes[artDay%quotes.length]
 const season=Math.floor(((now.getUTCMonth()+1)%12)/3)
 const [label,accent]=[['Winter','a7e6ff'],['Spring','ffcada'],['Summer','83f1de'],['Autumn','ffcc89']][season]
 const mark=`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 7C42 23 15 48 15 65a35 35 0 1 0 70 0C85 48 58 23 50 7Z" fill="#0a2a4d" stroke="#8cdefd" stroke-width="3"/><path d="M28 76L50 29l22 47" stroke="#fff" stroke-width="7"/><path d="M20 65Q36 54 50 64T80 63" stroke="#53e0f7" stroke-width="6"/><path d="M78 8Q78 20 68 20Q78 20 78 32Q78 20 88 20Q78 20 78 8" fill="#ffe2aa"/></g>`
@@ -162,12 +163,40 @@ const report=y=>{
 const years=Array.from({length:year-2024},(_,i)=>report(year-i)).filter(Boolean).join('\n')
 
 const gold='#ffdb96',ice='#a0eaff'
+const anniversary=local.endsWith('08-03')
+const event=anniversary?'GitHub Day':festive
+const recentWeek=days.slice(-7).reduce((n,d)=>n+d[1],0)
+const pet=recentWeek>=10?'Sprinting':recentWeek?'Exploring':'Resting'
+const xp=all.reduce((s,d)=>s+d[1],0)
+const level=1+Math.floor(xp/100)
+const ordered=[...repos].sort((a,b)=>a.created_at.localeCompare(b.created_at))
+const discovery=[...repos].sort((a,b)=>a.name.localeCompare(b.name))[artDay%repos.length]
+const wall=[0,3,7,40,2,6,65,43][artDay%8]
+const trail=[[joined,'Joined GitHub'],...[ordered[0],ordered[Math.floor(ordered.length/2)],ordered.at(-1)].filter((r,i,a)=>r&&a.indexOf(r)===i).map(r=>[r.created_at.slice(0,10),r.name.replaceAll('-',' ')])]
+panel('journey',800,284,textAt(40,46,'ADVENTURE LOG   /   PUBLIC PROJECTS',20,gold,'start')+'<path stroke="#91eaff" stroke-width="2" d="M48 90V'+(90+48*(trail.length-1))+'"/>'+trail.map(([date,name],i)=>`<g transform="translate(48 ${90+i*48})"><path d="M0-10L9 0 0 10-9 0Z" fill="url(#gem)"/>${textAt(28,7,date,21,ice,'start')}${textAt(213,7,escape(name),Math.min(23,735/name.length),'white','start')}</g>`).join(''))
+const drawings=[
+'<rect x="-77" y="-36" width="154" height="83" rx="11"/>'+Array.from({length:18},(_,i)=>'<rect x="'+(-65+i%6*22)+'" y="'+(-25+Math.floor(i/6)*18)+'" width="13" height="10" rx="2"/>').join('')+'<path d="M-34 35h68"/>',
+'<circle r="57"/><circle r="49" stroke-dasharray="2 23.65"/><path d="M0-32V0L29 16M-21-67h42"/>',
+'<path d="M-28 65h56M0 46v19"/><g transform="translate(0 -9)"><circle r="55"/>'+[0,120,240].map(a=>'<path transform="rotate('+a+')" d="M0 0Q-44-52 5-43Q39-38 0 0" fill="currentColor"/>').join('')+'<circle r="6" fill="white"/></g>',
+'<rect x="-73" y="-45" width="146" height="65" rx="13"/><path d="M-72-2H72M41-25h13M-49 34q0 23-19 23M0 34v29M49 34q0 23 19 23"/>']
+function cover(i,title){
+ const color=['#93f5eb','#ffd79c','#f7b5da','#b7ceff'][i]
+ panel('cover-'+i,440,230,`<circle cx="220" cy="98" r="87" stroke="${color}" stroke-opacity=".4" fill="${color}" fill-opacity=".09" stroke-dasharray="2 6"/>${textAt(26,38,'0'+(i+1),21,color,'start')}<g transform="translate(220 96)" stroke="${color}" color="${color}" fill="none" stroke-linecap="round" stroke-width="4">${drawings[i]}</g>${textAt(220,209,title,26,'white')}`)
+}
+write('profile/divider.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 32">${[0,1].map(i=>`<path d="M0 16${'q55 -19 110 0t110 0'.repeat(5)}" fill="none" stroke="${i?'#79b3da':'#80dcd4'}" stroke-width="2" opacity=".72"><animateTransform attributeName="transform" type="translate" from="-220 0" to="0 0" dur="${8+i*5}s" repeatCount="indefinite"/></path>`).join('')}<path d="M440 1l10 15-10 15-10-15Z" fill="#efbb77"/></svg>`)
+const divider='<img width="100%" alt="" src="./profile/divider.svg">'
+function weather(mode){
+ const night=mode==='dusk'
+ const shape=night?'<path d="M0 0L122-60L3 4Z" fill="white"/><circle r="3" fill="white"/>':'<path d="M0 0Q-14-8-6-17L-2-14L0-19Q11-10 0 0" fill="#ffd4e3"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="7s" repeatCount="indefinite"/></path>'
+ return Array.from({length:night?3:12},(_,i)=>`<g transform="translate(${night?510+i*214:50+i*76} 0)"><g opacity=".84">${shape}<animateTransform attributeName="transform" type="translate" values="${night?'0 -20;-540 260;-540 260':'0 -30;35 155;-20 362'}" keyTimes="${night?'0;.15;1':'0;.5;1'}" begin="-${i*3}s" dur="${night?10:11+i%5}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="${night?'0;.05;.15;1':'0;.25;.99;1'}" dur="${night?10:11+i%5}s" begin="-${i*3}s" repeatCount="indefinite"/></g></g>`).join('')+(event?[0,1,2].map(i=>`<g transform="translate(${145+i*330} ${110-i%2*47})" stroke="#ffdc97" stroke-width="4">${Array.from({length:12},(_,j)=>`<path transform="rotate(${30*j})" d="M0-22V-44"/>`).join('')}<animate attributeName="opacity" values="0;1;0;0" begin="-${i}s" dur="4s" repeatCount="indefinite"/></g>`).join(''):'')
+}
+
 const rings=[60,76,86].map((r,i)=>`<circle cx="120" cy="116" r="${r}" fill="none" stroke="${i===1?gold:ice}" stroke-dasharray="${i===0?'1 0':i===1?'4 11':'60 30'}" opacity=".65"><animateTransform attributeName="transform" type="rotate" from="0 120 116" to="${i===1?-360:360} 120 116" dur="${36+i*20}s" repeatCount="indefinite"/></circle>`).join('')
-panel('passport',800,235,`${rings}<g transform="translate(70 63)">${mark}</g>${ripples(120,190)}
+panel('passport',800,292,`${rings}<g transform="translate(70 63)">${mark}</g>${ripples(120,190)}
 ${textAt(238,52,'ANAN   /   WEB MAKER',21,gold,'start')}${textAt(236,107,greeting+', traveler!',40,'white','start')}
 ${textAt(238,148,'Class  ·  Builder      Element  ·  Water',23,ice,'start')}
 ${textAt(238,191,'Joined Aug 2025    /    '+(dayTime?'Day':'Night')+' shift · UTC+8',20,'#e4f3ff','start',400)}
-<path d="M735 38l9 15-9 15-9-15Z" fill="url(#gem)"/>${bubbles(3,80,40)}`)
+${textAt(44,255,"LV. "+level,26,gold,"start")}<rect x="156" y="240" width="320" height="12" rx="6" fill="#092544"/><rect x="156" y="240" width="${xp%100*3.2}" height="12" rx="6" fill="url(#gem)"/>${textAt(510,254,xp+" XP  /  "+(100-xp%100)+" to level up",19,ice,"start")}<path d="M735 38l9 15-9 15-9-15Z" fill="url(#gem)"/>${bubbles(3,80,40)}`)
 if(dimensions.length>=3){
  const pos=(i,r)=>[round(320+Math.sin(i*2*Math.PI/dimensions.length)*r),round(231-Math.cos(i*2*Math.PI/dimensions.length)*r)]
  const coords=f=>dimensions.map((d,i)=>pos(i,f(d)).join(',')).join(' ')
@@ -202,7 +231,7 @@ panel('guestbook',800,132,`${bubbles(5,780,120)}<g transform="translate(39 37)" 
 const sprite=['..........b....b.','..........bb..bb.','b.........bbbbbb.','bb.......bwwwwwwb','.b.......bwbwwbwb','.bbbbbbbbbwwppwwb','..bwwwwwbbbbbbbb.','..bwwwwwwwccccb..','..bwwwwwwwwwwb...','..bbbbbbbbbbbb...']
 const cat=sprite.map((row,y)=>[...row].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1" height="1" fill="${({b:'#173655',w:'#f7fcff',p:'#ff91a6',c:'#4ec7ed'})[c]}"/>`).join('')).join('')
 const paws=[3,6,10,13].map((x,i)=>`<path fill="#173655" d="M${x} 10h2v2h-2Z"><animateTransform attributeName="transform" type="translate" values="-1 0;0 -1;1 0;0 0" calcMode="discrete" begin="${i%2?'-.3s':'0s'}" dur=".6s" repeatCount="indefinite"/></path>`).join('')
-write('profile/shore.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 76"><path fill="#70cff3" opacity=".4" d="M0 63Q100 48 200 63T400 63T600 63T800 63V76H0Z"/><path stroke="#67ccef" d="M0 61H800"/><g><animateTransform attributeName="transform" type="translate" values="6 12;726 12;726 12;6 12;6 12" keyTimes="0;.48;.5;.98;1" dur="28s" repeatCount="indefinite"/><g transform="scale(4)" shape-rendering="crispEdges"><g><animateTransform attributeName="transform" type="translate" values="0 0;17 0;0 0" calcMode="discrete" keyTimes="0;.49;.99" dur="28s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1" calcMode="discrete" keyTimes="0;.49;.99" dur="28s" repeatCount="indefinite"/>${cat}${paws}</g></g></g></g></svg>`)
+write('profile/shore.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 76"><path fill="#70cff3" opacity=".4" d="M0 63Q100 48 200 63T400 63T600 63T800 63V76H0Z"/><path stroke="#67ccef" d="M0 61H800"/><g><animateTransform attributeName="transform" type="translate" values="${recentWeek?'6 12;726 12;726 12;6 12;6 12':'366 12;366 14;366 14;366 12;366 12'}" keyTimes="0;.48;.5;.98;1" dur="${recentWeek>=10?15:28}s" repeatCount="indefinite"/><g transform="scale(4)" shape-rendering="crispEdges"><g><animateTransform attributeName="transform" type="translate" values="0 0;17 0;0 0" calcMode="discrete" keyTimes="0;.49;.99" dur="${recentWeek>=10?15:28}s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1" calcMode="discrete" keyTimes="0;.49;.99" dur="${recentWeek>=10?15:28}s" repeatCount="indefinite"/>${cat}${recentWeek?paws:''}</g></g></g></g></svg>`)
 
 for(const [mode,id] of [['day',light],['dusk',dark]]){
  const [a,b,c]=festive==='Christmas'?['0d2835','195344','ffdb97']:festive?['5f1729','a53742','ffdb82']:palette(id)
@@ -220,12 +249,12 @@ for(const [mode,id] of [['day',light],['dusk',dark]]){
  <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#${a}" stop-opacity="0"/><stop offset=".5" stop-color="#${a}" stop-opacity=".05"/><stop offset=".84" stop-color="#081d34" stop-opacity=".91"/><stop offset="1" stop-color="#07192d"/></linearGradient>
  <linearGradient id="glint"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
  <g clip-path="url(#rim)"><rect width="960" height="500" fill="#${a}"/><image width="960" height="500" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,${art}"/>
- <rect width="960" height="500" fill="url(#veil)"/>${flecks}${bubbles(14,960,340)}${ripples(730,457)}
+ <rect width="960" height="500" fill="url(#veil)"/>${weather(mode)}${flecks}${bubbles(14,960,340)}${ripples(730,457)}
  <g transform="translate(60 294)">${stars}</g>
  <g transform="translate(42 333) scale(.94)">${mark}</g>
  <g font-family="Verdana,Arial,sans-serif"><text x="156" y="394" fill="white" font-size="69" font-weight="bold" letter-spacing="-3">Anan</text>
  <text x="160" y="430" fill="#def3ff" font-size="22">Tiny tools, playful web experiments.</text>
- <circle cx="692" cy="391" r="6" fill="#${hue}"/><text x="702" y="399" font-size="18" font-weight="bold" fill="#${hue}" letter-spacing="2">${(festive||label).toUpperCase()}</text></g>
+ <circle cx="692" cy="391" r="6" fill="#${hue}"/><text x="702" y="399" font-size="18" font-weight="bold" fill="#${hue}" letter-spacing="1">${(event||label).toUpperCase()}</text></g>
  <g transform="translate(0 376)">${waves.replaceAll(c,hue)}</g>
  <path fill="url(#glint)" d="M-200 0H0L-220 500H-420Z"><animateTransform attributeName="transform" type="translate" values="0 0;1400 0;1400 0" keyTimes="0;.38;1" dur="14s" repeatCount="indefinite"/></path></g></svg>`
 
@@ -243,7 +272,8 @@ const recent=repos.sort((a,b)=>b.pushed_at.localeCompare(a.pushed_at)).slice(0,3
  const repo=projects[i],demo='https://game.anan666.cn/'+repo+'/',title=names[i]
  const tag=['Keyboard events','Date API','JavaScript motion','Web Audio'][i]
  const intro=['Test each key and track your typing speed.','Switch between 12 and 24 hours.','Pick a speed and let the blades coast to a stop.','Set the temperature and follow the airflow.'][i]
- return `<tr><td width="46%"><a href="${demo}"><img width="100%" src="./assets/demos/show${i}.gif" alt="${title} demo"></a></td><td width="54%"><b>${title}</b><br><sub>${tag}</sub><p>${intro}</p><a href="${demo}"><b>Try it ↗</b></a> · <a href="${base}/${repo}">Code</a></td></tr>`
+ cover(i,title)
+ return `<tr><td width="46%"><a href="${demo}"><img width="100%" src="./assets/demos/show${i}.gif" alt="${title} demo"></a></td><td width="54%"><a href="${base}/${repo}"><img width="100%" src="./profile/cover-${i}.svg" alt="${title}"></a><br><sub>${tag}</sub><p>${intro}</p><a href="${demo}"><b>Try it ↗</b></a> · <a href="${base}/${repo}">Code</a></td></tr>`
  }
  const md=`<div align="center">
 
@@ -255,17 +285,23 @@ ${picture('profile/day.svg','profile/dusk.svg','Anan · Tiny tools and playful w
 
 <img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · ${greeting}, traveler!">
 
+<sub>Level ${level} · Each public calendar contribution earns 1 XP. Every 100 XP adds a level.</sub>
+
 I turn everyday objects into things you can play with in a browser. My [desk fan](https://game.anan666.cn/Small-fan/) has three speeds, a moving head and just enough inertia to keep spinning after you switch it off.
 
 Many of my projects fit in one HTML file. Open one, change a few lines and see what happens.
 
 <img src="./assets/toolbox.svg" width="210" alt="HTML, CSS, JavaScript, PHP, SQLite">
 
+${divider}
+
 ### Featured projects
 
 <table>
 ${projects.map((_,i)=>card(i)).join('\n')}
 </table>
+
+**Daily pick · [${discovery.name.replaceAll("-"," ")} ↗](${base}/${discovery.name})**
 
 ### Project map
 
@@ -274,6 +310,12 @@ ${catalog}
 **[Browse all repositories →](${base}?tab=repositories)**
 
 <img width="100%" src="./profile/badges.svg" alt="Personal milestones · ${repos.length} projects · ${stars} stars · ${longest} streak days">
+
+### Adventure log
+
+<img width="100%" src="./profile/journey.svg" alt="${trail.map(t=>t.join(" · ")).join(" / ")}">
+
+<sub>Account creation and selected repository creation dates.</sub>
 
 <details>
 <summary><strong>✦ GitHub activity, language radar & annual report</strong></summary>
@@ -297,6 +339,8 @@ ${years}
 
 </details>
 
+${divider}
+
 ### ✦ Recently pushed
 
 ${recent}
@@ -314,13 +358,20 @@ ${picture('profile/snake.svg','profile/night.svg','Contribution snake')}
 
 </details>
 
+${divider}
+
 ### ✦ [Gallery ↗](${blog}/gallery)
+
+[Daily wallpaper ↗](./assets/gallery/sky${wall}.webp) · ${local}
+
+<a href="./assets/gallery/sky${wall}.webp"><img width="100%" src="./assets/gallery/sky${wall}.webp" alt="Daily gallery selection"></a>
 
 <div align="center">
 
 <a href="${blog}/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
 
-*${quote}*
+*“${quote}”*  
+<sub>Daily note</sub>
 
 <a href="${blog}/guestbook"><img width="100%" alt="Sign my guestbook" src="./profile/guestbook.svg"></a>
 
@@ -328,7 +379,9 @@ ${picture('profile/snake.svg','profile/night.svg','Contribution snake')}
 
 </div>
 
-<img width="100%" src="./profile/shore.svg" alt="Pixel cat walking along the shore">
+<p align="center"><sub>Pixel cat · ${pet} · ${recentWeek} contributions in 7 days</sub></p>
+
+<img width="100%" src="./profile/shore.svg" alt="Pixel cat ${pet.toLowerCase()} along the shore">
 
 ${picture('profile/day-wave.svg','profile/dusk-wave.svg','')}
 `
