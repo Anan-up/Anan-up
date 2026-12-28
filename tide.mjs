@@ -79,7 +79,7 @@ if(!posts)posts='[Read the blog]('+blog+'/posts)'
 const lunar=new Intl.DateTimeFormat('en-u-ca-chinese',{month:'numeric',day:'numeric',timeZone:'UTC'}).formatToParts(now)
 const part=k=>Number(lunar.find(x=>x.type===k)?.value)
 const festive=(part('month')===1&&part('day')<=7)||(part('month')===12&&part('day')>=29)?'Lunar New Year':/^12-2[4-6]/.test(today.slice(5))?'Christmas':today.endsWith('01-01')?'New Year':''
-const colors={40:['201c49','624b8f','a4e5fa'],43:['193750','565079','ffd69e'],65:['492b4c','92526c','ffd9cb'],0:['344960','876755','ffe0ad'],2:['173660','35699a','9fe9ff'],7:['502e42','945037','ffe2a0'],3:['103747','28616c','b4f8da'],6:['151d44','434886','cfc8ff']}
+const colors={40:['142844','385e91','ffd3dc'],43:['193750','565079','ffd69e'],65:['492b4c','92526c','ffd9cb'],0:['344960','876755','ffe0ad'],2:['173660','35699a','9fe9ff'],7:['502e42','945037','ffe2a0'],3:['103747','28616c','b4f8da'],6:['151d44','434886','cfc8ff']}
 const light=[0,2,7,43,65][day%5],dark=[3,6,40][day%3]
 const pick=[0,2,7,3,6,40,43,65].filter(x=>x!==light&&x!==dark).sort((a,b)=>Math.sin(day*31+a*73)-Math.sin(day*31+b*73)).slice(0,3)
 const quotes=['A little motion makes a button feel alive.','Start with one useful button.','Leave room for a little play.','Every quiet detail gets its turn.','A good tool feels familiar on the first click.','Build the tiny thing you wish existed.','The best part of a prototype is pressing play.']

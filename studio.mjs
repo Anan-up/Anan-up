@@ -53,7 +53,7 @@ try{
  if(list.length===5)posts=list.map(({date,slug},i)=>'- `'+date+'`  ['+(titles[slug]||(/^[a-z][\w-]*$/i.test(slug)&&!slug.startsWith('draft-')?slug.replace(/[-_]/g,' ').replace(/\b\w/g,s=>s.toUpperCase()):'Blog post '+(i+1)))+']('+blog+'/post/'+slug+')').join('\n')
 }catch{console.warn('Keeping previous posts')}
 if(!posts)posts='[Read the blog]('+blog+'/posts)'
-const light=['%E8%8A%99%E8%8A%99.png','sky2.png','sky7.png'],dark=['sky3.png','sky6.jpeg']
+const light=['furina.png','sky2.png','sky7.png'],dark=['sky3.png','sky6.jpeg']
 function pick(arr){const options=arr.filter(p=>!old.split('</picture>')[0].includes(p));return options[Math.floor(Math.random()*options.length)]||arr[0]}
 const hero=pick(light),night=pick(dark)
 const footer=light.find(s=>s!==hero)
