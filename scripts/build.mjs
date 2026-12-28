@@ -95,7 +95,9 @@ const report=y=>{
  const active=entries.filter(([,n])=>n>0)
  const peak=active.slice().sort((a,b)=>b[1]-a[1])[0]
  const expected=(Date.parse(y===year?today:y+'-12-31')-Date.parse(y===2025?joined:y+'-01-01'))/86400000+1
- return '| '+y+(y===year?' YTD':'')+(entries.length===expected?'':' (partial)')+' | '+entries.reduce((v,d)=>v+d[1],0)+' | '+active.length+' | '+(peak?peak[0].slice(5)+' · '+peak[1]:'—')+' |'
+ const count=entries.reduce((v,d)=>v+d[1],0)
+ const when=peak?new Date(peak[0]).toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'}):''
+ return '- **'+y+(y===year?' YTD':'')+(entries.length===expected?'':' (partial)')+'** · '+count+' contribution'+(count===1?'':'s')+' across '+active.length+' active day'+(active.length===1?'':'s')+(peak?'. Peak on '+when+' ('+peak[1]+').':'.')
 }
 const years=Array.from({length:year-2024},(_,i)=>report(year-i)).filter(Boolean).join('\n')
 
@@ -171,8 +173,6 @@ ${picture('profile/day-stats.svg','profile/dusk-stats.svg','Projects, stars, lan
 
 #### Year in review
 
-| Year | Contributions | Active days | Best day (MM-DD) |
-| --- | ---: | ---: | --- |
 ${years}
 
 | Days on GitHub | Current streak | ${complete?'Longest streak':'Longest observed streak'} |
