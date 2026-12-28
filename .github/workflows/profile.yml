@@ -2,7 +2,8 @@ name: Daily profile studio
 on:
   workflow_dispatch:
   push:
-    paths: ['.github/workflows/profile.yml', 'tide.mjs']
+    branches: [main]
+    paths: ['.github/workflows/profile.yml', 'scripts/build.mjs', 'assets/gallery/**']
   schedule:
     - cron: '17 3 * * *'
 concurrency:
@@ -13,17 +14,24 @@ permissions:
 jobs:
   draw:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
           persist-credentials: false
-          sparse-checkout-cone-mode: false
-          sparse-checkout: |
-            /tide.mjs
-            /README.md
-            /profile/
+      - name: Group artwork, previews and scripts
+        if: hashFiles('build.mjs') != ''
+        run: |
+          mkdir -p assets/{gallery,demos,originals,stills} scripts/archive
+          git mv sky*.webp assets/gallery/
+          git mv show*.gif assets/demos/
+          git mv demo*.webp assets/stills/
+          git mv furina.png sky2.png sky3.png sky6.jpeg sky7.png assets/originals/
+          git mv toolbox.svg assets/
+          git mv studio.mjs tide.mjs scripts/archive/
+          git mv build.mjs scripts/
+          git mv profile/activity.svg scripts/archive/
       - uses: Platane/snk/svg-only@v3
         continue-on-error: true
         with:
@@ -31,16 +39,16 @@ jobs:
           outputs: |
             profile/snake.svg?color_snake=%23e59854&color_dots=%23edf2fa,%23cedef6,%2398bde8,%236c96cf,%23405b91
             profile/night.svg?palette=github-dark&color_snake=%23ffc886
-      - name: Build English profile and themes
+      - name: Build seasonal themes and annual report
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          node tide.mjs
+          node scripts/build.mjs
           gh auth setup-git
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add README.md profile/*.svg
+          git add README.md assets/logo.svg profile/*.svg
           git diff --cached --quiet && exit 0
-          git commit -m 'Refresh English profile, gallery and activity'
+          git commit -m 'Refresh profile artwork, projects and activity'
           git pull --rebase origin main
           git push origin HEAD:main
