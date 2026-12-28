@@ -20,18 +20,13 @@ jobs:
         with:
           ref: main
           persist-credentials: false
-      - name: Group artwork, previews and scripts
-        if: hashFiles('build.mjs') != ''
-        run: |
-          mkdir -p assets/{gallery,demos,originals,stills} scripts/archive
-          git mv sky*.webp assets/gallery/
-          git mv show*.gif assets/demos/
-          git mv demo*.webp assets/stills/
-          git mv furina.png sky2.png sky3.png sky6.jpeg sky7.png assets/originals/
-          git mv toolbox.svg assets/
-          git mv studio.mjs tide.mjs scripts/archive/
-          git mv build.mjs scripts/
-          git mv profile/activity.svg scripts/archive/
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /README.md
+            /scripts/
+            /assets/gallery/
+            /assets/logo.svg
+            /profile/
       - uses: Platane/snk/svg-only@v3
         continue-on-error: true
         with:
