@@ -8,20 +8,28 @@
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good day, traveler! · Level 5 · 420 XP"></picture>
+**Hi, I’m Anan.** I turn the things on my desk into tiny web apps. Try switching off my [fan](https://game.anan666.cn/Small-fan/) and watch the blades coast to a stop.
 
-I build browser versions of things on my desk. Switch off my [desk fan](https://game.anan666.cn/Small-fan/) and the blades keep spinning for a moment. Getting little details like that right is my favorite part.
+<details>
+<summary><strong>Character card · Level 5 · 421 XP</strong></summary>
 
-Many of my projects fit in a single HTML file. Pick one, change a few lines and see what happens.
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 421 XP"></picture>
+
+I like building things that feel familiar on the first click. Many of my projects fit in a single HTML file. Open one, change a few lines and see what happens.
 
 <img src="./assets/toolbox.svg" width="210" alt="HTML, CSS, JavaScript, PHP, SQLite">
 
-### <img src="./profile/icon-0.svg" width="28" alt="">01 Studio
+<sub>My card’s rarity follows the four stages of my pixel cat.</sub>
+
+</details>
+
+<a name="01-studio"></a>
+
+<img width="187" alt="01 Studio" src="./profile/icon-0.svg">
 
 <a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="Pixel studio with a keyboard, clock, fan and air conditioner. Today’s spotlight is Keyboard Test."></picture></a>
 
-**Today’s spotlight · Keyboard Test**  
-Look for the gold spark in the room.
+<sub>Winter · Snow · Follow the gold spark to try Keyboard Test.</sub>
 
 <a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-0-night.svg"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test · Open interactive demo"></picture></a>
 
@@ -77,15 +85,46 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 
 </details>
 
+<details>
+<summary><strong>Skill tree · Web development and tools</strong></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/tree-night.svg"><img width="100%" src="./profile/tree.svg" alt="Interface · HTML, CSS, JavaScript. Data · PHP and SQLite. Automation · Python and Shell."></picture>
+
+<sub>Branches group the languages and tools I use by purpose.</sub>
+
+</details>
+
 **From the archive** · [Drawing Board ↗](https://github.com/Anan-up/Minimalist-Drawing-Board)
 
 <img width="100%" alt="" src="./profile/divider.svg">
 
-### <img src="./profile/icon-1.svg" width="28" alt="">02 Activity
+<a name="02-activity"></a>
+
+<img width="218" alt="02 Activity" src="./profile/icon-1.svg">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/city-night.svg"><img width="100%" src="./profile/city.svg" alt="2026 contribution city. Each building shows one month of GitHub contributions."></picture>
 
-- **2026 YTD** · 419 contributions across 28 active days. Peak on Aug 25 (47).
+<details>
+<summary><strong>Daily quests · 3 of 3 complete</strong></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 1 of 1 / Reach three contributions today · 3 of 3 / Be active on three of seven days · 3 of 3"></picture>
+
+<sub>Updated twice a day from the public contribution calendar. Daily goals follow UTC.</sub>
+
+</details>
+
+<details>
+<summary><strong>Project islands · 2026 · 14 projects</strong></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/atlas-night.svg"><img width="100%" src="./profile/atlas.svg" alt="2026 projects grouped by the quarter each repository was created"></picture>
+
+**Q3** · [Message Board](https://github.com/Anan-up/message-board) · [Desk Fan](https://github.com/Anan-up/Small-fan) · [Mini AC](https://github.com/Anan-up/Portable-mini-air-conditioner) · [Windows Simulator](https://github.com/Anan-up/Windows-Blue-Screen-Update-Webpage) · [24-Hour Clock](https://github.com/Anan-up/24-hour-clock) · [Mac Desktop](https://github.com/Anan-up/Mac-desktop-web) · [Minimal Player](https://github.com/Anan-up/Minimal-Player) · [Keyboard Test](https://github.com/Anan-up/Keyboard-Test) · [Drawing Board](https://github.com/Anan-up/Minimalist-Drawing-Board) · [Lan Drop](https://github.com/Anan-up/Lan-Drop) · [Image Viewer](https://github.com/Anan-up/Image-Viewer)
+
+**Q4** · [Screencast Lite](https://github.com/Anan-up/screencast-lite) · [Gomoku](https://github.com/Anan-up/Gomoku) · [NIT Life](https://github.com/Anan-up/NIT-University-Life-Simulator)
+
+<sub>Grouped by repository creation date in UTC. Forks and this profile are excluded.</sub>
+
+</details>
 
 <details>
 <summary><strong>Activity, language radar and annual reports</strong></summary>
@@ -101,7 +140,7 @@ A repository may use more than one language.
 
 #### Year in review
 
-- **2026 YTD** · 419 contributions across 28 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 420 contributions across 28 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
@@ -136,7 +175,9 @@ A repository may use more than one language.
 
 </details>
 
-### <img src="./profile/icon-2.svg" width="28" alt="">03 Collection
+<a name="03-collection"></a>
+
+<img width="249" alt="03 Collection" src="./profile/icon-2.svg">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/fortune-night.svg"><img width="100%" src="./profile/fortune.svg" alt="Starlight · Take the scenic route today. Lucky charm · North star"></picture>
 
@@ -158,15 +199,24 @@ A repository may use more than one language.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/forms-night.svg"><img width="100%" src="./profile/forms.svg" alt="Sprout at 0 XP, Sailor at 100, Winged at 300, Crowned at 700"></picture>
 
-Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat changes form as XP grows and picks up speed when I’m active.
+Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat picks up speed when I’m active.
 
-**420 XP** · 280 XP until Crowned Cat.
+**Equipped** · Leaf pin · Seafoam scarf · Lilac wings
+
+- ✓ **Lv. 1** · Leaf pin
+- ✓ **Lv. 2** · Seafoam scarf
+- ✓ **Lv. 4** · Lilac wings
+- ◇ **Lv. 8** · Sun crown
+
+**421 XP** · 279 XP until Crowned Cat.
 
 </details>
 
 <img width="100%" alt="" src="./profile/divider.svg">
 
-### <img src="./profile/icon-3.svg" width="28" alt="">04 Gallery
+<a name="04-gallery"></a>
+
+<img width="203" alt="04 Gallery" src="./profile/icon-3.svg">
 
 <a href="https://anan666.cn/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
 
@@ -182,7 +232,11 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 <details>
 <summary>✧ There’s a folded note under the keyboard…</summary>
 
-**You found my secret postcard!**
+**You found the underwater observatory!**
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/secret-night.svg"><img width="100%" src="./profile/secret.svg" alt="Hidden room with a diving cat, jellyfish and a treasure chest"></picture>
+
+The cat left you a postcard. Can you find the gem that changes with the seasons?
 
 <img width="100%" src="./assets/gallery/sky65.webp" alt="A hidden illustration from my gallery">
 
@@ -201,10 +255,8 @@ Thanks for exploring all the way down here. If you could bring one more object o
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 40 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 41 contributions in 7 days</sub>
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/shore-night.svg"><img width="100%" src="./profile/shore.svg" alt="Winged Cat sprinting along the shore"></picture>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-wave.svg"><img width="100%" src="./profile/day-wave.svg" alt=""></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/shore-night.svg"><img width="100%" src="./profile/shore.svg" alt="Winged Cat at the shore · See you by the sea!"></picture>
