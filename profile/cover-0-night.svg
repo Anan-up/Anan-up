@@ -26,7 +26,7 @@
   </rect><text x="21" y="29" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="600">B</text></g><g transform="translate(105 26)"><rect width="42" height="42" rx="8" stroke="#a0eaff" stroke-width="2" fill="#a0eaff" fill-opacity=".08">
   </rect><text x="21" y="29" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="22" font-weight="600">N</text></g></g>
  <path d="M358 35V191" stroke="#a0eaff" opacity=".4" stroke-width="2"/>
- <text x="395" y="58" text-anchor="start" fill="#ffdb96" font-family="Arial,sans-serif" font-size="22" font-weight="600">TODAY’S PICK     /     01</text>
+ <text x="395" y="58" text-anchor="start" fill="#ffdb96" font-family="Arial,sans-serif" font-size="22" font-weight="600">STUDIO     /     01</text>
  <text x="393" y="124" text-anchor="start" fill="#ffffff" font-family="Arial,sans-serif" font-size="41" font-weight="700">Keyboard Test</text>
  <text x="395" y="172" text-anchor="start" fill="#a0eaff" font-family="Arial,sans-serif" font-size="27" font-weight="500">Keyboard events</text>
    <path class="motion" d="M-170 0H-10l-113 226h-160Z" fill="url(#sheen)"><animateTransform attributeName="transform" type="translate" values="0 0;1103 0;1103 0" keyTimes="0;.26;1" dur="16s" begin="-2s" repeatCount="indefinite"/></path>

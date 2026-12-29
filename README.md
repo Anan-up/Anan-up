@@ -29,19 +29,9 @@ I like building things that feel familiar on the first click. Many of my project
 
 <img width="187" alt="01 Studio" src="./profile/icon-0.svg">
 
-<a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="Pixel studio with a keyboard, clock, fan and air conditioner. Today’s spotlight is Keyboard Test."></picture></a>
+<a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="Pixel studio with a keyboard, clock, fan and air conditioner. Today’s spotlight is 24-Hour Clock."></picture></a>
 
-<sub>Winter · Snow · Follow the gold spark to try Keyboard Test.</sub>
-
-<a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-0-night.svg"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test · Open interactive demo"></picture></a>
-
-Press a key and watch it light up. Try a few together to test shortcuts.
-
-**[Try it ↗](https://game.anan666.cn/Keyboard-Test/)** · [Code](https://github.com/Anan-up/Keyboard-Test) · ★ 2 · Pushed 2026-09-04  
-<sub>HTML · JavaScript · Keyboard events</sub>
-
-<details>
-<summary><strong>Explore more desk projects</strong></summary>
+<sub>Winter · Snow · Follow the gold spark to try 24-Hour Clock.</sub>
 
 <a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-1-night.svg"><img width="100%" src="./profile/cover-1.svg" alt="24-Hour Clock · Open interactive demo"></picture></a>
 
@@ -49,6 +39,16 @@ Switch from 12 to 24 hours and watch the hands keep time.
 
 **[Try it ↗](https://game.anan666.cn/24-hour-clock/)** · [Code](https://github.com/Anan-up/24-hour-clock) · ★ 1 · Pushed 2026-09-04  
 <sub>HTML · JavaScript · Date API</sub>
+
+<details>
+<summary><strong>Explore more desk projects</strong></summary>
+
+<a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-0-night.svg"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test · Open interactive demo"></picture></a>
+
+Press a key and watch it light up. Try a few together to test shortcuts.
+
+**[Try it ↗](https://game.anan666.cn/Keyboard-Test/)** · [Code](https://github.com/Anan-up/Keyboard-Test) · ★ 2 · Pushed 2026-09-04  
+<sub>HTML · JavaScript · Keyboard events</sub>
 
 <a href="https://game.anan666.cn/Small-fan/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-2-night.svg"><img width="100%" src="./profile/cover-2.svg" alt="Desk Fan · Open interactive demo"></picture></a>
 
@@ -96,7 +96,7 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 
 </details>
 
-**From the archive** · [Drawing Board ↗](https://github.com/Anan-up/Minimalist-Drawing-Board)
+**From the archive** · [NIT Life ↗](https://github.com/Anan-up/NIT-University-Life-Simulator)
 
 <a name="02-activity"></a>&nbsp;
 
@@ -183,7 +183,7 @@ A repository may use more than one language.
 
 <img width="249" alt="03 Collection" src="./profile/icon-2.svg">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/fortune-night.svg"><img width="100%" src="./profile/fortune.svg" alt="Starlight · Take the scenic route today. Lucky charm · North star"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/fortune-night.svg"><img width="100%" src="./profile/fortune.svg" alt="Blue hour · An old idea gets a second chance. Lucky charm · Moonstone"></picture>
 
 <details>
 <summary><strong>Milestone album · 5 of 6 unlocked</strong></summary>
@@ -224,12 +224,12 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 
 <a href="https://anan666.cn/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
 
-**[Full gallery ↗](https://anan666.cn/gallery)** · [Daily wallpaper ↗](https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky0.webp)
+**[Full gallery ↗](https://anan666.cn/gallery)** · [Daily wallpaper ↗](https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky3.webp)
 
 <details>
-<summary><strong>Today’s wallpaper · 2026-12-29</strong></summary>
+<summary><strong>Today’s wallpaper · 2026-12-30</strong></summary>
 
-<a href="https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky0.webp"><img width="100%" src="./assets/gallery/sky0.webp" alt="Daily gallery selection"></a>
+<a href="https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky3.webp"><img width="100%" src="./assets/gallery/sky3.webp" alt="Daily gallery selection"></a>
 
 </details>
 
@@ -242,7 +242,7 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 
 The cat left you a postcard. Can you find the gem that changes with the seasons?
 
-<img width="100%" src="./assets/gallery/sky65.webp" alt="A hidden illustration from my gallery">
+<img width="100%" src="./assets/gallery/sky6.webp" alt="A hidden illustration from my gallery">
 
 Thanks for exploring all the way down here. If you could bring one more object on your desk to life, what would it do?
 
@@ -252,7 +252,7 @@ Thanks for exploring all the way down here. If you could bring one more object o
 
 <div align="center">
 
-*“Build the tiny thing you wish existed.”*  
+*“The best part of a prototype is pressing play.”*  
 <sub>Daily note</sub>
 
 <a href="https://anan666.cn/guestbook"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/guestbook-night.svg"><img width="100%" src="./profile/guestbook.svg" alt="Sign my guestbook"></picture></a>

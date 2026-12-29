@@ -12,7 +12,7 @@
  <path d="M0-57V15" stroke="#e86f66" stroke-width="3"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" calcMode="linear" repeatCount="indefinite"/></path>
  <circle r="6" fill="#ffffff"/></g>
  <path d="M358 35V191" stroke="#a0eaff" opacity=".4" stroke-width="2"/>
- <text x="395" y="58" text-anchor="start" fill="#ffdb96" font-family="Arial,sans-serif" font-size="22" font-weight="600">STUDIO     /     02</text>
+ <text x="395" y="58" text-anchor="start" fill="#ffdb96" font-family="Arial,sans-serif" font-size="22" font-weight="600">TODAY’S PICK     /     02</text>
  <text x="393" y="124" text-anchor="start" fill="#ffffff" font-family="Arial,sans-serif" font-size="41" font-weight="700">24-Hour Clock</text>
  <text x="395" y="172" text-anchor="start" fill="#a0eaff" font-family="Arial,sans-serif" font-size="27" font-weight="500">Date API</text>
    <path class="motion" d="M-170 0H-10l-113 226h-160Z" fill="url(#sheen)"><animateTransform attributeName="transform" type="translate" values="0 0;1103 0;1103 0" keyTimes="0;.26;1" dur="16s" begin="-2s" repeatCount="indefinite"/></path>
