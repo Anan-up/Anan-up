@@ -528,7 +528,8 @@ const titles=parts.map(([title,d],i)=>{
  write('profile/icon-'+i+'.svg',`${svgRoot} width="30" height="21" viewBox="0 0 33 24"><path d="${d}" fill="none" stroke="#388eb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`)
  return `### <img src="./profile/icon-${i}.svg" width="28" alt="">0${i+1} ${title}`
 })
-const quick=parts.map(([title],i)=>'['+title+'](#0'+(i+1)+'-'+title.toLowerCase()+')').join(' · ')
+// Link to GitHub's rendered ID so jumping also works without the page's anchor script.
+const quick=parts.map(([title],i)=>'['+title+'](#user-content-0'+(i+1)+'-'+title.toLowerCase()+')').join(' · ')
 
 if(dimensions.length>=3){
  const pos=(i,r)=>[round(320+Math.sin(i*2*Math.PI/dimensions.length)*r),round(231-Math.cos(i*2*Math.PI/dimensions.length)*r)]
