@@ -11,9 +11,9 @@
 **Hi, I’m Anan.** I turn the things on my desk into tiny web apps. Try switching off my [fan](https://game.anan666.cn/Small-fan/) and watch the blades coast to a stop.
 
 <details>
-<summary><strong>Character card · Level 5 · 421 XP</strong></summary>
+<summary><strong>Character card · Level 5 · 422 XP</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 421 XP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 422 XP"></picture>
 
 I like building things that feel familiar on the first click. Many of my projects fit in a single HTML file. Open one, change a few lines and see what happens.
 
@@ -23,7 +23,9 @@ I like building things that feel familiar on the first click. Many of my project
 
 </details>
 
-<a name="01-studio"></a>
+<a name="01-studio"></a>&nbsp;
+
+<img width="100%" alt="" src="./profile/divider.svg">
 
 <img width="187" alt="01 Studio" src="./profile/icon-0.svg">
 
@@ -96,9 +98,9 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 
 **From the archive** · [Drawing Board ↗](https://github.com/Anan-up/Minimalist-Drawing-Board)
 
-<img width="100%" alt="" src="./profile/divider.svg">
+<a name="02-activity"></a>&nbsp;
 
-<a name="02-activity"></a>
+<img width="100%" alt="" src="./profile/divider.svg">
 
 <img width="218" alt="02 Activity" src="./profile/icon-1.svg">
 
@@ -140,7 +142,7 @@ A repository may use more than one language.
 
 #### Year in review
 
-- **2026 YTD** · 420 contributions across 28 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 421 contributions across 28 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
@@ -175,7 +177,9 @@ A repository may use more than one language.
 
 </details>
 
-<a name="03-collection"></a>
+<a name="03-collection"></a>&nbsp;
+
+<img width="100%" alt="" src="./profile/divider.svg">
 
 <img width="249" alt="03 Collection" src="./profile/icon-2.svg">
 
@@ -208,13 +212,13 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 - ✓ **Lv. 4** · Lilac wings
 - ◇ **Lv. 8** · Sun crown
 
-**421 XP** · 279 XP until Crowned Cat.
+**422 XP** · 278 XP until Crowned Cat.
 
 </details>
 
-<img width="100%" alt="" src="./profile/divider.svg">
+<a name="04-gallery"></a>&nbsp;
 
-<a name="04-gallery"></a>
+<img width="100%" alt="" src="./profile/divider.svg">
 
 <img width="203" alt="04 Gallery" src="./profile/icon-3.svg">
 
@@ -255,7 +259,7 @@ Thanks for exploring all the way down here. If you could bring one more object o
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 41 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 42 contributions in 7 days</sub>
 
 </div>
 
