@@ -198,7 +198,7 @@ function gather(logo){
   <animate attributeName="opacity" values="0;1;1;0;0" keyTimes="0;.03;.12;.16;1" dur="11s" begin="-3s" repeatCount="indefinite"/></circle>`
  }).join('')
  const stroke=logo.replace('stroke-width="6"/>','stroke-width="6" pathLength="100" stroke-dasharray="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes="0;.16;.27;1" dur="11s" begin="-3s" repeatCount="indefinite"/></path>')
- return `<g transform="translate(50 55)"><g><animateTransform attributeName="transform" type="scale" values=".08;.08;1.04;1;1;.08" keyTimes="0;.11;.19;.23;.97;1" dur="11s" begin="-3s" repeatCount="indefinite"/><g transform="translate(-50 -55)">${stroke}</g></g></g>${droplets}`
+ return `<g transform="translate(50 55)"><g><animateTransform attributeName="transform" type="scale" values=".22;.22;1.04;1;1;.22" keyTimes="0;.11;.19;.23;.97;1" dur="11s" begin="-3s" repeatCount="indefinite"/><g transform="translate(-50 -55)">${stroke}</g></g></g>${droplets}`
 }
 
 const bubbles=(count,w,h)=>Array.from({length:count},(_,i)=>`<g transform="translate(${(i*131+11)%w} ${(i*59+28)%h})"><g opacity=".5"><circle r="${4+i%7}" stroke="white" stroke-width="1.5" fill="#70ddff" fill-opacity=".13"/><circle cx="-2" cy="-2" r="1.4" fill="white"/><animateTransform attributeName="transform" type="translate" from="0 45" to="8 -84" dur="${6+i%6}s" begin="-${i*2.3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.75;.5;0" dur="${6+i%6}s" begin="-${i*2.3}s" repeatCount="indefinite"/></g></g>`).join('')
@@ -206,10 +206,10 @@ const ripples=(x,y)=>[0,2,4].map(i=>`<ellipse cx="${x}" cy="${y}" rx="8" ry="2" 
 
 const quotes=['A little motion makes a button feel alive.','Start with one useful button.','Leave room for a little play.','Every quiet detail gets its turn.','A good tool feels familiar on the first click.','Build the tiny thing you wish existed.','The best part of a prototype is pressing play.']
 const quote=quotes[artDay%quotes.length]
-const season=Math.floor(((now.getUTCMonth()+1)%12)/3)
+const season=Math.floor((Number(local.slice(5,7))%12)/3)
 const [label,accent]=[['Winter','a7e6ff'],['Spring','ffcada'],['Summer','83f1de'],['Autumn','ffcc89']][season]
 const sourceLogo=`<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M50 7C42 23 15 48 15 65a35 35 0 1 0 70 0C85 48 58 23 50 7Z" fill="#0a2a4d" stroke="#8cdefd" stroke-width="3"/><path d="M28 76L50 29l22 47" stroke="#fff" stroke-width="7"/><path d="M20 65Q36 54 50 64T80 63" stroke="#53e0f7" stroke-width="6"/><path d="M78 8Q78 20 68 20Q78 20 78 32Q78 20 88 20Q78 20 78 8" fill="#ffe2aa"/></g>`
-const mark=gather(sourceLogo)
+const mark=gather(sourceLogo).replaceAll('begin="-3s"','begin="0s"')
 write('assets/logo.svg',`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 106">${mark}</svg>`)
 const year=now.getUTCFullYear()
 const report=y=>{
@@ -243,7 +243,56 @@ function weather(mode){
  return Array.from({length:night?3:12},(_,i)=>`<g transform="translate(${night?510+i*214:50+i*76} 0)"><g opacity=".84">${shape}<animateTransform attributeName="transform" type="translate" values="${night?'0 -20;-540 260;-540 260':'0 -30;35 155;-20 362'}" keyTimes="${night?'0;.15;1':'0;.5;1'}" begin="-${i*3}s" dur="${night?10:11+i%5}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.9;0;0" keyTimes="${night?'0;.05;.15;1':'0;.25;.99;1'}" dur="${night?10:11+i%5}s" begin="-${i*3}s" repeatCount="indefinite"/></g></g>`).join('')+(event?[0,1,2].map(i=>`<g transform="translate(${145+i*330} ${110-i%2*47})" stroke="#ffdc97" stroke-width="4">${Array.from({length:12},(_,j)=>`<path transform="rotate(${30*j})" d="M0-22V-44"/>`).join('')}<animate attributeName="opacity" values="0;1;0;0" begin="-${i}s" dur="4s" repeatCount="indefinite"/></g>`).join(''):'')
 }
 
-function studioRoom(night,focus){
+// A small original 5x7 alphabet keeps pixel labels consistent in GitHub's image viewer.
+const alphabet={
+ A:'0e11111f111111',B:'1e11111e11111e',C:'0f10101010100f',D:'1e11111111111e',
+ E:'1f10101e10101f',F:'1f10101e101010',G:'0f10101711110f',H:'1111111f111111',
+ I:'0e04040404040e',J:'0702020212120c',K:'11121418141211',L:'1010101010101f',
+ M:'111b1515111111',N:'11191513111111',O:'0e11111111110e',P:'1e11111e101010',
+ Q:'0e11111115120d',R:'1e11111e141211',S:'0f10100e01011e',T:'1f040404040404',
+ U:'1111111111110e',V:'11111111110a04',W:'1111111515150a',X:'11110a040a1111',
+ Y:'11110a04040404',Z:'1f01020408101f','0':'0e11131519110e','1':'040c040404040e',
+ '2':'1e01010e10101f','3':'1e01010e01011e','4':'02060a121f0202','5':'1f10101e01011e',
+ '6':'0e10101e11110e','7':'1f010204080808','8':'0e11110e11110e','9':'0e11110f01010e',
+ '-':'0000001f000000','!':'04040404040004','.':'00000000000606','/':'01010204081010'
+}
+function pixel(str,x,y,size,fill,center=false){
+ let d=''
+ for(const [i,ch] of [...str.toUpperCase()].entries()){
+  const bits=alphabet[ch]
+  if(!bits)continue
+  for(let row=0;row<7;row++){
+   const b=parseInt(bits.slice(row*2,row*2+2),16)
+   for(let col=0;col<5;col++)if(b&(16>>col))d+='M'+(i*6+col)+' '+row+'h1v1h-1Z'
+  }
+ }
+ return `<path d="${d}" transform="translate(${x-(center?(6*str.length-1)*size/2:0)} ${y}) scale(${size})" fill="${fill}" shape-rendering="crispEdges"/>`
+}
+function section(title,d,i){
+ const w=110+18*title.length,number='0'+(i+1),key=number+'-'+title.toLowerCase()
+ const tone=['#86ede5','#ffce91','#d1b5fa','#ffb6cc'][i]
+ write('profile/icon-'+i+'.svg',`${svgRoot} width="${w}" height="42" viewBox="0 0 ${w} 42">
+ <title>${number} ${title}</title><path fill="#152a4b" stroke="#6091b7" stroke-width="2" d="M7 2H${w-7}V6H${w-2}V36H${w-7}V40H7V36H2V6H7Z"/>
+ <path fill="${tone}" d="M7 6H49V36H7Z"/>${pixel(number,12,11,3,'#152a4b')}
+ <path transform="translate(57 9)" d="${d}" fill="none" stroke="${tone}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+ ${pixel(title,91,11,3,'#ffffff')}</svg>`)
+ return `<a name="${key}"></a>\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/icon-${i}.svg">`
+}
+// A gold knot and a pair of blue ribbons echo the existing profile portrait.
+function opening(mark,hue){
+ const stars=Array.from({length:16},(_,i)=>{
+  const x=18+(i*157)%925,y=23+(i*99)%301
+  return `<g class="motion" opacity="0"><animateTransform attributeName="transform" type="translate" values="${x} ${y};90 381" begin="${(i%5)*.08}s" dur="1.5s" fill="freeze"/><animate attributeName="opacity" values="0;1;.85;0" dur="1.5s" begin="${(i%5)*.08}s" fill="freeze"/><path d="M0-8L2-2L7 0L2 2L0 8L-2 2L-7 0L-2-2Z" fill="${i%2?'#fbe8a8':'#bbecff'}"/></g>`
+ }).join('')
+ const pen='M-5 63Q14 42 36 1Q44 -9 43 10L39 60M4 39Q25 31 60 34M55 54Q71 27 67 33L59 55Q106 1 87 46Q79 66 110 37Q131 15 131 33Q109 64 104 51Q99 38 126 29M131 33Q112 74 157 32L147 54Q188 12 173 43Q165 63 201 40M12 75Q107 59 200 68'
+ return `${reduced}${stars}<g transform="translate(42 333) scale(.94)">${mark}</g>
+ <g transform="translate(156 317)"><path d="${pen}" pathLength="100" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="none"><animate attributeName="stroke-dasharray" values="0 100;100 100" begin="0s" dur="2.8s" fill="freeze"/></path></g>
+ <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.56;1" dur="3.4s" fill="freeze"/>
+ ${textAt(160,433,'Tiny tools, playful web experiments.',26,'#e5f6ff','start',500)}</g>
+ <g transform="translate(821 366)"><path d="M-87 -22L-12 0L-49 24L-98 6L-76 1ZM87 -22L12 0L49 24L98 6L76 1Z" fill="#426688" stroke="#97c6de" stroke-width="2"/><path d="M0 0Q-58 -39 -45 2Q-37 27 0 0Q61-39 45 2Q37 27 0 0Z" fill="#254769" stroke="#bddffc" stroke-width="3"/><path d="M0 -16L12 0L0 16L-12 0Z" fill="#ffe2a0" stroke="#b99149" stroke-width="3"/></g>
+ ${pixel(seasonNote,820,415,seasonNote.length>9?3:4,'#'+hue,true)}`
+}
+function studioRoom(night,focus,season=0,weather='Clear'){
   // Two screen pixels per tile. Keep the skyline, furniture and screen in separate layers.
   const ink=night?'#121430':'#302c56', pl=night?'#242952':'#625b94', mid=night?'#474378':'#9484ba'
   const rim=night?'#8a89bd':'#eee4fb', light=night?'#abd8e7':'#fffff5', pink='#ff90bb',gold='#ffdc8d',mint='#7ceadf'
@@ -256,11 +305,15 @@ function studioRoom(night,focus){
   const move=(values,dur)=>`<animateTransform attributeName="transform" type="translate" values="${values}" dur="${dur}s" repeatCount="indefinite"/>`
   const blink=(i)=>`<animate attributeName="opacity" values=".28;1;.28" dur="${2+i%4}s" begin="-${i%5}s" repeatCount="indefinite"/>`
   const star=(x,y,col,i)=>group(x,y,blink(i)+path(col,'M-1-3H1V-1H3V1H1V3H-1V1H-3V-1H-1Z'))
-  const sky=night?['#272669','#5658ae','#eb8db5']:['#52a2eb','#80e4ff','#ffdfc0']
+  const sky=weather==='Storm'?(night?['#171746','#464182','#8171b6']:['#455a97','#93b6dc','#c1e0f8']):night?
+     [['#172765','#466fb2','#a5ceff'],['#352777','#9964ba','#f497ca'],['#152f70','#3569bf','#d08bdd'],['#271864','#ad536b','#edaa75']][season]:
+     [['#5591d4','#a0daff','#fff6ef'],['#79b9ed','#ffd0e6','#fff2ec'],['#309ee1','#9be8ff','#fde5b1'],['#ef8666','#ffce77','#ffded4']][season]
   const frame=night?'#292651':'#70679c',cloud=night?'#9984d2':'#fffffb'
+  const wall=night?[['#2d2b60','#556b91','#41446e'],['#47275c','#94648e','#562669'],['#2a3866','#46658b','#3d3e70'],['#3a2456','#98617a','#4c2e59']][season]:
+    [['#9caee1','#e4f3fe','#b1c4eb'],['#ac91d3','#ffe1e7','#de9ac6'],['#7fb6d1','#fff3d2','#85cdce'],['#b08193','#ffdfb9','#e59782']][season]
   let art=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img">
-  <title>Anan’s studio · ${['Keyboard Test','24-Hour Clock','Small Fan','Mini Air Conditioner'][focus]}</title>
-  <defs>${grad('sky',...sky)}${grad('wall',...(night?['#2d2b60','#716293','#42396d']:['#ae9cd4','#ffe1da','#d39fbe']))}
+  <title>Anan’s studio · ${['Winter','Spring','Summer','Autumn'][season]} · ${weather} · ${['Keyboard Test','24-Hour Clock','Small Fan','Mini Air Conditioner'][focus]}</title>
+  <defs>${grad('sky',...sky)}${grad('wall',...wall)}
   ${grad('wood',...(night?['#805988','#483963']:['#fac8b3','#df8fa4']))}${grad('screen','#202c63','#19548a','#3fbbcc')}
   <clipPath id="edge"><rect width="400" height="180" rx="10"/></clipPath><clipPath id="glass"><rect x="19" y="10" width="203" height="101"/></clipPath></defs>
   <g transform="scale(2)" shape-rendering="crispEdges" clip-path="url(#edge)">`
@@ -274,12 +327,51 @@ function studioRoom(night,focus){
   art+=star(39,27,light,1)+star(146,40,light,3)+star(99,45,light,2)+star(183,18,gold,4)
   const puff='M0 0v-3h9v-3h4v-4h5v-3h9v3h5v4h7v-2h11v3h5v3h11v2Z'
   art+=`<g opacity="${night?.35:.85}">${move('0 0;9 0;0 0',19)}`+[[4,54],[75,67],[147,34],[183,58]].map(([x,y])=>group(x,y,path(cloud,puff)+rect(12,3,18,1,cloud)+rect(42,2,16,1,cloud))).join('')+'</g>'
-  for(let j=0;j<2;j++){
-    const c=night?['#585189','#302e61'][j]:['#8599d1','#57639d'][j]
-    art+=each(16,i=>{
-      const x=12+i*14+j*6,y=61+(i*13+j*9)%20+j*17
-      return path(c,`M${x} ${y}h4v-3h6v3h5v45h-15Z`)+(i%4===1?rect(x+5,y-13,1,12,c)+rect(x+5,y-14,1,1,pink):'')+
-      path(night?gold:'#a4d4fa',each(8,k=>(k*11+i)%5<2?'':`M${x+3+k%2*5} ${y+4+(k>>1)*5}h3v2h-3Z`),'opacity=".68"')
+  // Seasonal landmarks. The sky, skyline and ground can change independently of precipitation.
+  if(season===2){
+    art+=path(night?'#2d487b':'#628ccd','M19 57h16v-6h11v-4h6v-3h7v5h9v6h8v3h12v6H19Z M160 66v-8h8v-4h9v-8h5v-2h7v-4h10v8h8v2h6v4h18v17Z')
+    art+=rect(19,60,203,51,night?'#31518a':'#249fce')+rect(19,82,203,29,night?'#356894':'#37cbd9')
+    art+=rect(19,60,203,1,light)+rect(19,103,203,8,night?'#736d8b':'#ffd8a1')+rect(19,101,203,2,light)
+    art+='<g opacity=".63">'+move('0 0;4 0;0 0',5)+path(light,each(22,i=>'M'+(17+i*37%203)+' '+(61+i*11%38)+'h'+(4+i%9)+'v1h-11Z'))+'</g>'
+    art+='<g opacity=".67">'+move('0 0;-2 1;0 0',4)+path(gold,each(9,i=>'M'+(60+i*7%13)+' '+(62+i*4)+'h'+(2+i*3)+'v1h-5Z'))+'</g>'
+    art+=group(89,66,'<g>'+move('0 0;2 -1;0 0',4)+path(ink,'M-13 0H12L8 5H-9Z M-1-22H0V0H-1Z')+path('#fff8e7','M-3-23V-2H-13ZM1-19L10-2H1Z')+path(pink,'M0-23H7L0-20Z')+'</g>')
+    art+=path(ink,'M25 94H20L30 47H34Z')+group(32,46,path(night?'#155972':'#007664','M-1 1L-14-6H-19V-10H-8L0-2L-9-19H-4L6-8L18-11H28L14-5L4 1H18L24 11L10 4L5 6L10 23L1 14L-1 6L-9 15L-13 29L-16 14L-9 3Z'))
+  }else{
+    for(let j=0;j<2;j++){
+      const c=night?['#585189','#302e61'][j]:['#8599d1','#57639d'][j]
+      art+=each(16,i=>{
+        const x=12+i*14+j*6,y=61+(i*13+j*9)%20+j*17
+        return path(c,'M'+x+' '+y+'h4v-3h6v3h5v45h-15Z')+(i%4===1?rect(x+5,y-13,1,12,c)+rect(x+5,y-14,1,1,pink):'')+
+        path(night?gold:'#a4d4fa',each(8,k=>(k*11+i)%5<2?'':'M'+(x+3+k%2*5)+' '+(y+4+(k>>1)*5)+'h3v2h-3Z'),'opacity=".68"')+
+        (season===0?path('#e1faff','M'+x+' '+y+'v-2h3v-3h8v3h4v3h-5v2h-8v-2Z'):'')
+      })
+    }
+    if(season===0){
+      art+=each(3,i=>group(29+23*i,98+i%2*11,'<g transform="scale('+[1.2,.85,.71][i]+')">'+rect(-2,-8,4,16,ink)+each(3,j=>group(0,-15-j*11,'<g transform="scale('+(1-j*.2)+')">'+path(night?'#115174':'#36839c','M0-23L17 10H-17Z')+path('#e3faff','M0-24L12-1H5V-4H0V-2H-11Z')+'</g>'))+'</g>'))
+      art+=rect(19,108,203,4,'#effbff')+path('#e9fbff','M19 14H222V17H217V25H214V16H210V21H208V16H27V26H25V30H23V18H19Z')
+    }else{
+      const spring=season===1
+      const foliage=spring?['#bb6597','#f599bb','#ffd4df']:['#bb4151','#f78038','#ffd563']
+      const branches='M15 87L34 39L68 18H51L35 28L41 9H35L23 37L10 49Z M31 37L59 43L81 34L62 40Z M23 52L19 9H12V62Z M222 25L203 15L193 12L200 17L222 33Z'
+      art+=path(night?'#301f55':'#754053',branches)
+      art+=[[15,32],[17,16],[28,18],[43,10],[54,16],[64,15],[78,10],[39,38],[53,42],[70,39],[83,33],[94,35],[20,60],[213,22],[204,14],[196,17]].map(([x,y],i)=>group(x,y,round(-8,-6,15,12,foliage[0])+round(-11,-5,14,10,foliage[1])+round(-4,-9,11,12,foliage[2])+path(spring?'#fff8f6':'#ffb062',each(4,j=>'M'+(-8+(i*11+j*7)%18)+' '+(-5+(i*5+j*7)%11)+'h3v2h-3Z')))).join('')
+      const fall=spring?'M0-2h2v4h-4v-2h2Z':'M0-4L1-1L4-3L3 0H5L1 3V5H0V3L-4 0H-2L-3-3L-1-1Z'
+      art+=each(9,i=>'<g><animateTransform attributeName="transform" type="translate" values="0 0;12 34;5 65;21 95" dur="'+(8+i%4)+'s" begin="-'+(i*2.3)+'s" repeatCount="indefinite"/>'+group(19+i*23%191,11,path(foliage[1+i%2],fall))+'</g>')
+    }
+  }
+  if(weather!=='Clear'){
+    const storm=weather==='Storm',snow=weather==='Snow'
+    art+=rect(19,10,203,101,storm?'#22346744':'#5479af22')
+    art+='<g opacity=".72">'+move('0 0;-12 0;0 0',24)+each(4,i=>group(15+57*i,28+(i%2)*7,path(snow?'#dbf5ff':night?'#343966':'#6078aa',puff)))+'</g>'
+    if(storm)art+='<g opacity=".21"><animate attributeName="opacity" values=".12;.55;.12;.12" keyTimes="0;.19;.4;1" dur="9s" repeatCount="indefinite"/>'+path('#ffeba9','M177 18L164 40H173L163 59L184 34H175L186 18Z M169 32L160 33L156 43L162 36H171Z')+'</g>'
+    // Each layer repeats after exactly one tile. No full-screen lightning or strobe.
+    art+=each(2,l=>{
+      const s=snow?4:storm?-17:-8, d=s+' 30'
+      return '<g opacity="'+(l?'.84':'.53')+'">'+move('0 0;'+d,snow?4+l*2:storm ? .42+l*.3:.8+l*.5)+
+      path(snow?'#fff':'#caf6ff',each(6,t=>each(snow?9:14,i=>{
+        const x=(i*(snow?27:17)+l*11)%222+11+t*s,y=t*30-27+(i*13+l*7)%29
+        return 'M'+((x-6+250)%250+6)+' '+y+(snow?(i%4?'h2v2h-2Z':'h1v2h2v1h-2v2h-1v-2h-2v-1h2Z'):storm?'l-4 8h1l4-8Z':'l-2 7h1l2-7Z')
+      })))+'</g>'
     })
   }
   art+=path('#fff','M75 10H86L38 111H27ZM89 10H93L45 111H41ZM198 10H221L173 111H150Z','opacity=".12"')+'</g>'
@@ -333,6 +425,148 @@ function studioRoom(night,focus){
   return art+'</g></svg>'
 }
 
+function secretRoom(night,season){
+  const ink=night?'#101335':'#202647',frame=night?'#273368':'#34537c',light=night?'#86bbdc':'#d5f6ff'
+  const teal=night?'#52c8d0':'#77efd6',gold='#ffdd85',pink='#ff93b1',white='#fff5d9'
+  const coral=['#83d7ff','#f492ce','#fead75','#f98b5e'][season]
+  const svg=(c,d,attrs='')=>'<path fill="'+c+'" d="'+d+'" '+attrs+'/>'
+  const box=(x,y,w,h,c)=>svg(c,'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z')
+  const group=(x,y,content,attr='')=>'<g transform="translate('+x+' '+y+')" '+attr+'>'+content+'</g>'
+  const loop=(n,cb)=>Array.from({length:n},(_,i)=>cb(i)).join('')
+  const move=(v,dur,offset=0)=>'<animateTransform attributeName="transform" type="translate" values="'+v+'" dur="'+dur+'s" begin="-'+offset+'s" repeatCount="indefinite"/>'
+  const shimmer=i=>'<animate attributeName="opacity" values=".3;1;.3" dur="'+(3+i%4)+'s" begin="-'+i+'s" repeatCount="indefinite"/>'
+  const spin=(from,to,dur)=>'<animateTransform attributeName="transform" type="rotate" values="'+from+';'+to+';'+from+'" dur="'+dur+'s" repeatCount="indefinite"/>'
+  const sparkle=(x,y,i)=>group(x,y,shimmer(i)+svg(white,'M0-3H1V0H4V1H1V4H0V1H-3V0H0Z'))
+  let picture='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" width="800" height="360" role="img"><title>The sunken observatory</title><defs>'+
+    '<linearGradient id="water" x2="0" y2="1"><stop stop-color="'+(night?'#204783':'#3cc6d2')+'"/><stop offset=".65" stop-color="'+(night?'#242b6e':'#246fa4')+'"/><stop offset="1" stop-color="'+(night?'#171740':'#304780')+'"/></linearGradient>'+
+    '<clipPath id="bounds"><rect width="400" height="180" rx="10"/></clipPath></defs><g transform="scale(2)" clip-path="url(#bounds)" shape-rendering="crispEdges">'
+  picture+=box(0,0,400,180,'url(#water)')
+  picture+='<g opacity=".12">'+move('0 0;8 0;0 0',14)+svg(light,'M92 0H138L65 142H47ZM145 0H156L82 142H77ZM289 0H354L216 150H210ZM370 0H390L271 142H256Z')+'</g>'
+  picture+=svg(light,loop(102,i=>'M'+(i*67%400)+' '+(i*13%132)+'h1v1h-1Z'),'opacity=".63"')
+  picture+=loop(2,k=>svg(k?ink:frame,loop(27,i=>{
+    const y=96+(i*13+k*9)%29+k*11
+    return 'M'+(i*16)+' '+y+'v-3h5v-4h9v3h6v45h-20Z'
+  }),'opacity=".62"'))
+  // A ruin, beyond the cast-iron observation window.
+  picture+=group(96,90,svg(night?'#222354':'#36598c','M0 41V0H6V-6H18V-12H38V-6H50V0H55V39H45V2H39V9H37V38H32V10H29V2H22V9H20V40H14V8H11V3H9V41Z')+box(0,-2,55,3,frame))
+  const fish=(x,y,i,c)=>group(x,y,'<g>'+move('0 0;9 -2;17 0;8 2;0 0',9+i%5,i)+svg(c,'M-7-4L-2-1H0V-3H6V-2H8V2H6V3H0V1H-2L-7 4Z')+box(4,-1,1,1,ink)+'</g>')
+  picture+=fish(99,61,2,gold)+fish(80,70,4,pink)+fish(108,47,1,white)+fish(275,93,6,teal)
+  const bell='M-26 4V-6H-23V-12H-19V-17H-14V-21H-7V-23H7V-21H14V-17H19V-12H23V-6H26V4H22V7H15V4H10V7H4V4H-3V7H-10V4H-15V7H-22V4Z'
+  const jelly=(x,y,size,c,i)=>group(x,y,'<g>'+move('0 0;3 -6;0 0',7+i,i*2)+'<g transform="scale('+size+')">'+
+    loop(6,j=>group(-18+7*j,3,'<g>'+spin(-8+j,9-j,5+j%3)+svg(j%2?light:c,'M0 0H3V10H7V17H3V26H0V34H4V'+(36+j*2)+'H2V36H-2V24H1V15H5V12H0Z','opacity=".8"')+'</g>'))+
+    svg(c,bell,'transform="translate(0 -3) scale(1.18)" opacity=".15"')+
+    svg(c,bell)+svg('#fff','M-19-10h4v-5h6v-2h5v3h-4v3h-5v5h-6Z M13-13h3v3h-3Z','opacity=".8"')+
+    svg(ink,'M-9-3h3v5h-3ZM5-3h3v5H5ZM-3 0h5v2h-5Z')+svg('#e773a4','M-15 1h4v2h-4ZM10 1h4v2h-4Z')+'</g></g>')
+  picture+=jelly(197,53,1.22,night?'#b398ff':'#e7a7ff',1)+jelly(260,42,.67,teal,2)+jelly(326,75,.49,pink,4)
+  picture+=loop(16,i=>group(47+i*67%307,130,'<g>'+move('0 0;4 -64;0 -130',13+i%8,i*3)+svg('none','M-2-3H2V-2H3V2H2V3H-2V2H-3V-2H-2Z','stroke="'+light+'" stroke-width=".9" opacity=".55"')+box(-2,-2,1,1,'#fff')+'</g>'))
+  picture+=loop(10,i=>sparkle(56+(i*97)%290,22+i*17%80,i))
+  // Branching reef corals and seaweed.
+  const reef='M-3 0V-12H-13V-16H-18V-32H-14V-20H-10V-27H-7V-16H-3V-39H0V-32H5V-46H9V-28H1V-10H7V-19H13V-26H17V-16H11V-6H2V0Z'
+  picture+=[[46,1.2],[71,.8],[142,.55],[243,.72],[311,.8],[348,1.35]].map(([x,s],i)=>group(x,132,'<g transform="scale('+s+')">'+spin(-2,3,6+i%3)+svg(i%2?teal:coral,reef)+'</g>')).join('')
+  // Bolted window frame, side instruments and lamp.
+  const braces='M0 0H400V180H0Z M24 131H376V44H368V30H359V23H344V17H56V23H41V30H32V44H24Z'
+  picture+=svg(ink,braces,'fill-rule="evenodd"')+svg(frame,'M0 0H400V10H349V15H335V9H61V14H49V10H0Z M0 13H20V127H0Z M380 13H400V127H380Z')
+  picture+=loop(11,i=>box(46+30*i,3,4,4,light))+loop(7,i=>box(8,16+17*i,4,4,light)+box(388,16+17*i,4,4,light))
+  picture+=box(30,129,341,2,light)+box(0,132,400,48,frame)+box(0,133,400,3,light)+box(0,156,400,24,ink)+box(0,157,400,2,'#6a769d')
+  picture+=loop(22,i=>box(4+18*i,163,13,12,frame)+box(6+18*i,164,9,2,i%4?light:teal))
+  picture+=group(65,8,box(-1,0,2,21,ink)+box(-6,20,12,7,frame)+svg(ink,'M-7 24H7L14 40H-14Z')+box(-11,37,22,2,gold)+box(-6,40,12,3,white)+svg(gold,'M-9 40H9L24 96H-24Z','opacity=".12"'))
+  picture+=group(49,140,box(-22,-30,44,31,ink)+box(-19,-27,38,19,teal)+box(-17,-25,34,15,frame)+svg(teal,'M-16-17H-9V-21H-3V-16H4V-20H8V-17H15V-15H6V-18H5V-14H-5V-19H-7V-15H-16Z')+box(-17,-5,11,2,pink)+box(9,-5,7,2,gold))
+  // Calico, wearing a brass diving helmet and watching the passing jellyfish.
+  const visor='M-25-10H-22V-17H-17V-21H-10V-24H10V-21H17V-17H22V-10H25V10H22V17H17V21H10V24H-10V21H-17V17H-22V10H-25Z'
+  picture+=group(137,107,box(-16,18,32,20,ink)+box(-13,20,26,15,'#ef9f6d')+box(-18,34,12,5,white)+box(6,34,12,5,white)+
+    svg(ink,visor,'transform="scale(1.14)"')+svg(gold,visor)+svg('#5e8cc1',visor,'transform="scale(.86)"')+
+    svg(white,'M-16-13L-7-7H6L15-14V10H10V15H-10V11H-16Z')+svg('#ec9562','M-16-12L-6-6V-3H-16Z M8-7L15-13V-1H9Z')+svg(ink,'M-8-1h3v6h-3ZM6-1h3v6H6ZM-1 6h3v2h-3Z')+svg(pink,'M-12 5h4v2h-4ZM9 5h4v2H9Z')+
+    svg('#fff','M-17-9h4v-5h7v-3h-9v5h-2Z M12 13h4v-4h-2v2h-2Z')+box(-31,-6,6,16,ink)+box(25,-6,6,16,ink)+box(-29,-4,5,10,gold)+box(24,-4,5,10,gold))
+  // Treasure chest with a floating, faceted seasonal relic.
+  picture+=group(261,143,svg(ink,'M-32 0V-39H-27V-44H27V-39H32V0Z')+box(-29,-38,58,15,'#ae625a')+box(-26,-35,52,12,'#5d374d')+
+    box(-29,-20,58,17,'#b56258')+box(-29,-22,58,4,gold)+box(-23,-18,5,15,gold)+box(18,-18,5,15,gold)+box(-5,-21,10,11,gold)+box(-2,-19,4,6,ink)+
+    loop(11,i=>box(-27+5*i,-26-i%3,5,4,i%2?gold:white))+
+    '<g>'+move('0 0;0 -4;0 0',4)+svg(coral,'M0-64L12-50L0-34L-12-50Z')+svg(white,'M0-64V-50H-12Z')+svg('#662676','M0-34V-50H12Z','opacity=".39"')+'</g>'+
+    sparkle(18,-52,1)+sparkle(-17,-44,3)+sparkle(33,-32,5))
+  picture+=group(355,141,box(-17,-3,34,4,ink)+box(-9,-10,18,8,gold)+svg(ink,visor,'transform="translate(0 -23) scale(.67)"')+svg(light,visor,'transform="translate(0 -23) scale(.56)"')+group(0,-23,'<g>'+spin(-45,55,13)+svg('#db4770','M-3 1L0-12L3 1Z')+svg(ink,'M-3 0L0 11L3 0Z')+'</g>'))
+  return picture+'</g></svg>'
+}
+function atlasArt(night,year,entries){
+ const counts=[0,0,0,0]
+ for(const repo of entries){
+  const date=String(repo.created_at),m=Number(date.slice(5,7))
+  if(date.startsWith(year+'-')&&Number.isInteger(m)&&m>0&&m<=12)counts[Math.floor((m-1)/3)]++
+ }
+ const countLabel=n=>n+' project'+(n===1?'':'s')
+ const total=countLabel(counts.reduce((a,b)=>a+b,0))
+ const ink=night?'#0a1b44':'#244369',foam=night?'#7ce7e4':'#f4fffa',route=night?'#ffde9c':'#195987'
+ const sand=night?'#bd9ba0':'#ffe4a3',rock=night?'#604b78':'#c37969'
+ const leaves=night?'#27808a':'#27a581',glow=night?'#ffe17d':'#fffbde'
+ const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const p=(fill,d,extra='')=>`<path fill="${fill}" d="${d}" ${extra}/>`
+ const r=(x,y,w,h,c)=>p(c,`M${x} ${y}h${w}v${h}h-${w}Z`)
+ const g=(x,y,body,extra='')=>`<g transform="translate(${x} ${y})" ${extra}>${body}</g>`
+ const drift=(dy,dur)=>`<animateTransform attributeName="transform" type="translate" values="0 0;0 ${dy};0 0" dur="${dur}s" repeatCount="indefinite"/>`
+ const text=(x,y,str,anchor='middle',size=12,c='#fff')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-size="${size}" fill="${c}">${str}</text>`
+ const locations=[[78,67],[286,60],[325,159],[131,160]]
+ const jewels=['#93ddff','#ff9cc4','#66e6b5','#ffc57d']
+ const quarterNames=counts.map((n,i)=>'Q'+(i+1)+' · '+countLabel(n))
+ const sea=night?['#192961','#135184','#123766']:['#80d9f1','#4dbedb','#57cdda']
+ let art=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 408" role="img"><title>Project Atlas · ${year}</title><desc>Public repositories by creation date. ${quarterNames.join(', ')}.</desc>
+ <defs><clipPath id="border"><rect width="400" height="204" rx="12"/></clipPath><linearGradient id="sea" x2=".7" y2="1">${sea.map((c,i)=>`<stop offset="${i/2}" stop-color="${c}"/>`).join('')}</linearGradient></defs>
+ <g transform="scale(2)" clip-path="url(#border)" font-family="Arial,sans-serif" font-weight="700"><g shape-rendering="crispEdges">`
+ art+=r(0,0,400,204,'url(#sea)')
+ art+=p(foam,'M-4 70H36V64H76V60H142V63H160V70H191V73H216V77H250V72H275V90H246V95H185V89H159V85H123V82H98V84H49V90H14V94H-4Z M-4 164H14V161H67V155H99V153H131V145H178V150H219V157H257V163H284V164H314V188H261V182H221V178H200V173H157V170H116V175H79V180H49V182H-4Z','opacity=".1"')
+ art+=repeat(3,k=>`<g opacity="${[.17,.3,.53][k]}">${drift(k===1?2:-2,7+3*k)}${p(foam,repeat(39,i=>`M${(53*i+23*k)%400} ${25+(33*i+71*k)%178}h${3+(i*5)%8}v1h-${3+(i*5)%8}Z`))}</g>`)
+ const sparkle='M-1-3H1V-1H3V1H1V3H-1V1H-3V-1H-1Z'
+ art+=repeat(18,i=>g(11+i*73%380,27+i*83%166,`<path fill="${foam}" d="${sparkle}"><animate attributeName="opacity" values=".2;.9;.2" dur="${4+i%4}s" begin="-${i%5}s" repeatCount="indefinite"/></path>`))
+ art+='</g>'
+ const course='M125 66C169 83 178 20 231 60M341 64C408 67 383 120 350 148M281 157C227 169 246 99 166 151'
+ art+=`<path d="${course}" fill="none" stroke="${route}" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>`
+ art+='<g shape-rendering="crispEdges">'
+ // Compass and little sailboat.
+ art+=g(32,150,p(ink,'M-14-7H-10V-11H-6V-14H6V-11H10V-7H14V7H10V11H6V14H-6V11H-10V7H-14Z','opacity=".46"')+p(foam,'M0-19L4-4 17 0 4 4 0 18-4 4-17 0-4-4Z')+p('#f77576','M0-19L4-4 0 0-4-4Z')+p(ink,'M0 0L4 4 0 18ZM0 0L-4-4-17 0Z'))
+ art+=g(182,52,p(foam,'M-22 6h17v1h-17ZM-5 8H14V9H-5ZM-17 11H-8V12H-17Z')+'<g>'+drift(-2,4)+p(ink,'M-16 0H16V3H12V6H-12V3H-16Z M-1 0V-25H1V0Z')+r(-13,1,26,2,'#fc8d50')+p('#ff717e','M1-25H10L7-23 10-21H1Z')+p('#fffce2','M-3-21V-2H-15V-5H-13V-8H-11V-11H-9V-14H-7V-17H-5V-21Z M2-17H4V-14H6V-11H8V-8H10V-5H12V-2H2Z')+r(-12,-5,9,2,'#fbc271')+'</g>')
+ const tree=(x,y,q)=>{
+  const leaf=[night?'#b6ceff':'#f3fbff','#ffabc8',night?'#56cd98':'#8bdf65','#ffb452'][q]
+  const shade=[night?'#6087a8':'#71b6c3','#df648f',leaves,'#e4654e'][q]
+  let stem=p(ink,'M-5 0H6V2H-5Z','opacity=".25"')+r(-1,-12,3,13,'#6a3b58')
+  if(q===0)stem+=p(shade,'M-1-20H1V-16H4V-12H6V-9H4V-7H7V-3H-7V-7H-5V-9H-6V-12H-4V-16H-1Z')+p(leaf,'M-2-20H2V-16H4V-13H-4V-16H-2Z M-5-11H5V-9H-5Z M-6-7H6V-5H-6Z')
+  else if(q===2)stem+=p(shade,'M0-14H9V-12H13V-7H10V-10H5V-11H3V-8H5V-5H2V-7H-2V-10H-7V-8H-11V-12H-8V-14Z')+p(leaf,'M-10-16H-6V-18H-3V-16H1V-19H8V-17H5V-14H0V-11H-4V-14H-10Z')
+  else stem+=p(shade,'M-10-15H-7V-21H6V-17H10V-9H6V-6H-6V-8H-10Z')+p(leaf,'M-11-13V-17H-8V-20H-5V-23H5V-20H7V-16H10V-12H5V-10H-5V-13Z')+p('#fff8ce','M-6-18h4v2h-4ZM2-14h2v2H2Z')
+  return g(x,y,stem)
+ }
+ const house=(x,y,k,q)=>{
+  const roof=['#f76c62','#485caa','#fa985a','#b461a4'][(k+q)%4]
+  return g(x,y,p(ink,'M-7-1H9V2H-7Z','opacity=".32"')+r(-6,-8,13,9,ink)+r(-5,-7,11,7,night?'#9494bf':'#fff6cf')+r(3,-6,3,6,night?'#666093':'#e9b48a')+r(-4,-5,3,5,ink)+r(0,-5,2,3,night?glow:'#417092')+
+   p(ink,'M-8-6V-9H-6V-11H-4V-13H-2V-15H4V-13H6V-11H8V-6Z')+p(roof,'M-7-7V-9H-5V-11H-3V-13H3V-11H5V-9H7V-7Z')+r(-3,-13,6,1,q===0?'#fff':'#ffc6a2'))
+ }
+ const spots=[[-8,-8],[13,-6],[-25,3],[29,3],[-6,7],[12,8],[-34,-5],[31,-8],[44,-1],[-41,4],[-23,-9],[0,-1]]
+ const landmark=q=>{
+  if(q===0)return g(-13,-7,p('#657baf','M-28 0V-5H-23V-11H-19V-16H-14V-21H-9V-29H-4V-34H4V-28H9V-22H13V-17H17V-12H22V-7H27V0Z')+p('#455689','M0-31L19 0H0Z')+p('#eefaff','M-16-16V-22H-10V-29H-5V-34H4V-29H9V-21H13V-16H8V-18H2V-15H-2V-20H-7V-17Z'))
+  if(q===1)return g(-16,-5,r(-11,-23,4,24,'#c8435f')+r(7,-23,4,24,'#c8435f')+r(-15,-19,30,3,'#d5504e')+r(-2,-24,4,6,ink)+r(-16,-25,32,3,'#ed5e55')+p(ink,'M-19-29H-14V-27H14V-29H19V-24H-19Z')+r(-11,-4,4,5,ink)+r(7,-4,4,5,ink))
+  if(q===2)return g(-12,-7,r(-7,-26,14,27,ink)+r(-5,-25,10,25,'#fff8e9')+r(-5,-13,10,6,'#ee5e50')+r(-5,-21,10,4,'#ee5e50')+r(-9,-30,18,5,ink)+r(-6,-35,12,6,ink)+r(-4,-34,8,7,'#ffda66')+p('#ff6862','M-8-34V-37H-4V-40H-1V-43H1V-40H4V-37H8V-34Z')+`<path d="M-5-31L-34-38V-28Z" fill="#fffcd7"><animate attributeName="opacity" values=".12;.8;.12" dur="6s" repeatCount="indefinite"/></path>`)
+  return g(-10,-9,r(-8,-22,17,23,ink)+r(-6,-20,13,20,night?'#ac8ca6':'#ffeab9')+p('#db6760','M-10-20V-24H-7V-27H-4V-30H4V-27H7V-24H10V-20Z')+'<g transform="translate(0 -19)"><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="20s" repeatCount="indefinite"/>'+repeat(4,i=>`<g transform="rotate(${90*i})">${r(-1,-17,2,18,ink)}${r(0,-17,5,11,'#fff6c8')}</g>`)+r(-2,-2,4,4,ink)+'</g></g>')
+ }
+ const island=(q,n)=>{
+  const grass=night?['#91b6cd','#6aa3a6','#53bb96','#c3987d'][q]:['#ecf9ff','#b3df83','#7bd57a','#f3bc60'][q]
+  const shape=[33,42,51,54,58,57,53,48,42,28]
+  const contour=repeat(shape.length,(i)=>{
+   const l=shape[i]-((i*13+q*7)%8),w=l+shape[i]-((i*5+q*11)%7)
+   return `M-${l} ${i*3-15}h${w}v3h-${w}Z`
+  })
+  let body='<g opacity=".38"><g transform="scale(1.22 1.65)">'+p(foam,contour)+'</g></g>'
+  body+=g(0,3,'<g transform="scale(1.12 1.32)">'+p(foam,contour)+'</g>')+g(0,5,p(rock,contour))+g(0,2,p(sand,contour))
+  body+='<g transform="scale(.91 .88)">'+p(grass,contour)+'</g>'+p(sand,'M-37-1H-10V-6H4V-3H-6V1H29V4H4V13H1V4H-37Z')
+  body+=p(jewels[q],repeat(8,i=>`M${-38+i*10} ${7-(i*3)%11}h2v2h-2Z`))
+  body+=tree(-36,-4,q)+tree(28,-6,q)+landmark(q)
+  if(n<3)body+=tree(12,1,q)+tree(39,2,q)
+  body+=tree(-43,3,q)
+  body+=spots.slice(0,Math.min(n,spots.length)).map(([x,y],i)=>({x,y,i})).sort((a,b)=>a.y-b.y).map(o=>house(o.x,o.y,o.i,q)).join('')
+  body+=r(-3,12,7,11,'#764766')+repeat(4,i=>r(-2,13+i*3,5,2,'#dba572'))
+  return body
+ }
+ art+=locations.map(([x,y],i)=>g(x,y,island(i,counts[i]))).join('')
+ art+='</g>'
+ art+=locations.map(([x,y],i)=>g(x,y+32,`<rect x="-55" y="-8" width="110" height="18" rx="6" fill="#132d54" stroke="${jewels[i]}"/>`+text(0,5,quarterNames[i],'middle',12))).join('')
+ art+=text(15,17,'Project Atlas','start',13,night?'#f1fdff':ink)+text(385,17,year+' · '+total,'end',12,night?'#f1fdff':ink)
+ return art+'</g></svg>'
+}
 function cityArt(night,year,entries){
  const months='Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
  const records=new Map(entries.filter(([date,n])=>date.startsWith(year+'-')&&Number.isFinite(n)&&n>=0))
@@ -407,20 +641,71 @@ const stage=gates.filter(gate=>xp>=gate).length-1
 const companion=formNames[stage]+' Cat'
 const highlight='#ffffff'
 const seasonNote=(event||label).toUpperCase()
-panel('passport',800,266,night=>{
- const id=night?portraitNight:portraitDay
- const source=fs.readFileSync('assets/gallery/sky'+id+'.webp').toString('base64')
- return `<clipPath id="portrait"><path d="M0 0H316L255 266H0Z"/></clipPath>
- <g clip-path="url(#portrait)"><image width="316" height="266" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,${source}"/></g>
- <path d="M316 0L255 266" stroke="url(#rim)" stroke-width="6"/><path d="M326 0L265 266" stroke="url(#rim)" stroke-width="2"/>
- ${textAt(350,51,'ANAN   /   WEB MAKER',23,gold,'start',700)}
- ${textAt(348,108,greeting+', traveler!',38,highlight,'start',700)}
- ${textAt(350,151,'Builder    /    Water    /    LV. '+level,25,ice,'start')}
- <rect x="350" y="181" width="396" height="11" rx="5" fill="${night?'#0d2641':'#c0deee'}"/>
- <rect x="350" y="181" width="${xp%100*3.96}" height="11" rx="5" fill="${night?'url(#gem)':'#0086af'}"/>
- ${textAt(350,231,xp+' XP',24,highlight,'start') + textAt(746,231,(100-xp%100)+' XP to level up',22,ice,'end',500)}
- <g transform="translate(740 43)"><path d="M0 -20Q1 -2 17 0Q1 2 0 20Q-1 2 -17 0Q-1 -2 0 -20" fill="url(#rim)"/></g>`
+const rarity=['Common','Rare','Epic','Legendary'][stage]
+const gear=['Leaf pin','Seafoam scarf','Lilac wings','Sun crown']
+const costume=gear.slice(0,stage+1)
+const cardNo='AN-'+joined.replaceAll('-','').slice(2)
+panel('passport',800,315,night=>{
+ const pic=fs.readFileSync('assets/gallery/sky'+(night?portraitNight:portraitDay)+'.webp').toString('base64')
+ const stars=Array.from({length:4},(_,i)=>`<path d="M0-13L4-4L14-4L6 3L9 13L0 7L-9 13L-6 3L-14-4L-4-4Z" fill="${i<=stage?gold:ice}" opacity="${i<=stage?1:.22}" transform="translate(${634+i*37} 135)"/>`).join('')
+ return `<clipPath id="portrait"><path d="M0 0H300L246 315H0Z"/></clipPath>
+ <g clip-path="url(#portrait)"><image width="300" height="315" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,${pic}"/>
+ <rect y="253" width="261" height="62" fill="#0a2343" opacity=".84"/>${pixel(cardNo,38,273,3.6,'#d5f4ff')}</g>
+ <path d="M300 0L246 315M310 0L256 315" stroke="url(#rim)" stroke-width="4"/>
+ ${pixel('ANAN',340,33,6,highlight)}
+ ${textAt(755,67,'LV. '+level,31,gold,'end',700)}
+ ${textAt(339,106,'Web maker   /   Water',24,ice,'start')}
+ ${textAt(339,148,rarity+'  ·  Builder',26,highlight,'start') +stars}
+ <path d="M340 169H756" stroke="url(#rim)" opacity=".75" stroke-width="2"/>
+ ${textAt(340,208,greeting+', traveler!',27,highlight,'start',500)}
+ <rect x="340" y="229" width="415" height="12" rx="6" fill="${night?'#071b3a':'#c3deee'}"/>
+ <rect x="340" y="229" width="${xp%100*4.15}" height="12" rx="6" fill="${night?'url(#gem)':'#0086af'}"/>
+ ${textAt(340,281,xp+' XP',24,highlight,'start')+textAt(755,281,(100-xp%100)+' XP to level up',22,ice,'end',500)}`
 })
+// Use the same UTC dates as GitHub's public squares. Missing dates don't count as zero.
+const daily=history.get(today)
+const lastSeven=days.slice(-7)
+const activeWeek=lastSeven.filter(([,n])=>n>0).length
+const quests=[
+ ['Make a contribution today',daily,1],
+ ['Reach three contributions today',daily,3],
+ ['Be active on three of seven days',lastSeven.at(-1)[0]===today?activeWeek:null,3]
+]
+const done=quests.filter(([,n,limit])=>n>=limit).length
+panel('quests',800,266,`${pixel('DAILY QUESTS',36,31,4,gold)}${textAt(758,57,today+' UTC',23,ice,'end')}
+ ${quests.map(([goal,n,target],i)=>{
+ const ok=n>=target
+ return `<g transform="translate(0 ${104+i*61})"><rect x="38" y="-21" width="27" height="27" rx="5" stroke="${ice}" stroke-width="3" fill="none"/>${ok?`<path d="M44 -8l6 7 14-18" stroke="${ice}" fill="none" stroke-width="5"/>`:''}
+ ${textAt(86,0,goal,25,highlight,'start',500)}
+ <rect x="534" y="-13" width="120" height="12" rx="6" fill="${ice}" opacity=".22"/>
+ <rect x="534" y="-13" width="${Math.min(1,(n||0)/target)*120}" height="12" rx="6" fill="${ok?ice:gold}"/>
+ ${textAt(757,0,n==null?'N/A':Math.min(target,n)+' / '+target,24,ok?ice:gold,'end')}</g>`
+ }).join('')}`)
+// Branches name languages found in the project scan and tools from the existing toolbox.
+const skillGroups=[['INTERFACE',['HTML','CSS','JavaScript']],['DATA',['PHP','SQLite']],['AUTOMATION',['Python','Shell']]]
+panel('tree',800,450,`${pixel('SKILL TREE',400,29,4,gold,true)}
+ <path d="M400 74V100H140V145 M400 100V145 M400 100H660V145" stroke="${ice}" opacity=".68" fill="none" stroke-width="3"/>
+ <path d="M400 78L412 100L400 122L388 100Z" fill="url(#gem)"/>
+ ${skillGroups.map(([key,skills],j)=>{
+ const x=140+260*j,tint=[ice,gold,'#f7c5ff'][j]
+ return `<g transform="translate(${x} 154)">
+ ${pixel(key,0,0,3.1,tint,true)}
+ <path d="M0 28V49${skills.slice(1).map((_,k)=>'M0 '+(103+77*k)+'v23').join('')}" stroke="${tint}" stroke-width="3" stroke-dasharray="5 6"/>
+ ${skills.map((skill,k)=>`<g transform="translate(0 ${76+77*k})">
+ <rect x="-106" y="-27" width="212" height="54" rx="13" fill="${tint}" fill-opacity=".11" stroke="${tint}" stroke-width="2"/>
+ <path d="M-84 -8L-76 0L-84 8L-92 0Z" fill="${tint}"/>
+ ${textAt(7,9,skill,24,highlight)}</g>`).join('')}</g>`
+ }).join('')}`,false)
+const mapProjects=ordered.filter(p=>p.created_at.startsWith(year+'-'))
+const mapLinks=[0,1,2,3].map(q=>{
+ const projects=mapProjects.filter(p=>Math.floor((Number(p.created_at.slice(5,7))-1)/3)===q)
+ return projects.length?'**Q'+(q+1)+'** · '+projects.map(p=>'['+(pretty[p.name]||p.name.replaceAll('-',' '))+']('+base+'/'+p.name+')').join(' · '):''
+}).filter(Boolean).join('\n\n')
+themes('atlas',night=>atlasArt(night,year,mapProjects))
+themes('secret',night=>secretRoom(night,season))
+const weatherIndex=Math.floor(Math.abs(Math.sin((artDay*2+Number(dayTime))*7381.729))*1000)%10
+const conditions=[['Clear','Clear','Clear','Clear','Snow','Snow','Snow','Snow','Rain','Storm'],['Clear','Clear','Clear','Clear','Clear','Rain','Rain','Rain','Rain','Storm'],['Clear','Clear','Clear','Clear','Clear','Clear','Rain','Rain','Storm','Storm'],['Clear','Clear','Clear','Clear','Clear','Clear','Rain','Rain','Rain','Storm']]
+const skyState=conditions[season][weatherIndex]
 const draws=[
  ['Tailwind','A small push will carry you further.','Paper plane'],
  ['Blue hour','An old idea gets a second chance.','Moonstone'],
@@ -470,7 +755,7 @@ panel('album',780,354,specimens.map(([name,v,n,unit,path],i)=>{
  <path d="${earned?path:'M-12-3H12V15H-12ZM-7-3V-9A7 7 0 0 1 7-9V-3'}" fill="none" stroke="${earned?'#ffde98':'#cce4ed'}" stroke-width="${earned&&[1,5].includes(i)?6:3}" transform="scale(${earned&&[1,5].includes(i) ? .48 : 1})" stroke-linejoin="round"/>
  ${textAt(0,77,name,24,highlight)}${textAt(0,103,n+' '+unit,21,ice,'middle',400)}</g>`
 }).join(''))
-themes('room',night=>studioRoom(night,focus))
+themes('room',night=>studioRoom(night,focus,season,skyState))
 themes('city',night=>cityArt(night,year,all))
 const spotlights=[
  ['Keyboard-Test','Keyboard Test','Keyboard events','Press a key and watch it light up. Try a few together to test shortcuts.'],
@@ -524,10 +809,7 @@ const parts=[
  ['Collection','M2 9l5-5h10l5 5-10 12zM2 9h20M12 21L8 9l4-5 4 5z'],
  ['Gallery','M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0']
 ]
-const titles=parts.map(([title,d],i)=>{
- write('profile/icon-'+i+'.svg',`${svgRoot} width="30" height="21" viewBox="0 0 33 24"><path d="${d}" fill="none" stroke="#388eb8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`)
- return `### <img src="./profile/icon-${i}.svg" width="28" alt="">0${i+1} ${title}`
-})
+const titles=parts.map(([title,d],i)=>section(title,d,i))
 // Link to GitHub's rendered ID so jumping also works without the page's anchor script.
 const quick=parts.map(([title],i)=>'['+title+'](#user-content-0'+(i+1)+'-'+title.toLowerCase()+')').join(' · ')
 
@@ -570,14 +852,36 @@ function kitty(step,night){
  const body=sprite.map((row,y)=>[...row].map((c,x)=>c==='.'?'':`<rect x="${x}" y="${y}" width="1" height="1" fill="${({b:'#173655',w:wool,p:'#ff91a6',c:scarf})[c]}"/>`).join('')).join('')
  const crown='<path fill="#e3951a" d="M10-4l2 1 1-2 1 2 2-1-1 3h-4Z"/><path fill="#ffdd61" d="M11-3h4v1h-4Z"/>'
  const wings='<path d="M8 7H5V6H3V4H2V1L5 3H7L9 5Z" fill="#ad9fee" stroke="#4b579b" stroke-width=".5"/><path d="M3 3l4 2H5L3 4Z" fill="#fff"/>'
- const leaves='<path d="M13 2V-1h-2V-3h2v2h1v-2h2v2h-2v3Z" fill="#4aab79"/>'
+ const leaves='<path d="M13 2V-1h-2V-3h2v2h1v-2h2v2h-2v3Z" transform="translate(0 0)" fill="#4aab79"/>'
  const bandana='<path d="M11 7H7V6H5V5H3V7H5V8H11Z" fill="#39b7df"/>'
  const outline=night?sprite.map((row,y)=>[...row].map((c,x)=>c==='.'?'':'M'+x+' '+y+'h1v1h-1Z').join('')).join(''):''
- return (night?'<path d="'+outline+'" fill="#8bcee9" stroke="#8bcee9" stroke-width=".52"/>':'')+body+[leaves,bandana,wings,wings+crown][step]
+ return (night?'<path d="'+outline+'" fill="#8bcee9" stroke="#8bcee9" stroke-width=".52"/>':'')+body+(step<3?leaves:'')+(step>0?bandana:'')+(step>1?wings:'')+(step>2?crown:'')
 }
 const paws=[3,6,10,13].map((x,i)=>`<path fill="#173655" d="M${x} 10h2v2h-2Z"><animateTransform attributeName="transform" type="translate" values="-1 0;0 -1;1 0;0 0" calcMode="discrete" begin="${i%2?'-.3s':'0s'}" dur=".6s" repeatCount="indefinite"/></path>`).join('')
-const pace=(recentWeek>=10?15:28)+'s'
-themes('shore',night=>`${svgRoot} viewBox="0 0 800 98"><path fill="${night?'#214e70':'#bae4f5'}" d="M0 85Q100 70 200 85T400 85T600 85T800 85V98H0Z"/><path stroke="#67ccef" d="M0 83H800"/><g><animateTransform attributeName="transform" type="translate" values="${recentWeek?'6 34;726 34;726 34;6 34;6 34':'366 39;366 41;366 41;366 39;366 39'}" keyTimes="0;.48;.5;.98;1" dur="${pace}" repeatCount="indefinite"/><g transform="scale(4)" shape-rendering="crispEdges"><g><animateTransform attributeName="transform" type="translate" values="0 0;17 0;0 0" calcMode="discrete" keyTimes="0;.49;.99" dur="${pace}" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;-1 1;1 1" calcMode="discrete" keyTimes="0;.49;.99" dur="${pace}" repeatCount="indefinite"/>${kitty(stage,night)}${recentWeek?(night?paws.replaceAll('#173655','#82b2d6'):paws):''}</g></g></g></g></svg>`)
+// The cat follows the sand to the water and pauses as the greeting appears.
+const pace=(recentWeek>=10?16:recentWeek?22:30)+'s'
+themes('shore',night=>{
+ const bg=night?['#0b1633','#253974','#af7eaa','#19547c','#152a49']:['#94d9f6','#ffe6bf','#ffaf86','#348bae','#f6d299']
+ const foam=Array.from({length:24},(_,i)=>`<path d="M${i*77%800} ${111+i*43%44}h${6+i*7%31}" stroke="${i%4?'#b8e6ed':'#ffefb2'}" stroke-width="3"><animate attributeName="opacity" values=".12;.68;.12" dur="${2+i%4}s" begin="-${i*.7}s" repeatCount="indefinite"/></path>`).join('')
+ const pinpricks=Array.from({length:36},(_,i)=>`<path d="M${i*193%800} ${9+i*101%88}h3v3h-3Z" fill="#fff" opacity=".62"/>`).join('')
+ return `${svgRoot} viewBox="0 0 800 222"><defs>
+ <linearGradient id="sunset" x2="0" y2="1"><stop stop-color="${bg[0]}"/><stop offset=".64" stop-color="${bg[1]}"/><stop offset="1" stop-color="${bg[2]}"/></linearGradient>
+ <clipPath id="end"><rect width="800" height="222" rx="21"/></clipPath>
+ </defs><g clip-path="url(#end)" shape-rendering="crispEdges">
+ <rect width="800" height="110" fill="url(#sunset)"/>${night?pinpricks:''}
+ <circle cx="674" cy="69" r="28" fill="#fff3c6"/><circle cx="674" cy="69" r="38" fill="#fff3c6" opacity=".19"/>
+ <path d="M0 95H36V88H79V78H94V85H108V93H132V102H198V111H0ZM800 73H764V90H741V100H718V111H800Z" fill="${night?'#131f41':'#64779c'}"/>
+ <rect y="108" width="800" height="114" fill="${bg[3]}"/>${foam}
+ <path d="M659 110h31m-41 6h43m-33 7h39m-42 7h29m-51 9h42" stroke="#ffebb7" stroke-width="3" opacity=".6"/>
+ <path fill="${bg[4]}" d="M0 140H120V146H236V151H342V158H430V163H542V170H624V183H714V191H800V222H0Z"/>
+ <path fill="none" stroke="#d1fbfc" stroke-width="6" d="M0 140H120V146H236V151H342V158H430V163H542V170H624V183H714V191H800"><animateTransform attributeName="transform" type="translate" values="0 -3;0 5;0 -3" dur="5s" repeatCount="indefinite"/></path>
+ <g transform="translate(550 139)"><animateTransform attributeName="transform" type="translate" values="-84 123;529 132;529 132;826 165;826 165" keyTimes="0;.47;.79;.99;1" dur="${pace}" repeatCount="indefinite"/>
+ <ellipse cx="38" cy="54" rx="40" ry="5" opacity=".19"/>
+ <g transform="scale(4.5)">${kitty(stage,night)}<g><animate attributeName="opacity" values="1;0;1;1" calcMode="discrete" keyTimes="0;.47;.79;1" dur="${pace}" repeatCount="indefinite"/>${night?paws.replaceAll('#173655','#82b2d6'):paws}</g>
+ <path fill="${night?'#82b2d6':'#173655'}" d="M3 10h3v2h-3ZM11 10h3v2h-3Z" opacity="0"><animate attributeName="opacity" values="0;1;0;0" calcMode="discrete" keyTimes="0;.47;.79;1" dur="${pace}" repeatCount="indefinite"/></path></g></g>
+ <g><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.18;.42;.91;1" dur="${pace}" repeatCount="indefinite"/>
+ ${pixel('See you by the sea!',344,42,4.8,night?'#fff7df':'#183457',true)}</g></g></svg>`
+})
 panel('forms',800,204,night=>gates.map((min,i)=>`<g transform="translate(${100+200*i} 0)">
  ${stage===i?'<rect x="-91" y="12" width="182" height="180" fill="url(#rim)" fill-opacity=".19" stroke="url(#rim)" stroke-width="2" rx="16"/>':''}
  <g transform="translate(-48 55) scale(5.6)" shape-rendering="crispEdges" opacity="${i>stage ? .42 : 1}">${kitty(i,night)}</g>
@@ -589,7 +893,7 @@ for(const [mode,id] of [['day',light],['dusk',dark]]){
  const stars=Array.from({length:16},(_,i)=>`<g transform="translate(${(i*137+17)%870} ${10+(i*53)%103})"><path fill="#${c}" d="M0 -5 Q0 0 4 0 Q0 0 0 5 Q0 0 -4 0 Q0 0 0 -5"><animate attributeName="opacity" values=".15;1;.15" dur="${3+i%4}s" begin="-${i*.6}s" repeatCount="indefinite"/></path><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;3 -7;0 0" dur="${5+i%6}s" repeatCount="indefinite"/></g>`).join('')
  const waves=[85,96,106].map((y,i)=>`<path fill="#${c}" opacity=".${i+1}" d="M0 ${y} q110 -22 220 0 t220 0 220 0 220 0 220 0 220 0 v70 H0Z"><animateTransform attributeName="transform" type="translate" from="-440 0" to="0 0" dur="${13+i*6}s" repeatCount="indefinite"/></path>`).join('')
  const art=fs.readFileSync('assets/gallery/sky'+id+'.webp').toString('base64')
- const hue=season===0?c:accent
+ const hue=event?c:season===0?"bce6ff":accent
  const flecks=Array.from({length:23},(_,i)=>{
  const x=(i*113+31)%950,y=(i*197+12)%320
  const dot=[`<path d="M-4 0H4M0 -4V4M-3 -3L3 3M-3 3L3 -3" stroke="white"/>`,`<path d="M0 0Q-9 -7 1 -12Q10 -7 0 0Z" fill="#ffcedd"/>`,`<circle r="5" stroke="#c0fcff" fill="none" stroke-width="1.5"/>`,`<path d="M0 0Q-4 -9 9 -10Q12 0 0 0Z" fill="#ffbe71"/>`][season]
@@ -597,15 +901,12 @@ for(const [mode,id] of [['day',light],['dusk',dark]]){
  }).join('')
  const head=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 500">
  <defs><clipPath id="rim"><rect width="960" height="500" rx="28"/></clipPath>
- <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#${a}" stop-opacity="0"/><stop offset=".5" stop-color="#${a}" stop-opacity=".05"/><stop offset=".84" stop-color="#081d34" stop-opacity=".91"/><stop offset="1" stop-color="#07192d"/></linearGradient>
+ <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#${a}" stop-opacity="0"/><stop offset=".5" stop-color="#${a}" stop-opacity=".05"/><stop offset=".84" stop-color="#132748" stop-opacity=".96"/><stop offset="1" stop-color="#0c1e38"/></linearGradient>
  <linearGradient id="glint"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
  <g clip-path="url(#rim)"><rect width="960" height="500" fill="#${a}"/><image width="960" height="500" preserveAspectRatio="xMidYMin slice" xlink:href="data:image/webp;base64,${art}"/>
  <rect width="960" height="500" fill="url(#veil)"/>${mode==='dusk'?aurora():''}${weather(mode)}${flecks}${bubbles(14,960,340)}${ripples(730,457)}
  <g transform="translate(60 294)">${stars}</g>
- <g transform="translate(42 333) scale(.94)">${mark}</g>
- <g font-family="Verdana,Arial,sans-serif"><text x="156" y="394" fill="white" font-size="69" font-weight="bold" letter-spacing="-3">Anan</text>
- <text x="160" y="430" fill="#def3ff" font-size="22">Tiny tools, playful web experiments.</text>
- <circle cx="692" cy="391" r="6" fill="#${hue}"/><text x="702" y="399" font-size="18" font-weight="bold" fill="#${hue}" letter-spacing="1">${seasonNote}</text></g>
+ ${opening(mark,hue)}
  <g transform="translate(0 376)">${waves.replaceAll(c,hue)}</g>
  <path fill="url(#glint)" d="M-200 0H0L-220 500H-420Z"><animateTransform attributeName="transform" type="translate" values="0 0;1400 0;1400 0" keyTimes="0;.38;1" dur="14s" repeatCount="indefinite"/></path></g></svg>`
 
@@ -630,20 +931,26 @@ ${quick}
 
 </div>
 
-${pair('passport','Anan · Web maker · '+greeting+', traveler! · Level '+level+' · '+xp+' XP')}
+**Hi, I’m Anan.** I turn the things on my desk into tiny web apps. Try switching off my [fan](https://game.anan666.cn/Small-fan/) and watch the blades coast to a stop.
 
-I build browser versions of things on my desk. Switch off my [desk fan](https://game.anan666.cn/Small-fan/) and the blades keep spinning for a moment. Getting little details like that right is my favorite part.
+<details>
+<summary><strong>Character card · Level ${level} · ${xp} XP</strong></summary>
 
-Many of my projects fit in a single HTML file. Pick one, change a few lines and see what happens.
+${pair('passport','Anan · '+cardNo+' · '+rarity+' · Level '+level+' · '+xp+' XP')}
+
+I like building things that feel familiar on the first click. Many of my projects fit in a single HTML file. Open one, change a few lines and see what happens.
 
 <img src="./assets/toolbox.svg" width="210" alt="HTML, CSS, JavaScript, PHP, SQLite">
+
+<sub>My card’s rarity follows the four stages of my pixel cat.</sub>
+
+</details>
 
 ${titles[0]}
 
 <a href="https://game.anan666.cn/${spotlights[focus][0]}/">${pair('room','Pixel studio with a keyboard, clock, fan and air conditioner. Today’s spotlight is '+title+'.')}</a>
 
-**Today’s spotlight · ${title}**  
-Look for the gold spark in the room.
+<sub>${label} · ${skyState} · Follow the gold spark to try ${title}.</sub>
 
 ${features[focus]}
 
@@ -666,6 +973,15 @@ ${recent}
 
 </details>
 
+<details>
+<summary><strong>Skill tree · Web development and tools</strong></summary>
+
+${pair('tree','Interface · HTML, CSS, JavaScript. Data · PHP and SQLite. Automation · Python and Shell.')}
+
+<sub>Branches group the languages and tools I use by purpose.</sub>
+
+</details>
+
 **From the archive** · [${pretty[discovery.name]||discovery.name.replaceAll('-',' ')} ↗](${base}/${discovery.name})
 
 ${divider}
@@ -674,7 +990,25 @@ ${titles[1]}
 
 ${pair('city',year+' contribution city. Each building shows one month of GitHub contributions.')}
 
-${years.split('\n')[0]}
+<details>
+<summary><strong>Daily quests · ${done} of 3 complete</strong></summary>
+
+${pair('quests',quests.map(([name,v,n])=>name+' · '+(v==null?'unavailable':Math.min(v,n)+' of '+n)).join(' / '))}
+
+<sub>Updated twice a day from the public contribution calendar. Daily goals follow UTC.</sub>
+
+</details>
+
+<details>
+<summary><strong>Project islands · ${year} · ${mapProjects.length} projects</strong></summary>
+
+${pair('atlas',year+' projects grouped by the quarter each repository was created')}
+
+${mapLinks||'The first island is waiting for a new project.'}
+
+<sub>Grouped by repository creation date in UTC. Forks and this profile are excluded.</sub>
+
+</details>
 
 <details>
 <summary><strong>Activity, language radar and annual reports</strong></summary>
@@ -739,7 +1073,11 @@ ${pair('album','Unlocked milestones · '+unlocked.map(s=>s[0]).join(', '))}
 
 ${pair('forms','Sprout at 0 XP, Sailor at 100, Winged at 300, Crowned at 700')}
 
-Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat changes form as XP grows and picks up speed when I’m active.
+Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat picks up speed when I’m active.
+
+**Equipped** · ${(stage===3?costume.slice(1):costume).join(' · ')}
+
+${gear.map((item,i)=>'- '+(stage>=i?'✓':'◇')+' **Lv. '+(1+gates[i]/100)+'** · '+item).join('\n')}
 
 **${xp} XP** · ${stage===3?'All four forms unlocked.':(gates[stage+1]-xp)+' XP until '+formNames[stage+1]+' Cat.'}${complete?'':' Calendar coverage is partial.'}
 
@@ -763,7 +1101,11 @@ ${titles[3]}
 <details>
 <summary>✧ There’s a folded note under the keyboard…</summary>
 
-**You found my secret postcard!**
+**You found the underwater observatory!**
+
+${pair('secret','Hidden room with a diving cat, jellyfish and a treasure chest')}
+
+The cat left you a postcard. Can you find the gem that changes with the seasons?
 
 <img width="100%" src="./assets/gallery/sky${secret}.webp" alt="A hidden illustration from my gallery">
 
@@ -786,8 +1128,6 @@ Thanks for exploring all the way down here. If you could bring one more object o
 
 </div>
 
-${pair('shore',companion+' '+pet.toLowerCase()+' along the shore')}
-
-${picture('profile/day-wave.svg','profile/dusk-wave.svg','')}
+${pair('shore',companion+' at the shore · See you by the sea!')}
 `
 write('README.md',md)
