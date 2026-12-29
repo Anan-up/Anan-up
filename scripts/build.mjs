@@ -276,7 +276,7 @@ function section(title,d,i){
  <path fill="${tone}" d="M7 6H49V36H7Z"/>${pixel(number,12,11,3,'#152a4b')}
  <path transform="translate(57 9)" d="${d}" fill="none" stroke="${tone}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
  ${pixel(title,91,11,3,'#ffffff')}</svg>`)
- return `<a name="${key}"></a>\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/icon-${i}.svg">`
+ return `<a name="${key}"></a>&nbsp;\n\n${divider}\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/icon-${i}.svg">`
 }
 // A gold knot and a pair of blue ribbons echo the existing profile portrait.
 function opening(mark,hue){
@@ -984,8 +984,6 @@ ${pair('tree','Interface · HTML, CSS, JavaScript. Data · PHP and SQLite. Autom
 
 **From the archive** · [${pretty[discovery.name]||discovery.name.replaceAll('-',' ')} ↗](${base}/${discovery.name})
 
-${divider}
-
 ${titles[1]}
 
 ${pair('city',year+' contribution city. Each building shows one month of GitHub contributions.')}
@@ -1082,8 +1080,6 @@ ${gear.map((item,i)=>'- '+(stage>=i?'✓':'◇')+' **Lv. '+(1+gates[i]/100)+'** 
 **${xp} XP** · ${stage===3?'All four forms unlocked.':(gates[stage+1]-xp)+' XP until '+formNames[stage+1]+' Cat.'}${complete?'':' Calendar coverage is partial.'}
 
 </details>
-
-${divider}
 
 ${titles[3]}
 
