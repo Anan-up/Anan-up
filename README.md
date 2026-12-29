@@ -2,34 +2,61 @@
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan · Tiny tools and playful web experiments"></picture>
 
-**[Repositories](https://github.com/Anan-up?tab=repositories) · [Blog](https://anan666.cn/posts) · [Gallery](https://anan666.cn/gallery) · [Guestbook](https://anan666.cn/guestbook)**
+**[Repositories](https://github.com/Anan-up?tab=repositories) · [Blog](https://anan666.cn/posts) · [Guestbook](https://anan666.cn/guestbook)**
+
+[Studio](#01-studio) · [Activity](#02-activity) · [Collection](#03-collection) · [Gallery](#04-gallery)
 
 </div>
 
-<img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good day, traveler!">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good day, traveler! · Level 5 · 419 XP"></picture>
 
-<sub>Level 5 · Each public calendar contribution earns 1 XP. Every 100 XP adds a level.</sub>
+I build browser versions of things on my desk. Switch off my [desk fan](https://game.anan666.cn/Small-fan/) and the blades keep spinning for a moment. Getting little details like that right is my favorite part.
 
-I turn everyday objects into things you can play with in a browser. My [desk fan](https://game.anan666.cn/Small-fan/) has three speeds, a moving head and just enough inertia to keep spinning after you switch it off.
-
-Many of my projects fit in one HTML file. Open one, change a few lines and see what happens.
+Many of my projects fit in a single HTML file. Pick one, change a few lines and see what happens.
 
 <img src="./assets/toolbox.svg" width="210" alt="HTML, CSS, JavaScript, PHP, SQLite">
 
-<img width="100%" alt="" src="./profile/divider.svg">
+### <img src="./profile/icon-0.svg" width="28" alt="">01 Studio
 
-### Featured projects
+<a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="Pixel studio with a keyboard, clock, fan and air conditioner. Today’s spotlight is Keyboard Test."></picture></a>
 
-<table>
-<tr><td width="46%"><a href="https://game.anan666.cn/Keyboard-Test/"><img width="100%" src="./assets/demos/show0.gif" alt="Keyboard Test demo"></a></td><td width="54%"><a href="https://github.com/Anan-up/Keyboard-Test"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test"></a><br><sub>Keyboard events</sub><p>Test each key and track your typing speed.</p><a href="https://game.anan666.cn/Keyboard-Test/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Keyboard-Test">Code</a></td></tr>
-<tr><td width="46%"><a href="https://game.anan666.cn/24-hour-clock/"><img width="100%" src="./assets/demos/show1.gif" alt="24-Hour Clock demo"></a></td><td width="54%"><a href="https://github.com/Anan-up/24-hour-clock"><img width="100%" src="./profile/cover-1.svg" alt="24-Hour Clock"></a><br><sub>Date API</sub><p>Switch between 12 and 24 hours.</p><a href="https://game.anan666.cn/24-hour-clock/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/24-hour-clock">Code</a></td></tr>
-<tr><td width="46%"><a href="https://game.anan666.cn/Small-fan/"><img width="100%" src="./assets/demos/show2.gif" alt="Small Fan demo"></a></td><td width="54%"><a href="https://github.com/Anan-up/Small-fan"><img width="100%" src="./profile/cover-2.svg" alt="Small Fan"></a><br><sub>JavaScript motion</sub><p>Pick a speed and let the blades coast to a stop.</p><a href="https://game.anan666.cn/Small-fan/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Small-fan">Code</a></td></tr>
-<tr><td width="46%"><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><img width="100%" src="./assets/demos/show3.gif" alt="Mini Air Conditioner demo"></a></td><td width="54%"><a href="https://github.com/Anan-up/Portable-mini-air-conditioner"><img width="100%" src="./profile/cover-3.svg" alt="Mini Air Conditioner"></a><br><sub>Web Audio</sub><p>Set the temperature and follow the airflow.</p><a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><b>Try it ↗</b></a> · <a href="https://github.com/Anan-up/Portable-mini-air-conditioner">Code</a></td></tr>
-</table>
+**Today’s spotlight · Keyboard Test**  
+Look for the gold spark in the room.
 
-**Daily pick · [Small fan ↗](https://github.com/Anan-up/Small-fan)**
+<a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-0-night.svg"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test · Open interactive demo"></picture></a>
 
-### Project map
+Press a key and watch it light up. Try a few together to test shortcuts.
+
+**[Try it ↗](https://game.anan666.cn/Keyboard-Test/)** · [Code](https://github.com/Anan-up/Keyboard-Test) · ★ 2 · Pushed 2026-09-04  
+<sub>HTML · JavaScript · Keyboard events</sub>
+
+<details>
+<summary><strong>Explore more desk projects</strong></summary>
+
+<a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-1-night.svg"><img width="100%" src="./profile/cover-1.svg" alt="24-Hour Clock · Open interactive demo"></picture></a>
+
+Switch from 12 to 24 hours and watch the hands keep time.
+
+**[Try it ↗](https://game.anan666.cn/24-hour-clock/)** · [Code](https://github.com/Anan-up/24-hour-clock) · ★ 1 · Pushed 2026-09-04  
+<sub>HTML · JavaScript · Date API</sub>
+
+<a href="https://game.anan666.cn/Small-fan/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-2-night.svg"><img width="100%" src="./profile/cover-2.svg" alt="Desk Fan · Open interactive demo"></picture></a>
+
+Pick a speed, turn the fan off and watch the blades coast to a stop.
+
+**[Try it ↗](https://game.anan666.cn/Small-fan/)** · [Code](https://github.com/Anan-up/Small-fan) · ★ 1 · Pushed 2026-12-26  
+<sub>HTML · JavaScript · Animation frames</sub>
+
+<a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-3-night.svg"><img width="100%" src="./profile/cover-3.svg" alt="Mini Air Conditioner · Open interactive demo"></picture></a>
+
+Switch the air conditioner on, set a temperature and follow the airflow.
+
+**[Try it ↗](https://game.anan666.cn/Portable-mini-air-conditioner/)** · [Code](https://github.com/Anan-up/Portable-mini-air-conditioner) · ★ 1 · Pushed 2026-12-26  
+<sub>HTML · JavaScript · Web Audio</sub>
+</details>
+
+<details>
+<summary><strong>Project map · 14 repositories</strong></summary>
 
 **Tools  ·  7**  
 [Keyboard Test](https://github.com/Anan-up/Keyboard-Test) · [Lan Drop](https://github.com/Anan-up/Lan-Drop) · [Screencast Lite](https://github.com/Anan-up/screencast-lite) · [Image Viewer](https://github.com/Anan-up/Image-Viewer) · [Minimal Player](https://github.com/Anan-up/Minimal-Player) · [24-Hour Clock](https://github.com/Anan-up/24-hour-clock) · [Message Board](https://github.com/Anan-up/message-board)
@@ -42,49 +69,60 @@ Many of my projects fit in one HTML file. Open one, change a few lines and see w
 
 **[Browse all repositories →](https://github.com/Anan-up?tab=repositories)**
 
-<img width="100%" src="./profile/badges.svg" alt="Personal milestones · 14 projects · 15 stars · 5 streak days">
+#### Recently pushed
 
-### Adventure log
+- 2026-12-27 · [Mac Desktop](https://github.com/Anan-up/Mac-desktop-web)
+- 2026-12-26 · [Mini AC](https://github.com/Anan-up/Portable-mini-air-conditioner)
+- 2026-12-26 · [Desk Fan](https://github.com/Anan-up/Small-fan)
 
-<img width="100%" src="./profile/journey.svg" alt="2025-08-03 · Joined GitHub / 2026-07-24 · message board / 2026-09-03 · Keyboard Test / 2026-12-17 · NIT University Life Simulator">
+</details>
 
-<sub>Account creation and selected repository creation dates.</sub>
+**From the archive** · [Drawing Board ↗](https://github.com/Anan-up/Minimalist-Drawing-Board)
+
+<img width="100%" alt="" src="./profile/divider.svg">
+
+### <img src="./profile/icon-1.svg" width="28" alt="">02 Activity
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/city-night.svg"><img width="100%" src="./profile/city.svg" alt="2026 contribution city. Each building shows one month of GitHub contributions."></picture>
+
+- **2026 YTD** · 418 contributions across 28 active days. Peak on Aug 25 (47).
 
 <details>
-<summary><strong>✦ GitHub activity, language radar & annual report</strong></summary>
+<summary><strong>Activity, language radar and annual reports</strong></summary>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-stats.svg"><img width="100%" src="./profile/day-stats.svg" alt="Projects, stars, languages and 30-day contributions"></picture>
 
 #### Language radar
 
-<img width="100%" src="./profile/radar.svg" alt="Repository counts by language">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/radar-night.svg"><img width="100%" src="./profile/radar.svg" alt="Repository counts by language"></picture>
 
 HTML 13 · CSS 4 · JavaScript 4 · PHP 1 · Python 1 · Shell 1  
 A repository may use more than one language.
 
 #### Year in review
 
-- **2026 YTD** · 417 contributions across 27 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 418 contributions across 28 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
 | :---: | :---: | :---: |
-| **513** | **3** | **5** |
+| **513** | **4** | **5** |
 
-<sub>Joined Aug 3, 2025. Streaks use the public calendar through yesterday plus today if active. Project totals exclude forks and this profile.</sub>
+<sub>Joined Aug 3, 2025. Streaks include today if active. Project totals exclude forks and this profile.</sub>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/journey-night.svg"><img width="100%" src="./profile/journey.svg" alt="Joined GitHub and selected repository creation dates"></picture>
 
 </details>
 
-<img width="100%" alt="" src="./profile/divider.svg">
+<details>
+<summary><strong>Watch the contribution snake</strong></summary>
 
-### ✦ Recently pushed
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/night.svg"><img width="100%" src="./profile/snake.svg" alt="Contribution snake"></picture>
 
-- 2026-12-27　[Mac-desktop-web](https://github.com/Anan-up/Mac-desktop-web)
-- 2026-12-26　[Portable-mini-air-conditioner](https://github.com/Anan-up/Portable-mini-air-conditioner)
-- 2026-12-26　[Small-fan](https://github.com/Anan-up/Small-fan)
+</details>
 
-### ✦ Latest posts
+<details>
+<summary><strong>Latest blog posts</strong></summary>
 
 <!-- posts -->
 - `2026-12-21`  [NIT University Life Simulator](https://anan666.cn/post/nit-university-life-simulator)
@@ -94,36 +132,79 @@ A repository may use more than one language.
 - `2026-10-11`  [Music Video Test](https://anan666.cn/post/test-mv)
 <!-- posts -->
 
-<details>
-<summary><strong>✦ Watch the contribution snake</strong></summary>
+[Visit my blog ↗](https://anan666.cn/posts)
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/night.svg"><img width="100%" src="./profile/snake.svg" alt="Contribution snake"></picture>
+</details>
+
+### <img src="./profile/icon-2.svg" width="28" alt="">03 Collection
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/fortune-night.svg"><img width="100%" src="./profile/fortune.svg" alt="Starlight · Take the scenic route today. Lucky charm · North star"></picture>
+
+<details>
+<summary><strong>Milestone album · 5 of 6 unlocked</strong></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/badges-night.svg"><img width="100%" src="./profile/badges.svg" alt="Personal milestones · 14 projects · 15 stars · 5 streak days"></picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/album-night.svg"><img width="100%" src="./profile/album.svg" alt="Unlocked milestones · Tinkerer, Star catcher, Steady hand, Polyglot, Navigator"></picture>
+
+**Unlocked** · Tinkerer · Star catcher · Steady hand · Polyglot · Navigator
+
+<sub>These are personal milestones based on public projects, stars, streaks, project languages and contribution history.</sub>
+
+</details>
+
+<details>
+<summary><strong>Meet the Winged Cat · Level 5</strong></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/forms-night.svg"><img width="100%" src="./profile/forms.svg" alt="Sprout at 0 XP, Sailor at 100, Winged at 300, Crowned at 700"></picture>
+
+Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat changes form as XP grows and picks up speed when I’m active.
+
+**419 XP** · 281 XP until Crowned Cat.
 
 </details>
 
 <img width="100%" alt="" src="./profile/divider.svg">
 
-### ✦ [Gallery ↗](https://anan666.cn/gallery)
-
-[Daily wallpaper ↗](./assets/gallery/sky0.webp) · 2026-12-29
-
-<a href="./assets/gallery/sky0.webp"><img width="100%" src="./assets/gallery/sky0.webp" alt="Daily gallery selection"></a>
-
-<div align="center">
+### <img src="./profile/icon-3.svg" width="28" alt="">04 Gallery
 
 <a href="https://anan666.cn/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
+
+**[Full gallery ↗](https://anan666.cn/gallery)** · [Daily wallpaper ↗](https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky0.webp)
+
+<details>
+<summary><strong>Today’s wallpaper · 2026-12-29</strong></summary>
+
+<a href="https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky0.webp"><img width="100%" src="./assets/gallery/sky0.webp" alt="Daily gallery selection"></a>
+
+</details>
+
+<details>
+<summary>✧ There’s a folded note under the keyboard…</summary>
+
+**You found my secret postcard!**
+
+<img width="100%" src="./assets/gallery/sky65.webp" alt="A hidden illustration from my gallery">
+
+Thanks for exploring all the way down here. If you could bring one more object on your desk to life, what would it do?
+
+[Leave me a note ↗](https://anan666.cn/guestbook)
+
+</details>
+
+<div align="center">
 
 *“Build the tiny thing you wish existed.”*  
 <sub>Daily note</sub>
 
-<a href="https://anan666.cn/guestbook"><img width="100%" alt="Sign my guestbook" src="./profile/guestbook.svg"></a>
+<a href="https://anan666.cn/guestbook"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/guestbook-night.svg"><img width="100%" src="./profile/guestbook.svg" alt="Sign my guestbook"></picture></a>
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
+<sub>Winged Cat · Sprinting · 39 contributions in 7 days</sub>
+
 </div>
 
-<p align="center"><sub>Pixel cat · Sprinting · 38 contributions in 7 days</sub></p>
-
-<img width="100%" src="./profile/shore.svg" alt="Pixel cat sprinting along the shore">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/shore-night.svg"><img width="100%" src="./profile/shore.svg" alt="Winged Cat sprinting along the shore"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk-wave.svg"><img width="100%" src="./profile/day-wave.svg" alt=""></picture>
