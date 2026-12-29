@@ -13,8 +13,8 @@
  <text x="348" y="108" text-anchor="start" fill="#0b3055" font-family="Arial,sans-serif" font-size="38" font-weight="700">Good day, traveler!</text>
  <text x="350" y="151" text-anchor="start" fill="#04628a" font-family="Arial,sans-serif" font-size="25" font-weight="600">Builder    /    Water    /    LV. 5</text>
  <rect x="350" y="181" width="396" height="11" rx="5" fill="#c0deee"/>
- <rect x="350" y="181" width="75.24" height="11" rx="5" fill="#0086af"/>
- <text x="350" y="231" text-anchor="start" fill="#0b3055" font-family="Arial,sans-serif" font-size="24" font-weight="600">419 XP</text><text x="746" y="231" text-anchor="end" fill="#04628a" font-family="Arial,sans-serif" font-size="22" font-weight="500">81 XP to level up</text>
+ <rect x="350" y="181" width="79.2" height="11" rx="5" fill="#0086af"/>
+ <text x="350" y="231" text-anchor="start" fill="#0b3055" font-family="Arial,sans-serif" font-size="24" font-weight="600">420 XP</text><text x="746" y="231" text-anchor="end" fill="#04628a" font-family="Arial,sans-serif" font-size="22" font-weight="500">80 XP to level up</text>
  <g transform="translate(740 43)"><path d="M0 -20Q1 -2 17 0Q1 2 0 20Q-1 2 -17 0Q-1 -2 0 -20" fill="url(#rim)"/></g>
    <path class="motion" d="M-170 0H-10l-133 266h-160Z" fill="url(#sheen)"><animateTransform attributeName="transform" type="translate" values="0 0;1123 0;1123 0" keyTimes="0;.26;1" dur="16s" begin="-0s" repeatCount="indefinite"/></path>
    <rect x="3" y="3" width="794" height="260" rx="23" fill="none" stroke="url(#rim)" opacity=".74" stroke-width="3"/>

@@ -4,11 +4,11 @@
 
 **[Repositories](https://github.com/Anan-up?tab=repositories) · [Blog](https://anan666.cn/posts) · [Guestbook](https://anan666.cn/guestbook)**
 
-[Studio](#01-studio) · [Activity](#02-activity) · [Collection](#03-collection) · [Gallery](#04-gallery)
+[Studio](#user-content-01-studio) · [Activity](#user-content-02-activity) · [Collection](#user-content-03-collection) · [Gallery](#user-content-04-gallery)
 
 </div>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good day, traveler! · Level 5 · 419 XP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · Web maker · Good day, traveler! · Level 5 · 420 XP"></picture>
 
 I build browser versions of things on my desk. Switch off my [desk fan](https://game.anan666.cn/Small-fan/) and the blades keep spinning for a moment. Getting little details like that right is my favorite part.
 
@@ -85,7 +85,7 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/city-night.svg"><img width="100%" src="./profile/city.svg" alt="2026 contribution city. Each building shows one month of GitHub contributions."></picture>
 
-- **2026 YTD** · 418 contributions across 28 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 419 contributions across 28 active days. Peak on Aug 25 (47).
 
 <details>
 <summary><strong>Activity, language radar and annual reports</strong></summary>
@@ -101,7 +101,7 @@ A repository may use more than one language.
 
 #### Year in review
 
-- **2026 YTD** · 418 contributions across 28 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 419 contributions across 28 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
@@ -160,7 +160,7 @@ A repository may use more than one language.
 
 Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat changes form as XP grows and picks up speed when I’m active.
 
-**419 XP** · 281 XP until Crowned Cat.
+**420 XP** · 280 XP until Crowned Cat.
 
 </details>
 
@@ -201,7 +201,7 @@ Thanks for exploring all the way down here. If you could bring one more object o
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 39 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 40 contributions in 7 days</sub>
 
 </div>
 
