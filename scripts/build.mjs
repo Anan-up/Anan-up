@@ -577,12 +577,12 @@ function section(title,d,i){
  themes("rail-"+i,night=>railway(night,i))
  const w=110+18*title.length,number=['03','04','05','07'][i],key=['01-studio','02-activity','03-collection','04-gallery'][i]
  const tone=['#86ede5','#ffce91','#d1b5fa','#ffb6cc'][i]
- write('profile/icon-'+i+'.svg',`${svgRoot} width="${w}" height="42" viewBox="0 0 ${w} 42">
+ write('profile/chapter-'+number+'.svg',`${svgRoot} width="${w}" height="42" viewBox="0 0 ${w} 42">
  <title>${number} ${title}</title><path fill="#152a4b" stroke="#6091b7" stroke-width="2" d="M7 2H${w-7}V6H${w-2}V36H${w-7}V40H7V36H2V6H7Z"/>
  <path fill="${tone}" d="M7 6H49V36H7Z"/>${pixel(number,12,11,3,'#152a4b')}
  <path transform="translate(57 9)" d="${d}" fill="none" stroke="${tone}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
  ${pixel(title,91,11,3,'#ffffff')}</svg>`)
- return `<a name="${key}"></a>&nbsp;\n\n${pair('rail-'+i,['Harbor lighthouse','City skyline','Cherry blossoms','Coastal bridge'][i]+' · Anan Island Railway')}\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/icon-${i}.svg">`
+ return `<a name="${key}"></a>&nbsp;\n\n${pair('rail-'+i,['Harbor lighthouse','City skyline','Cherry blossoms','Coastal bridge'][i]+' · Anan Island Railway')}\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/chapter-${number}.svg">`
 }
 function studioRoom(night,focus,season=0,weather='Clear'){
   // Two screen pixels per tile. Keep the skyline, furniture and screen in separate layers.
@@ -2360,6 +2360,8 @@ ${pair('album','Milestone album · '+unlocked.map(s=>s[0]).join(', '))}
 </details>
 
 <a name="miso"></a>&nbsp;
+
+${divider}
 
 <img width="230" src="./profile/house-title.svg" alt="06 Miso’s Home">
 
