@@ -11,9 +11,9 @@
 **Hi, I’m Anan.** I turn the things on my desk into tiny web apps. Try switching off my [fan](https://game.anan666.cn/Small-fan/) and watch the blades coast to a stop.
 
 <details>
-<summary><strong>Character card · Level 5 · 422 XP</strong></summary>
+<summary><strong>Character card · Level 5 · 423 XP</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 422 XP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 423 XP"></picture>
 
 I like building things that feel familiar on the first click. Many of my projects fit in a single HTML file. Open one, change a few lines and see what happens.
 
@@ -25,7 +25,7 @@ I like building things that feel familiar on the first click. Many of my project
 
 <a name="01-studio"></a>&nbsp;
 
-<img width="100%" alt="" src="./profile/divider.svg">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-0-night.svg"><img width="100%" src="./profile/rail-0.svg" alt="Harbor lighthouse · Anan Island Railway"></picture>
 
 <img width="187" alt="01 Studio" src="./profile/icon-0.svg">
 
@@ -66,6 +66,48 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 </details>
 
 <details>
+<summary><strong>Cover gallery · 14 projects</strong></summary>
+
+Choose a cover to visit its repository.
+
+<a href="https://github.com/Anan-up/Keyboard-Test"><img width="49%" src="https://repository-images.githubusercontent.com/1355479007/ab1dac8d-31d4-484e-a87e-910eec4788df" alt="Keyboard Test"></a> <a href="https://github.com/Anan-up/24-hour-clock"><img width="49%" src="https://repository-images.githubusercontent.com/1345345016/98a46595-077f-4de9-b5bc-b63a01dc1b8b" alt="24-Hour Clock"></a>
+
+<a href="https://github.com/Anan-up/Small-fan"><img width="49%" src="https://repository-images.githubusercontent.com/1341297557/e6668fa8-aded-4871-b514-933648f9f62d" alt="Desk Fan"></a> <a href="https://github.com/Anan-up/Portable-mini-air-conditioner"><img width="49%" src="https://repository-images.githubusercontent.com/1341332465/8efe2be4-aa52-4325-817e-fdcf241654f0" alt="Mini AC"></a>
+
+<a href="https://github.com/Anan-up/Gomoku"><img width="49%" src="https://repository-images.githubusercontent.com/1466416538/ec9a1d93-b922-491c-9f3e-7829863e8527" alt="Gomoku"></a> <a href="https://github.com/Anan-up/Image-Viewer"><img width="49%" src="https://repository-images.githubusercontent.com/1368446179/676b2820-9511-4dc3-b2e8-380dbeb0ee2c" alt="Image Viewer"></a>
+
+<a href="https://github.com/Anan-up/Lan-Drop"><img width="49%" src="https://repository-images.githubusercontent.com/1368117578/991f49a2-e094-43fa-8641-59a745dfc056" alt="Lan Drop"></a> <a href="https://github.com/Anan-up/Mac-desktop-web"><img width="49%" src="https://repository-images.githubusercontent.com/1346039404/3ab75a9c-71ba-4042-acee-bf14f5319c11" alt="Mac Desktop"></a>
+
+<a href="https://github.com/Anan-up/message-board"><img width="49%" src="https://repository-images.githubusercontent.com/1310895374/1f1593a3-0971-4bcb-be1e-9b52cc373d64" alt="Message Board"></a> <a href="https://github.com/Anan-up/Minimal-Player"><img width="49%" src="https://repository-images.githubusercontent.com/1354190435/a6999f82-41f5-4cfc-a178-1936bd04d854" alt="Minimal Player"></a>
+
+<a href="https://github.com/Anan-up/Minimalist-Drawing-Board"><img width="49%" src="https://repository-images.githubusercontent.com/1356638613/965d262c-2670-484a-9122-561e6a9ce3a6" alt="Drawing Board"></a> <a href="https://github.com/Anan-up/NIT-University-Life-Simulator"><img width="49%" src="https://repository-images.githubusercontent.com/1500762016/c59885fa-6838-4132-8010-f5698145a282" alt="NIT Life"></a>
+
+<a href="https://github.com/Anan-up/screencast-lite"><img width="49%" src="https://repository-images.githubusercontent.com/1411291487/d781ac78-cf10-44e7-b0fc-fdb697c7d9ba" alt="Screencast Lite"></a> <a href="https://github.com/Anan-up/Windows-Blue-Screen-Update-Webpage"><img width="49%" src="https://repository-images.githubusercontent.com/1345151627/e026ac20-be27-4320-bd1b-769cb3287e81" alt="Windows Simulator"></a>
+
+</details>
+
+<details>
+<summary><strong>Behind the desk · Four design stories</strong></summary>
+
+**[Keyboard Test](https://github.com/Anan-up/Keyboard-Test)** · The first clue is the key you just released.
+
+A pressed key turns black, then settles into gray. The keyboard keeps a trace of your last few seconds, so a quick sweep across a row reveals the key you missed.
+
+**[24-Hour Clock](https://github.com/Anan-up/24-hour-clock)** · What happens to the hour hand at noon?
+
+Switch the dial to 24 hours. Noon moves to the bottom, midnight stays at the top, and a whole day fits into a single turn. The digital display gives you a familiar time to compare it with.
+
+**[Desk Fan](https://github.com/Anan-up/Small-fan)** · The most telling moment comes after you switch it off.
+
+The blades reach about 63% of their target speed in 0.9 seconds. After you cut the power, shedding that same fraction of speed takes 2.2 seconds. That difference gives the blades a sense of weight.
+
+**[Mini Air Conditioner](https://github.com/Anan-up/Portable-mini-air-conditioner)** · A tiny vent makes a good power indicator.
+
+Watch the flap open when the unit starts. The airflow changes color when you switch modes and moves faster as you turn up the fan. The controls still make sense with the sound muted.
+
+</details>
+
+<details>
 <summary><strong>Project map · 14 repositories</strong></summary>
 
 **Tools  ·  7**  
@@ -100,16 +142,16 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 
 <a name="02-activity"></a>&nbsp;
 
-<img width="100%" alt="" src="./profile/divider.svg">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-1-night.svg"><img width="100%" src="./profile/rail-1.svg" alt="City skyline · Anan Island Railway"></picture>
 
 <img width="218" alt="02 Activity" src="./profile/icon-1.svg">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/city-night.svg"><img width="100%" src="./profile/city.svg" alt="2026 contribution city. Each building shows one month of GitHub contributions."></picture>
 
 <details>
-<summary><strong>Daily quests · 1 of 3 complete</strong></summary>
+<summary><strong>Daily quests · 2 of 3 complete</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 0 of 1 / Reach three contributions today · 0 of 3 / Be active on three of seven days · 3 of 3"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 1 of 1 / Reach three contributions today · 1 of 3 / Be active on three of seven days · 3 of 3"></picture>
 
 <sub>Updated twice a day from the public contribution calendar. Daily goals follow UTC.</sub>
 
@@ -142,12 +184,12 @@ A repository may use more than one language.
 
 #### Year in review
 
-- **2026 YTD** · 421 contributions across 28 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 422 contributions across 29 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
 | :---: | :---: | :---: |
-| **514** | **4** | **5** |
+| **514** | **5** | **5** |
 
 <sub>Joined Aug 3, 2025. Streaks include today if active. Project totals exclude forks and this profile.</sub>
 
@@ -179,11 +221,27 @@ A repository may use more than one language.
 
 <a name="03-collection"></a>&nbsp;
 
-<img width="100%" alt="" src="./profile/divider.svg">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-2-night.svg"><img width="100%" src="./profile/rail-2.svg" alt="Cherry blossoms · Anan Island Railway"></picture>
 
 <img width="249" alt="03 Collection" src="./profile/icon-2.svg">
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/diary-night.svg"><img width="100%" src="./profile/diary.svg" alt="Anan Island · Miso’s diary · 2026-12-30 · I gave the lighthouse a star. It gave me the way home."></picture>
+
+<details>
+<summary><strong>Adventure passport · 14 stamps</strong></summary>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/stamps-night.svg"><img width="100%" src="./profile/stamps.svg" alt="Anan Island passport · Keyboard Test, 24-Hour Clock, Desk Fan, Mini AC, Gomoku, Image Viewer, Lan Drop, Mac Desktop, Message Board, Minimal Player, Drawing Board, NIT Life, Screencast Lite, Windows Simulator"></picture>
+
+[Explore the projects ↑](#user-content-01-studio) · [Open the passport](./profile/stamps.svg)
+
+</details>
+
+<details>
+<summary><strong>Today’s fortune · Blue hour</strong></summary>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/fortune-night.svg"><img width="100%" src="./profile/fortune.svg" alt="Blue hour · An old idea gets a second chance. Lucky charm · Moonstone"></picture>
+
+</details>
 
 <details>
 <summary><strong>Milestone album · 5 of 6 unlocked</strong></summary>
@@ -192,6 +250,8 @@ A repository may use more than one language.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/album-night.svg"><img width="100%" src="./profile/album.svg" alt="Unlocked milestones · Tinkerer, Star catcher, Steady hand, Polyglot, Navigator"></picture>
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/progress-night.svg"><img width="100%" src="./profile/progress.svg" alt="Tinkerer · 10 of 10 · Unlocked / Star catcher · 10 of 10 · Unlocked / Steady hand · 5 of 5 · Unlocked / Polyglot · 4 of 4 · Unlocked / Navigator · 400 of 400 · Unlocked / High flyer · 423 of 700 · 277 XP left"></picture>
+
 **Unlocked** · Tinkerer · Star catcher · Steady hand · Polyglot · Navigator
 
 <sub>These are personal milestones based on public projects, stars, streaks, project languages and contribution history.</sub>
@@ -199,9 +259,11 @@ A repository may use more than one language.
 </details>
 
 <details>
-<summary><strong>Meet the Winged Cat · Level 5</strong></summary>
+<summary><strong>Meet Miso · Winged Cat · Level 5</strong></summary>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/forms-night.svg"><img width="100%" src="./profile/forms.svg" alt="Sprout at 0 XP, Sailor at 100, Winged at 300, Crowned at 700"></picture>
+
+[Miso’s island emblem](./profile/miso.svg) · Special outfits appear at New Year, Lunar New Year, Christmas and on my GitHub anniversary.
 
 Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat picks up speed when I’m active.
 
@@ -212,13 +274,13 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 - ✓ **Lv. 4** · Lilac wings
 - ◇ **Lv. 8** · Sun crown
 
-**422 XP** · 278 XP until Crowned Cat.
+**423 XP** · 277 XP until Crowned Cat.
 
 </details>
 
 <a name="04-gallery"></a>&nbsp;
 
-<img width="100%" alt="" src="./profile/divider.svg">
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-3-night.svg"><img width="100%" src="./profile/rail-3.svg" alt="Coastal bridge · Anan Island Railway"></picture>
 
 <img width="203" alt="04 Gallery" src="./profile/icon-3.svg">
 
@@ -238,11 +300,22 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 
 **You found the underwater observatory!**
 
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/reef-night.svg"><img width="100%" src="./profile/reef.svg" alt="A whale swims above luminous corals and drifting jellyfish."></picture>
+
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/secret-night.svg"><img width="100%" src="./profile/secret.svg" alt="Hidden room with a diving cat, jellyfish and a treasure chest"></picture>
 
-The cat left you a postcard. Can you find the gem that changes with the seasons?
+Miso left a key in the sand. Look for the chest beneath the window.
 
-<img width="100%" src="./assets/gallery/sky6.webp" alt="A hidden illustration from my gallery">
+<details>
+<summary><strong>Open the treasure chest</strong></summary>
+
+<img width="100%" src="./assets/gallery/sky65.webp" alt="A hidden illustration from my gallery">
+
+<a href="./profile/find-0.svg"><img width="320" src="./profile/find-0.svg" alt="Paper plane · Reef collection · 1 of 9"></a>
+
+[Save today’s badge ↗](https://raw.githubusercontent.com/Anan-up/Anan-up/main/profile/find-0.svg) · The chest holds a new pair each day.
+
+</details>
 
 Thanks for exploring all the way down here. If you could bring one more object on your desk to life, what would it do?
 
@@ -259,7 +332,7 @@ Thanks for exploring all the way down here. If you could bring one more object o
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 42 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 43 contributions in 7 days</sub>
 
 </div>
 
