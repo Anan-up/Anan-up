@@ -84,11 +84,12 @@ const colors={"0":["243248","596c7d","dee2de"],"2":["203855","4e799f","d5eefb"],
 import {execFileSync} from 'node:child_process'
 const artDay=Math.floor((now.getTime()+8*3600000)/86400000)
 const hour=(now.getUTCHours()+8)%24
-const dayTime=hour>=6&&hour<18
+const dayTime=hour>=6&&hour<17
 const greeting=dayTime?'Good day':'Good evening'
-const light=[0,2,7,43,65][artDay%5],dark=[3,6,40][artDay%3]
+const phase=hour<6||hour>=22?3:hour<12?0:hour<17?1:2
+const light=[[65,0],[2,3],[7,43],[6,40]][phase][artDay%2],dark=[[43,65],[3,2],[0,7],[40,6]][phase][artDay%2]
 const wall=[0,3,7,40,2,6,65,43][artDay%8]
-const portraitDay=light===2?7:2,portraitNight=dark===40?6:40
+const portraitDay=light===2?65:2,portraitNight=dark===40?6:40
 const extras=[0,2,3,6,7,40,43,65].filter(id=>![light,dark,portraitDay,portraitNight,wall].includes(id))
 const secret=extras[Math.floor(Math.abs(Math.sin(artDay*491.7))*extras.length)%extras.length]
 const pick=[0,2,7,3,6,40,43,65].filter(x=>x!==light&&x!==dark&&x!==wall&&x!==secret).sort((a,b)=>Math.sin(artDay*31+a*73)-Math.sin(artDay*31+b*73)).slice(0,4)
@@ -574,7 +575,7 @@ function islandPass(night,slugs){
 }
 function section(title,d,i){
  themes("rail-"+i,night=>railway(night,i))
- const w=110+18*title.length,number='0'+(i+1),key=number+'-'+title.toLowerCase()
+ const w=110+18*title.length,number=['03','04','05','07'][i],key=['01-studio','02-activity','03-collection','04-gallery'][i]
  const tone=['#86ede5','#ffce91','#d1b5fa','#ffb6cc'][i]
  write('profile/icon-'+i+'.svg',`${svgRoot} width="${w}" height="42" viewBox="0 0 ${w} 42">
  <title>${number} ${title}</title><path fill="#152a4b" stroke="#6091b7" stroke-width="2" d="M7 2H${w-7}V6H${w-2}V36H${w-7}V40H7V36H2V6H7Z"/>
@@ -582,20 +583,6 @@ function section(title,d,i){
  <path transform="translate(57 9)" d="${d}" fill="none" stroke="${tone}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
  ${pixel(title,91,11,3,'#ffffff')}</svg>`)
  return `<a name="${key}"></a>&nbsp;\n\n${pair('rail-'+i,['Harbor lighthouse','City skyline','Cherry blossoms','Coastal bridge'][i]+' · Anan Island Railway')}\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/icon-${i}.svg">`
-}
-// A gold knot and a pair of blue ribbons echo the existing profile portrait.
-function opening(mark,hue){
- const stars=Array.from({length:16},(_,i)=>{
-  const x=18+(i*157)%925,y=23+(i*99)%301
-  return `<g class="motion" opacity="0"><animateTransform attributeName="transform" type="translate" values="${x} ${y};90 381" begin="${(i%5)*.08}s" dur="1.5s" fill="freeze"/><animate attributeName="opacity" values="0;1;.85;0" dur="1.5s" begin="${(i%5)*.08}s" fill="freeze"/><path d="M0-8L2-2L7 0L2 2L0 8L-2 2L-7 0L-2-2Z" fill="${i%2?'#fbe8a8':'#bbecff'}"/></g>`
- }).join('')
- const pen='M-5 63Q14 42 36 1Q44 -9 43 10L39 60M4 39Q25 31 60 34M55 54Q71 27 67 33L59 55Q106 1 87 46Q79 66 110 37Q131 15 131 33Q109 64 104 51Q99 38 126 29M131 33Q112 74 157 32L147 54Q188 12 173 43Q165 63 201 40M12 75Q107 59 200 68'
- return `${reduced}${stars}<g transform="translate(42 333) scale(.94)">${mark}</g>
- <g transform="translate(156 317)"><path d="${pen}" pathLength="100" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="6" fill="none"><animate attributeName="stroke-dasharray" values="0 100;100 100" begin="0s" dur="2.8s" fill="freeze"/></path></g>
- <g opacity="1"><animate attributeName="opacity" values="0;0;1" keyTimes="0;.56;1" dur="3.4s" fill="freeze"/>
- ${textAt(160,433,'Tiny tools, playful web experiments.',26,'#e5f6ff','start',500)}</g>
- <g transform="translate(821 366)"><path d="M-87 -22L-12 0L-49 24L-98 6L-76 1ZM87 -22L12 0L49 24L98 6L76 1Z" fill="#426688" stroke="#97c6de" stroke-width="2"/><path d="M0 0Q-58 -39 -45 2Q-37 27 0 0Q61-39 45 2Q37 27 0 0Z" fill="#254769" stroke="#bddffc" stroke-width="3"/><path d="M0 -16L12 0L0 16L-12 0Z" fill="#ffe2a0" stroke="#b99149" stroke-width="3"/></g>
- ${pixel(seasonNote,820,415,seasonNote.length>9?3:4,'#'+hue,true)}`
 }
 function studioRoom(night,focus,season=0,weather='Clear'){
   // Two screen pixels per tile. Keep the skyline, furniture and screen in separate layers.
@@ -1068,39 +1055,131 @@ const spotlights=[
  ['Small-fan','Desk Fan','Animation frames','Pick a speed, turn the fan off and watch the blades coast to a stop.'],
  ['Portable-mini-air-conditioner','Mini Air Conditioner','Web Audio','Switch the air conditioner on, set a temperature and follow the airflow.']
 ]
-function illustration(i){
- const baseColor=[ice,gold,'#b3f2dc','#f7c5ff'][i]
- if(i===0)return ['QWERTY','ASDFGH','ZXCVBN'].map((row,y)=>[...row].map((letter,x)=>{
-  const index='ASDF'.indexOf(letter)
-  return `<g transform="translate(${x*47-144+y*7} ${y*47-68})"><rect width="42" height="42" rx="8" stroke="${baseColor}" stroke-width="2" fill="${baseColor}" fill-opacity=".08">
-  ${index<0?'':`<animate attributeName="fill-opacity" values=".08;.65;.08;.08" keyTimes="0;.05;.22;1" begin="-${4-index*.62}s" dur="4s" repeatCount="indefinite"/>`}</rect>${textAt(21,29,letter,22,highlight)}</g>`
- }).join('')).join('')
- if(i===1)return `<circle r="80" fill="${baseColor}" fill-opacity=".08" stroke="${baseColor}" stroke-width="4"/>
- ${Array.from({length:12},(_,j)=>`<path d="M0-61V-70" stroke="${baseColor}" stroke-width="4" transform="rotate(${j*30})"/>`).join('')}
- <path d="M-34 -18L0 0 34-38" stroke="${highlight}" stroke-width="7" stroke-linecap="round" fill="none"/>
- <path d="M0-57V15" stroke="#e86f66" stroke-width="3"><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="60s" calcMode="linear" repeatCount="indefinite"/></path>
- <circle r="6" fill="${highlight}"/>`
- if(i===2)return `<g transform="translate(0 -14)"><path d="M0 66V93M-47 94H47" fill="none" stroke="${baseColor}" stroke-width="10" stroke-linecap="round"/>
- <circle r="69" stroke="${baseColor}" stroke-width="4" fill="${baseColor}" fill-opacity=".1"/>
- <g>${[0,120,240].map(a=>`<path transform="rotate(${a})" d="M0 0Q-72-69 8-58Q52-50 0 0Z" fill="${baseColor}" fill-opacity=".81"/>`).join('')}
- <animateTransform attributeName="transform" type="rotate" values="0;540;1620;1980;1980" keyTimes="0;.24;.62;.91;1" dur="8s" repeatCount="indefinite"/></g>
- ${[28,48,60].map(r=>`<circle r="${r}" stroke="${baseColor}" fill="none" opacity=".54"/>`).join('')}<circle r="12" fill="${highlight}"/></g>`
- return `<rect x="-122" y="-68" width="244" height="97" rx="18" fill="${ice}" fill-opacity=".15" stroke="${baseColor}" stroke-width="4"/>
- <path d="M-114 3H114M-92 15H92" stroke="${baseColor}" stroke-width="4"/>${textAt(56,-17,'22°C',28,highlight)}
- ${[-1,0,1].map((a,j)=>`<path d="M${a*49} 38 q 0 25 ${a*21} 32" stroke="${ice}" stroke-linecap="round" fill="none" stroke-width="6">
- <animateTransform attributeName="transform" type="translate" values="0 -4;0 14" dur="2.4s" begin="-${j*.4}s" repeatCount="indefinite"/>
- <animate attributeName="opacity" values="0;.95;0" dur="2.4s" begin="-${j*.4}s" repeatCount="indefinite"/></path>`).join('')}`
+// Four brief product walkthroughs. In a still image the first meaningful state is already visible.
+function liveDemo(night,index){
+ const title=['Keyboard Test','24-Hour Clock','Desk Fan','Mini Air Conditioner'][index]
+ const duration=[10,8,14,12][index]
+ const navy='#142144',blue='#303d77',paper='#fffefa',mint='#75f3d5',pink='#ff94b6',sky='#8cdcff',honey='#ffdc8c'
+ const accent=[mint,honey,mint,sky][index],ink=night?'#f7f6ff':'#182c54',sub=night?'#c0d7ff':'#354f78'
+ const label=night?accent:['#086854','#88520b','#076750','#13558e'][index]
+ const path=(c,d,a='')=>`<path fill="${c}" d="${d}" ${a}/>`
+ const line=(c,d,w=2,a='')=>path('none',d,`stroke="${c}" stroke-width="${w}" ${a}`)
+ const rect=(x,y,w,h,c,r=0,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${a}/>`
+ const circ=(x,y,r,c,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${a}/>`
+ const tx=(x,y,size,color,value,anchor='start',w=700,more='')=>`<text x="${x}" y="${y}" font-family="Arial,sans-serif" font-size="${size}" font-weight="${w}" fill="${color}" text-anchor="${anchor}" ${more}>${value}</text>`
+ const g=(x,y,inside,extra='')=>`<g transform="translate(${x} ${y})${extra}">${inside}</g>`
+ const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const rot=(n,fn)=>times(n,i=>g(0,0,fn(i),' rotate('+i*360/n+')'))
+ const outline=`stroke="${navy}" stroke-width="4"`
+ let css='',serial=0
+ const animate=(rules,sec=duration,easing='linear')=>{
+  const id='v'+(++serial)
+  css+='.'+id+'{animation:'+id+' '+sec+'s '+easing+' infinite}@keyframes '+id+'{'+rules+'}'
+  return 'class="'+id+'"'
+ }
+ const pct=s=>+(100*s/duration).toFixed(4)+'%'
+ const show=(a,b,s)=>`<g opacity="${a===0?1:0}" ${animate((a?'0%{opacity:0}':'')+pct(a)+'{opacity:1}'+(b<duration?pct(b)+'{opacity:0}':'')+'100%{opacity:0}',duration,'step-end')}>${s}</g>`
+ let captions=[]
+ function keys(){
+  captions=[[0,'Hold A'],[1.8,'Add S'],[3.4,'Add D'],[5.1,'Release S'],[6.9,'Release all three'],[9,'Reset']]
+  const key=(c,state)=>{
+   const down=state===1
+   return rect(0,0,50,48,navy,8)+rect(3,3+(down?5:0),44,41,down?'#070911':state===2?'#a9adba':paper,6)+
+     tx(25,33+(down?5:0),27,down?paper:navy,c,'middle')
+  }
+  const rows=['QWERTY','ASDFGH','ZXCVBN']
+  return g(21,42,rect(1,9,368,192,navy,18)+rect(0,0,368,192,'#c2ccf5',18,outline)+
+   rect(12,13,54,5,blue,2)+rect(281,12,34,6,mint,2)+rect(321,12,19,6,pink,2)+
+   rows.map((row,i)=>[...row].map((c,j)=>{
+    const x=13+i*8+j*55,y=26+i*53
+    if(i!==1||j>2)return g(x,y,key(c,0))
+    const start=[0,1.8,3.4][j],end=[6.9,5.1,6.9][j]
+    return g(x,y,(start?show(0,start,key(c,0)):'')+
+     show(start,end,key(c,1)+rect(11,41,28,4,accent,2))+show(end,9,key(c,2))+show(9,duration,key(c,0)))
+   }).join('')).join(''),' rotate(-3 184 96)')
+ }
+ function clock(){
+  captions=[[0,'10:08 PM'],[4,'22:08']]
+  const dial=n=>times(n,j=>{
+   const t=(j+1)*Math.PI*2/n
+   return tx(88*Math.sin(t),-88*Math.cos(t)+(n===12?7:5),n===12?20:15,navy,j+1,'middle')
+  })+g(0,0,line(navy,'M0 9V-51',9,'stroke-linecap="round"'),' rotate('+(n===12?304:332)+')')
+  const ring=circ(0,5,124,navy)+circ(0,0,122,honey,outline)+circ(0,0,114,paper,'stroke="'+blue+'" stroke-width="3"')+
+   rot(60,i=>rect(-1.5,-109,3,i%5===0?10:5,i%5===0?navy:'#abb3d9'))+
+   show(0,4,dial(12))+show(4,8,dial(24))+
+   g(0,0,line('#546794','M0 8V-71',6,'stroke-linecap="round"'),' rotate(48)')+
+   g(0,0,`<g ${animate('to{transform:rotate(360deg)}',60)}>${line('#df4266','M0 17V-94',2.8)}</g>`,' rotate(160)')+
+   circ(0,0,8,navy)+circ(0,0,5,pink)
+  const tag=(n,y,a,b)=>g(321,y,rect(0,0,67,42,navy,12)+show(a,b,rect(3,3,61,36,honey,9))+tx(33,29,23,paper,n,'middle')+show(a,b,tx(33,29,23,navy,n,'middle')))
+  return g(175,138,ring)+tag('12h',88,0,4)+tag('24h',142,4,8)
+ }
+ function fan(){
+  // Integrate the project’s first motor setting. End at a multiple of the blade spacing.
+  const tau=.9,decay=2.2,speed=540,end=13
+  const angle=(t,on)=>{
+   const powered=Math.min(t,on),ratio=1-Math.exp(-powered/tau)
+   return speed*(powered-tau*ratio+ratio*decay*(1-Math.exp(-Math.max(0,t-on)/decay)))
+  }
+  let lo=3,hi=5
+  for(let j=0;j<28;j++){
+   const mid=(lo+hi)/2
+   if(angle(end,mid)<2790)lo=mid
+   else hi=mid
+  }
+  const on=+lo.toFixed(5)
+  captions=[[0,'Speed 1'],[on,'Power off'],[on+1.8,'Coasting'],[12.2,'Coming to rest']]
+  const spin=animate(times(66,i=>pct(i/5)+'{transform:rotate('+angle(i/5,on).toFixed(2)+'deg)}')+'100%{transform:rotate(2790deg)}')
+  const blade=path(mint,'M-5 1Q-56-31-37-66Q-24-82 0-78Q50-74 38-50Q15-34 9 3Z','stroke="#42c5b7" stroke-width="2"')+
+   path('#caffef','M-30-64Q-9-80 20-65Q-16-69-25-51Z')
+  const head=circ(0,3,96,navy)+circ(0,0,95,'#e6fff7',outline)+circ(0,0,86,'#274a69','stroke="#719eb0" stroke-width="3"')+
+   `<g ${spin}>${rot(4,()=>blade)}</g>`+rot(20,()=>line(paper,'M0-23V-85',1.8,'opacity=".77"'))+
+   [45,65,83].map(r=>circ(0,0,r,'none','stroke="#deffff" stroke-width="2"')).join('')+
+   circ(0,0,26,paper,outline)+circ(0,0,16,'#ff9c93')+circ(-5,-6,5,'#ffe7de')
+  const stand=rect(-19,75,38,58,'#a4dfdf',4,outline)+rect(-11,79,8,45,paper)+
+    rect(-99,117,198,40,navy,13)+rect(-99,112,198,40,'#d6fff5',13,outline)+
+    circ(-65,132,14,'#ff9170')+line(navy,'M-65 122V132M-71 127A8 8 0 1 0-59 127',3,'stroke-linecap="round"')+
+    times(3,i=>g(-20+43*i,132,rect(-17,-14,34,28,'#b0c8d6',7)+(i?'':show(0,on,rect(-17,-14,34,28,'#53e3ab',7)))+tx(0,8,22,navy,i+1,'middle')))
+  return g(205,109,stand+head)
+ }
+ function ac(){
+  captions=[[0,'Cool at 22°C'],[2,'Lower to 21°C'],[4,'Switch to heat'],[6,'Raise to 22°C'],[8,'Raise to 23°C'],[10,'Standby']]
+  const snow=rot(6,()=>line('#1a78c4','M0 0V-22M-7-18L0-11L7-18',3.8))
+  const sun=circ(0,0,12,'#f47a3e')+rot(8,()=>rect(-2,-23,4,8,'#e86533',1))
+  const screen=[22,21,21,22,23].map((t,i)=>show(i*2,i*2+2,
+   g(82,99,i<2?snow:sun)+tx(342,116,54,i<2?'#1d6bb5':'#cb4b26',t+'°C','end'))).join('')
+  const vent=animate('0%,8%{transform:scaleY(.06)}15%,83.33%{transform:scaleY(1)}90%,100%{transform:scaleY(.06)}',duration,'ease-in-out')
+  const stream=animate('to{stroke-dashoffset:-60}',1.25)
+  const air=times(5,i=>line(night?'#8ae4ff':'#2364ac','M'+(96+i*55)+' 172l'+((i-2)*16)+' 72',8,'stroke-dasharray="26 34" stroke-linecap="round" '+stream))
+  const wind=`<g ${animate('0%,12%,83.33%,100%{opacity:0}18%,80%{opacity:1}')}>${show(0,4,air)}${show(4,10,air.replaceAll(night?'#8ae4ff':'#2364ac',night?'#ffb380':'#d45531'))}</g>`
+  return wind+rect(32,54,346,118,navy,17)+rect(31,46,346,115,'#c7d3fc',18,outline)+
+    rect(34,49,340,86,paper,15)+rect(51,57,166,5,'#adc4e7',2)+rect(222,57,35,5,'#adc4e7',2)+
+    screen+rect(50,138,308,20,'#f5fbff',5)+
+    g(50,138,`<g ${vent}>${rect(0,0,308,25,navy,4)}${rect(0,18,308,9,'#a5b9e0',3)}${rect(0,18,308,3,paper)}</g>`)
+ }
+ const item=[keys,clock,fan,ac][index]()
+ const skyline=times(23,i=>{
+  const h=14+((i*i*13+9*i)%37)
+  return rect(i*18,280-h,19,h,night?'#152449':'#a8c6dc')+rect(i*18+5,286-h,6,5,i%2?accent:paper)
+ })
+ const spark=(x,y,c,s)=>g(x,y,path(c,'M-2-9H2V-2H9V2H2V9H-2V2H-9V-2H-2Z'),' scale('+s+')')
+ const stars=spark(40,32,honey,1)+spark(356,27,paper,.65)+spark(378,206,pink,1.25)+spark(60,220,accent,.75)+spark(306,37,pink,.7)+
+   times(33,i=>rect(16+(i*179)%374,17+(i*i*37)%228,3,3,paper,0,'opacity=".72"'))
+ const display=rect(0,0,880,280,night?'#12203c':'#f1f8ff')+rect(0,0,410,280,'url(#sky)')+stars+skyline+item
+ const changes=captions.map(([start,text],i)=>show(start,captions[i+1]?.[0]??duration,tx(448,177,index===1?43:32,sub,text,'start',600))).join('')
+ const footer=rect(447,210,170,48,accent,12,'stroke="'+navy+'" stroke-width="2"')+tx(469,243,26,navy,'Try it')+line(navy,'M563 244L584 223M566 223H584V241',4,'stroke-linejoin="round"')
+ const progress=rect(642,231,191,7,night?'#435572':'#bbccdf',3)+g(642,231,rect(0,0,191,7,label,3,animate('from{transform:scaleX(0)}to{transform:scaleX(1)}')))
+ const name=tx(447,53,22,label,'STUDIO   /   0'+(index+1),'start',700,'letter-spacing="3"')+
+  tx(445,113,index===3?38:47,ink,title,'start',700,'letter-spacing="-1"')
+ const skyColors=night?['#182851','#3a5486','#977593']:['#75bce6','#b9e6ff','#fde7cb']
+ const gradient='<linearGradient id="sky" x2="0" y2="1">'+skyColors.map((c,i)=>`<stop offset="${i*.5}" stop-color="${c}"/>`).join('')+'</linearGradient>'
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280"><title>${title} · Interactive demo</title><defs>${gradient}<clipPath id="frame"><rect width="880" height="280" rx="24"/></clipPath></defs><style>@media (prefers-reduced-motion:no-preference){${css}}</style><g clip-path="url(#frame)">${display+name+changes+footer+progress}</g>${rect(1,1,878,278,'none',24,'stroke="'+(night?'#415584':'#a1c7e0')+'" stroke-width="2"')}</svg>`
 }
 const features=spotlights.map(([slug,name,tech,intro],i)=>{
  const repo=repos.find(r=>r.name===slug)
  if(!repo)return ''
  const demo='https://game.anan666.cn/'+slug+'/',code=base+'/'+slug
  const date=repo.pushed_at.slice(0,10),likes=repo.stargazers_count
- panel('cover-'+i,800,226,`<g transform="translate(182 113)">${illustration(i)}</g>
- <path d="M358 35V191" stroke="${ice}" opacity=".4" stroke-width="2"/>
- ${textAt(395,58,(i===focus?'TODAY’S PICK':'STUDIO')+'     /     0'+(i+1),22,gold,'start')}
- ${textAt(393,124,name,name.length>16?35:41,highlight,'start',700)}
- ${textAt(395,172,tech,27,ice,'start',500)}`)
+ themes('cover-'+i,night=>liveDemo(night,i))
  return `<a href="${demo}">${pair('cover-'+i,name+' · Open interactive demo')}</a>
 
 ${intro}
@@ -1109,15 +1188,12 @@ ${intro}
 <sub>${repo.language||'Web'} · JavaScript · ${tech}</sub>`
 })
 const parts=[
- ['Studio','M4 5h16v12H4zM9 21h6M12 17v4M9 9l-2 2 2 2M15 9l2 2-2 2'],
- ['Activity','M3 19V8h5v11M10 19V3h5v16M17 19v-8h4v8M2 20h20'],
- ['Collection','M2 9l5-5h10l5 5-10 12zM2 9h20M12 21L8 9l4-5 4 5z'],
- ['Gallery','M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0']
+ ['Featured projects','M4 5h16v12H4zM9 21h6M12 17v4M9 9l-2 2 2 2M15 9l2 2-2 2'],
+ ['Developer Galaxy','M3 19V8h5v11M10 19V3h5v16M17 19v-8h4v8M2 20h20'],
+ ['Island adventures','M2 9l5-5h10l5 5-10 12zM2 9h20M12 21L8 9l4-5 4 5z'],
+ ['Art gallery','M3 4h18v16H3zM3 17l6-6 5 5 3-3 4 4M15 8a1 1 0 1 0 2 0a1 1 0 1 0-2 0']
 ]
 const titles=parts.map(([title,d],i)=>section(title,d,i))
-// Link to GitHub's rendered ID so jumping also works without the page's anchor script.
-const quick=parts.map(([title],i)=>'['+title+'](#user-content-0'+(i+1)+'-'+title.toLowerCase()+')').join(' · ')
-
 if(dimensions.length>=3){
  const pos=(i,r)=>[round(320+Math.sin(i*2*Math.PI/dimensions.length)*r),round(231-Math.cos(i*2*Math.PI/dimensions.length)*r)]
  const coords=f=>dimensions.map((d,i)=>pos(i,f(d)).join(',')).join(' ')
@@ -1206,28 +1282,84 @@ panel('forms',800,204,night=>gates.map((min,i)=>`<g transform="translate(${100+2
  ${textAt(0,142,formNames[i],25,highlight)}${textAt(0,174,min+' XP',22,ice)}
  </g>`).join(''))
 
+// The four editions use Beijing time. Activity on GitHub keeps its own UTC calendar.
+const chapterClock=phase
+const edition=['Morning','Afternoon','Sunset','Midnight'][chapterClock]
+const editionInk=['#ffb4c0','#77f0ec','#ffbd82','#beb4ff'][chapterClock]
+const editionSky=['#563858','#083e60','#6a324d','#161938'][chapterClock]
+const brandPath='M-5 63Q14 42 36 1Q44 -9 43 10L39 60M4 39Q25 31 60 34M55 54Q71 27 67 33L59 55Q106 1 87 46Q79 66 110 37Q131 15 131 33Q109 64 104 51Q99 38 126 29M131 33Q112 74 157 32L147 54Q188 12 173 43Q165 63 201 40M12 75Q107 59 200 68'
+const repeatArt=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+const shine=(x,y,s,c)=>`<path transform="translate(${x} ${y}) scale(${s})" fill="${c}" d="M0-10L2-2L8 0L2 2L0 10L-2 2L-8 0L-2-2Z"/>`
+const logoInk=`<path d="M0 48V16H8V8H16V0H40V8H48V16H56V56H40V40H16V56H0ZM16 24V32H40V24H32V16H24V24Z" fill-rule="evenodd"/>`
+const logoN=`<path d="M0 56V0H16V8H24V16H32V24H40V0H56V56H40V48H32V40H24V32H16V56Z"/>`
+const wordmark=`<g transform="skewX(-7)">${logoInk}<g transform="translate(64)">${logoN}</g><g transform="translate(128)">${logoInk}</g><g transform="translate(192)">${logoN}</g></g>`
+const islandFlag=`<path fill="#f8efbc" d="M0 5H5V91H0Z"/><path fill="#60eddc" d="M5 7H47V12H79V53H47V48H5Z"/><path fill="#2d55a8" d="M5 35H22V29H34V34H58V39H79V53H47V48H5Z"/><path fill="#132856" d="M18 32L30 12H37L48 34H41L34 20L26 32Z"/>${shine(59,25,.9,'#fffce6')}<circle cx="2" cy="4" r="5" fill="#ffce80"/>`
+write('profile/flag.svg',`${svgRoot} viewBox="0 0 104 108"><title>Anan Island flag</title><g transform="translate(12 8)">${islandFlag}</g></svg>`)
+write('profile/wordmark.svg',`${svgRoot} viewBox="0 0 356 142"><title>Anan Island</title><rect width="356" height="142" rx="18" fill="#131f40"/><g transform="translate(55 25)" fill="#aaf6ec">${wordmark}</g>${pixel('ISLAND',178,98,3,'#ffe9c2',true)}${shine(318,30,1.4,'#ffe6a5')}</svg>`)
+function prologue(night,id){
+ const pic=fs.readFileSync('assets/gallery/sky'+id+'.webp').toString('base64')
+ const sky=night?'#101837':editionSky,tone=night?'#a1e9fe':editionInk
+ const stars=repeatArt(33,i=>`<g class="gleam" style="animation-delay:-${i*.67}s">${shine(24+i*179%910,20+i*i*17%210,.26+i%4*.15,i%2?'#fffad1':'#bbf8ff')}</g>`)
+ const petals=repeatArt(14,i=>`<g transform="translate(${(83*i+2)%994} ${18+(i*61)%360})"><g class="petal" style="animation-duration:${8+i%5}s;animation-delay:-${i*1.77}s"><path d="M-9-4Q-5-9 0-7L-1-3L3-6Q9-1 3 9Q-8 6-9-4Z" fill="${i%3?'#ffc2d9':'#ffebee'}" opacity=".8" transform="scale(${.4+.2*(i%4)}) rotate(${41*i})"/></g></g>`)
+ return `${svgRoot} viewBox="0 0 960 386" role="img" aria-label="Anan Island · ${edition} · ${label}">
+ <defs><clipPath id="window"><rect width="960" height="386" rx="26"/></clipPath>
+ <linearGradient id="horizon" x2="0" y2="1"><stop stop-color="${sky}" stop-opacity=".36"/><stop offset=".25" stop-color="${sky}" stop-opacity="0"/><stop offset=".55" stop-color="${sky}" stop-opacity=".01"/><stop offset="1" stop-color="#0a122e" stop-opacity=".95"/></linearGradient>
+ <linearGradient id="shade"><stop stop-color="#09142e" stop-opacity=".88"/><stop offset=".43" stop-color="${sky}" stop-opacity=".05"/><stop offset="1" stop-color="${sky}" stop-opacity=".12"/></linearGradient>
+ <linearGradient id="type" x2="0" y2="1"><stop offset=".55" stop-color="#fff7ec"/><stop offset=".56" stop-color="${tone}"/></linearGradient></defs>
+ <style>@media(prefers-reduced-motion:no-preference){
+ .pen{animation:sign 2.6s ease-in-out both}.petal{animation:drift 10s linear infinite}.gleam{animation:glow 2.7s ease-in-out infinite alternate}.comet{animation:fall 9s infinite linear}.banner{animation:wave 3s ease-in-out infinite alternate}}
+ @keyframes sign{0%{stroke-dashoffset:100}100%{stroke-dashoffset:0}}@keyframes wave{to{transform:skewY(-4deg)}}@keyframes drift{0%{transform:translate(40px,-370px) rotate(0);opacity:0}32%{opacity:1}100%{transform:translate(-110px,380px) rotate(560deg);opacity:.2}}@keyframes glow{0%{opacity:.23}100%{opacity:1}}@keyframes fall{0%{transform:translate(125px,-46px);opacity:0}3%{opacity:.88}18%,100%{transform:translate(-380px,158px);opacity:0}}</style>
+ <g clip-path="url(#window)"><rect width="960" height="386" fill="${sky}"/><image width="960" height="386" preserveAspectRatio="xMidYMin slice" xlink:href="data:image/webp;base64,${pic}"/>
+ <rect width="960" height="386" fill="url(#shade)"/><rect width="960" height="386" fill="url(#horizon)"/>
+ ${stars}${repeatArt(3,i=>`<g transform="translate(${400+i*242} ${26+8*i})"><path class="comet" style="animation-delay:-${3*i}s" d="M0 0L143-58L3 4Z" opacity="0" fill="#fffdea"/></g>`)}
+ ${reduced}${night||chapterClock===3?aurora():''}
+ ${event?'<g class="motion" opacity=".56">'+weather(night?'dusk':'day')+'</g>':''}
+ ${petals}<g transform="translate(40 27) scale(.66)"><g class="banner">${islandFlag}</g></g>
+ ${pixel('01 PROLOGUE',110,39,3,'#fff9e5')}<g transform="translate(925 44)"><rect x="-206" y="-21" width="218" height="42" rx="21" fill="#0b1e3b" fill-opacity=".78"/>
+ ${shine(-177,0,1.1,editionInk)}${textAt(-80,8,edition.toUpperCase(),21,'#fff7df')}</g>
+ <g transform="translate(48 223) scale(1.27)" fill="#101e42" stroke="#101e42" stroke-width="7" stroke-linejoin="round">${wordmark}</g>
+ <g transform="translate(48 217) scale(1.27)" fill="url(#type)">${wordmark}</g>
+ <path d="M45 328H107M290 328H352" stroke="${tone}" stroke-width="3"/>${pixel('ISLAND',198,314,4.2,'#ffeed8',true)}
+ <g transform="translate(752 277) scale(.8)"><path class="pen" d="${brandPath}" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0" fill="none" stroke="#fff7dd" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+ ${shine(930,298,1.3,'#fff0b2')}</g></svg>`
+}
+const speech=[
+ ['Press two keys. Let one go.','The keyboard remembers both.'],
+ ['One dial, two ways to read it.','Try switching to a 24-hour day.'],
+ ['Switch off the little desk fan.','Watch the blades coast to a stop.'],
+ ['Try the tiny air conditioner.','Even the vent moves when it starts.']
+]
+const bio='I turn everyday objects into tiny web apps.'
+function dialogue(night){
+ const id=night?portraitNight:portraitDay
+ const avatar=fs.readFileSync('assets/gallery/sky'+id+'.webp').toString('base64')
+ const [px,py,pw,ph]=({2:[-185,27,592,333],40:[-183,27,588,331],65:[-140,-22,440,248],6:[-153,-52,510,287]})[id]
+ const ink=night?'#f3f4ff':'#192950',lilac=night?'#c7b5ff':'#6452a5'
+ return `${svgRoot} viewBox="0 0 900 220">
+ <title>About me · Anan</title>
+ <defs><linearGradient id="edge" x2="1" y2=".3"><stop stop-color="#6edee8"/><stop offset=".48" stop-color="#978cfe"/><stop offset="1" stop-color="#ffa9c8"/></linearGradient>
+ <linearGradient id="back"><stop stop-color="${night?'#172647':'#ebf7ff'}"/><stop offset="1" stop-color="${night?'#272041':'#fbf0ff'}"/></linearGradient>
+ <clipPath id="face"><circle cx="111" cy="111" r="83"/></clipPath></defs>
+ <style>@media(prefers-reduced-motion:no-preference){.orbit{animation:spin 13s linear infinite}.next{animation:pulse 1.3s alternate infinite}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{to{transform:translateY(6px);opacity:.48}}</style>
+ <path d="M126 9H870L896 35V186L870 212H126L94 180V39Z" fill="url(#back)" stroke="url(#edge)" stroke-width="3"/>
+ <g clip-path="url(#face)"><image x="${px}" y="${py}" width="${pw}" height="${ph}" preserveAspectRatio="xMidYMin slice" xlink:href="data:image/webp;base64,${avatar}"/></g>
+ <circle cx="111" cy="111" r="87" fill="none" stroke="url(#edge)" stroke-width="5"/>
+ <g transform="translate(111 111)"><g class="orbit"><circle r="96" stroke="url(#edge)" stroke-dasharray="142 26 20 19 78 17" stroke-width="3" fill="none"/>${shine(0,-96,1.48,'#f9af60')}${shine(0,96,1.32,'#639fdf')}</g></g>
+ <path fill="${night?'#5fd9d2':'#3b5893'}" d="M230 22H399L381 65H230Z"/>${pixel('ANAN',258,29,4,night?'#132249':'#fffdf0')}
+ ${textAt(412,54,'02   ABOUT ME',23,lilac,'start',700)}${textAt(858,54,label+'  /  '+(event||edition),22,lilac,'end')}
+ ${[bio,...speech[focus]].map((s,i)=>textAt(231,106+39*i,s,i?30:30,ink,'start',i?500:700)).join('')}
+ <path class="next" d="M831 166H861L846 182Z" fill="${lilac}"/></svg>`
+}
+function portal(n,txt,url){
+ const shade=['#9eebef','#ffd7a6','#f6bbdc'][n],ink='#142346'
+ const glyph=['M4 3H20V21H4ZM8 8H16M8 12H16M8 16H12','M2 4H22V20H2ZM2 17L9 10L14 15L17 12L22 17M15 8H17','M2 4H22V17H11L5 21V17H2ZM7 10H8M12 10H13M17 10H18'][n]
+ write('profile/visit-'+n+'.svg',`${svgRoot} viewBox="0 0 252 62"><rect width="252" height="62" rx="14" fill="${ink}"/><g transform="translate(15 13) scale(1.5)"><path stroke="${shade}" stroke-width="2" stroke-linejoin="round" fill="none" d="${glyph}"/></g>${textAt(66,40,txt,26,'#fffefa','start',700)}<path d="M214 39L231 22M218 22H231V35" stroke="${shade}" stroke-width="3" fill="none"/></svg>`)
+ return '<a href="'+blog+url+'"><img width="32%" alt="'+txt+'" src="./profile/visit-'+n+'.svg"></a>'
+}
 for(const [mode,id] of [['day',light],['dusk',dark]]){
  const [a,b,c]=festive==='Christmas'?['0d2835','195344','ffdb97']:festive?['5f1729','a53742','ffdb82']:palette(id)
- const stars=Array.from({length:16},(_,i)=>`<g transform="translate(${(i*137+17)%870} ${10+(i*53)%103})"><path fill="#${c}" d="M0 -5 Q0 0 4 0 Q0 0 0 5 Q0 0 -4 0 Q0 0 0 -5"><animate attributeName="opacity" values=".15;1;.15" dur="${3+i%4}s" begin="-${i*.6}s" repeatCount="indefinite"/></path><animateTransform attributeName="transform" type="translate" additive="sum" values="0 0;3 -7;0 0" dur="${5+i%6}s" repeatCount="indefinite"/></g>`).join('')
  const waves=[85,96,106].map((y,i)=>`<path fill="#${c}" opacity=".${i+1}" d="M0 ${y} q110 -22 220 0 t220 0 220 0 220 0 220 0 220 0 v70 H0Z"><animateTransform attributeName="transform" type="translate" from="-440 0" to="0 0" dur="${13+i*6}s" repeatCount="indefinite"/></path>`).join('')
- const art=fs.readFileSync('assets/gallery/sky'+id+'.webp').toString('base64')
- const hue=event?c:season===0?"bce6ff":accent
- const flecks=Array.from({length:23},(_,i)=>{
- const x=(i*113+31)%950,y=(i*197+12)%320
- const dot=[`<path d="M-4 0H4M0 -4V4M-3 -3L3 3M-3 3L3 -3" stroke="white"/>`,`<path d="M0 0Q-9 -7 1 -12Q10 -7 0 0Z" fill="#ffcedd"/>`,`<circle r="5" stroke="#c0fcff" fill="none" stroke-width="1.5"/>`,`<path d="M0 0Q-4 -9 9 -10Q12 0 0 0Z" fill="#ffbe71"/>`][season]
- return `<g transform="translate(${x} ${y})"><g opacity=".6">${dot}<animateTransform attributeName="transform" type="translate" values="0 0;12 ${season===2?-26:28};0 0" dur="${7+i%6}s" begin="-${i}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".15;.85;.15" dur="${4+i%5}s" begin="-${i}s" repeatCount="indefinite"/></g></g>`
- }).join('')
- const head=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 960 500">
- <defs><clipPath id="rim"><rect width="960" height="500" rx="28"/></clipPath>
- <linearGradient id="veil" x2="0" y2="1"><stop stop-color="#${a}" stop-opacity="0"/><stop offset=".5" stop-color="#${a}" stop-opacity=".05"/><stop offset=".84" stop-color="#132748" stop-opacity=".96"/><stop offset="1" stop-color="#0c1e38"/></linearGradient>
- <linearGradient id="glint"><stop stop-color="white" stop-opacity="0"/><stop offset=".5" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity="0"/></linearGradient></defs>
- <g clip-path="url(#rim)"><rect width="960" height="500" fill="#${a}"/><image width="960" height="500" preserveAspectRatio="xMidYMin slice" xlink:href="data:image/webp;base64,${art}"/>
- <rect width="960" height="500" fill="url(#veil)"/>${mode==='dusk'?aurora():''}${weather(mode)}${flecks}${bubbles(14,960,340)}${ripples(730,457)}
- <g transform="translate(60 294)">${stars}</g>
- ${opening(mark,hue)}
- <g transform="translate(0 376)">${waves.replaceAll(c,hue)}</g>
- <path fill="url(#glint)" d="M-200 0H0L-220 500H-420Z"><animateTransform attributeName="transform" type="translate" values="0 0;1400 0;1400 0" keyTimes="0;.38;1" dur="14s" repeatCount="indefinite"/></path></g></svg>`
-
+ const head=prologue(mode==='dusk',id)
  write('profile/'+mode+'.svg',head)
  const stats=svg+'</svg>'
  write('profile/'+mode+'-stats.svg',mode==='dusk'?stats.replaceAll('152942',a).replaceAll('254b72',b).replaceAll('ffda96',c).replaceAll('cfe6ff','f1f6ff'):
@@ -1256,8 +1388,181 @@ const collection={
  "Windows-Blue-Screen-Update-Webpage": "https://repository-images.githubusercontent.com/1345151627/e026ac20-be27-4320-bd1b-769cb3287e81"
 }
 const slugs=Object.keys(collection).filter(s=>repos.some(r=>r.name===s))
-const frames=slugs.map(s=>'<a href="'+base+'/'+s+'"><img width="49%" src="'+collection[s]+'" alt="'+(pretty[s]||s.replaceAll('-',' '))+'"></a>')
-const exhibit=frames.map((f,i)=>(i%2?' ':i?'\n\n':'')+f).join('')
+// Match the order on the public profile. Keep the last verified order if GitHub is unavailable.
+const originalPins=['Keyboard-Test','Lan-Drop','Minimalist-Drawing-Board','NIT-University-Life-Simulator','Portable-mini-air-conditioner','Small-fan']
+let pinned=originalPins
+try{
+ const listing=await (await get(base)).text()
+ const names=[...listing.matchAll(/<span class="repo">([\w.-]+)<\/span>/g)].map(m=>m[1]).filter(s=>slugs.includes(s))
+ if(names.length)pinned=[...new Set(names)].slice(0,6)
+}catch{console.warn('Using the last known pinned projects')}
+pinned=pinned.filter(s=>slugs.includes(s))
+const artList=list=>list.map((s,i)=>(i%2?' ':i?'\n\n':'')+'<a href="'+base+'/'+s+'"><img width="49%" src="./profile/project-'+s.toLowerCase()+'.svg" alt="'+(pretty[s]||s.replaceAll('-',' '))+'"></a>').join('')
+const exhibits=artList(slugs.filter(s=>!pinned.includes(s)))
+const pinArt=artList(pinned)
+const pinNames=pinned.map(s=>'['+(pretty[s]||s.replaceAll('-',' '))+']('+base+'/'+s+')').join(' · ')
+function drawProjects(){
+const ink='#0f1237',shadow='#312e67',white='#fcfbff',pale='#dfebff',lilac='#b5b7ff',violet='#7c79ce',blue='#77cfff',mint='#82f6e0',pink='#ff98b8',yellow='#ffdc93'
+let accent=mint,second=pink
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const rect=(x,y,w,h,c,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${more}/>`
+const pol=(d,c,more='')=>`<path d="${d}" fill="${c}" ${more}/>`
+const line=(d,c,w=1)=>pol(d,'none',`stroke="${c}" stroke-width="${w}" stroke-linecap="square"`)
+const g=(x,y,body,opt='')=>`<g transform="translate(${x} ${y}) ${opt}">${body}</g>`
+const group=(attrs,body)=>`<g ${attrs}>${body}</g>`
+const circle=(x,y,r,c)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`
+const block=(x,y,w,h,c,u=2)=>pol(`M${x+u} ${y}h${w-2*u}v${u}h${u}v${h-2*u}h-${u}v${u}h-${w-2*u}v-${u}h-${u}v-${h-2*u}h${u}Z`,c)
+function disk(x,y,r,c){
+ let d=''
+ for(let i=-r;i<r;i++){
+  const l=Math.round(Math.sqrt(r*r-(i+.5)**2))
+  d+='M'+(x-l)+' '+(y+i)+'h'+(l*2)+'v1h-'+(l*2)+'Z'
+ }
+ return pol(d,c)
+}
+const star=(x,y,c,m=1)=>g(x,y,pol('M-1-5h2v3h1v1h3v2h-3v1h-1v3h-2v-3h-1V1h-3v-2h3v-1h1Z',c),`scale(${m})`)
+const cat=(x,y)=>g(x,y,pol('M0 2h2v2h2v2h7V4h2V2h2v11h-2v2H2v-2H0Z',white)+rect(3,8,2,2,ink)+rect(10,8,2,2,ink)+rect(7,11,1,1,ink)+rect(1,11,2,1,pink)+rect(12,11,2,1,pink)+rect(2,14,11,2,accent)+rect(12,16,4,2,accent))
+const text=(x,y,str,size,c=white,weight=700,fac='Segoe UI',opt='')=>`<text x="${x}" y="${y}" fill="${c}" font-family="${fac},Arial,sans-serif" font-size="${size}" font-weight="${weight}" ${opt}>${str}</text>`
+const grad=(id,colors,horizontal=false)=>`<linearGradient id="${id}" x2="${horizontal?1:0}" y2="${horizontal?0:1}">${colors.map(([off,c,a=1])=>`<stop offset="${off}" stop-color="${c}" stop-opacity="${a}"/>`).join('')}</linearGradient>`
+function sky(sn){
+ let num=sn*7181
+ function random(len){num=(Math.imul(num,1664525)+1013904223)>>>0;return Math.floor(num*len/4294967296)}
+ const city=many(2,j=>many(37,i=>{
+  const x=i*9+j*4,y=125+random(21)+10*j
+  let tower=rect(x,y,9,160-y,j?'#191d4b':'#363b76')
+  if(i%3===0)tower+=rect(x+3,y-4,4,4,j?'#191d4b':'#363b76')+rect(x+5,y-9,1,5,'#34325d')+rect(x+5,y-9,1,1,second)
+  return tower+many(3,k=>random(3)?'':rect(x+2+k%3*2,y+3+Math.floor(k/3)*3,1,1,random(3)?violet:accent))
+ }))
+ return group('shape-rendering="crispEdges"',rect(0,0,320,160,'url(#sky)')+circle(244,74,110,'url(#light)')+many(32,i=>rect(random(320),random(121),1,1,[white,lilac,violet,accent][i%4]))+
+ many(6,i=>{const x=90+random(221),y=20+random(110);return group('opacity=".21"',rect(x,y,7+random(25),1,lilac)+rect(x-5,y+2,10,1,lilac))})+city+
+ group('opacity=".4"',pol('M120 150L143 147L156 149L174 143L185 141H289L318 149L320 160H120Z',ink))+
+ rect(0,0,320,160,'url(#veil)')+rect(0,0,320,160,'url(#haze)')+star(175,31,lilac,.55)+star(292,40,accent,1.1)+star(161,100,second,.45)+star(196,18,second,.9)+star(266,16,white,.5)+star(303,108,lilac,.6))
+}
+function base(y,span=120){
+ return g(240,y,block(-span/2,0,span,7,ink,3)+block(-span/2+8,0,span-16,4,shadow,2)+rect(-span/2-4,2,12,1,accent)+rect(span/2-17,4,19,1,second)+rect(-span/2+12,7,14,1,violet))
+}
+function keyboard(){
+ const key=(x,y,w,shade,detail)=>g(x,y,block(0,2,w,9,shadow,1)+block(0,0,w,9,shade,1)+rect(1,0,w-2,1,white)+(detail?rect(2,3,2,2,shadow):''))
+ const keys=many(4,i=>many(10,j=>key(j*10,10*i,9,i===2&&j<=4?accent:((i===1&&j===2)||j===9&&i===2)?second:pale,1)))+key(0,40,14,lilac,0)+key(15,40,12,pale,0)+key(28,40,47,accent,0)+key(76,40,10,pale,0)+key(87,40,12,second,0)
+ const body=block(-8,-9,115,74,ink,4)+block(-6,-7,111,69,violet,3)+block(-6,-8,111,65,white,3)+block(-2,-2,103,55,ink,2)+rect(81,-6,8,2,accent)+rect(91,-6,4,2,second)+keys
+ const cap=(x,y,c,label,ang)=>g(x,y,block(-11,-10,23,24,ink,3)+block(-9,-8,19,20,violet,2)+block(-9,-8,19,17,c,2)+rect(-7,-8,15,1,white)+text(0,5,label,13,ink,700,'Consolas','text-anchor="middle"'),`rotate(${ang})`)
+ return base(129)+g(185,72,body,'matrix(.94 -.15 .30 .91 0 0)')+cap(206,43,accent,'A',-10)+cap(237,33,white,'S',6)+cap(267,30,second,'D',16)+star(180,60,yellow,.8)+star(288,122,white,.7)
+}
+function clock(){
+ const face=disk(0,3,53,ink)+disk(0,3,50,violet)+disk(0,0,50,white)+disk(0,0,46,accent)+disk(0,0,43,shadow)+disk(0,0,41,pale)+disk(0,1,39,white)
+ const ticks=many(60,i=>g(0,0,rect(i%5?-.5:-1,-37,i%5?1:2,i%5?2:6,i%5?lilac:shadow),`rotate(${i*6})`))
+ const hands=line('M-19 -11L0 0L24 -19',ink,4)+line('M-5 -7L17 26',second,1.8)+disk(0,0,5,ink)+disk(0,0,3,second)
+ return base(131,102)+g(239,76,face+ticks+hands)+g(246,102,block(0,0,50,23,ink,3)+block(2,2,46,18,shadow,2)+text(25,16,'10:08',15,accent,700,'Consolas','text-anchor="middle"'))+star(193,39,yellow,1.3)+star(282,51,white,.5)
+}
+function fan(){
+ const stand=block(-9,20,18,44,ink)+rect(-6,25,12,39,pale)+rect(-6,30,3,31,lilac)+block(-38,58,76,16,ink,4)+block(-35,59,70,11,lilac,3)+block(-35,58,70,9,white,3)+many(4,i=>block(-24+i*13,60,9,5,i===0?second:accent,1))
+ const blades=many(5,i=>g(0,0,pol('M-4-2Q-38-37 0-36Q11-35 10-18L5-4Z',accent),`rotate(${72*i})`))
+ const guard=group('opacity=".68"',many(26,i=>g(0,0,rect(-.5,-39,1,32,white),`rotate(${360*i/26})`))+many(3,i=>`<circle r="${15+i*9}" fill="none" stroke="${white}" stroke-width="1"/>`))
+ return base(132,108)+g(238,60,stand+disk(0,1,47,ink)+disk(0,0,44,white)+disk(0,1,41,lilac)+disk(0,0,39,'#166078')+blades+guard+disk(0,0,12,ink)+disk(0,0,10,white)+disk(0,0,6,second))+line('M185 44h-6v4h-4v14M291 75h6v-4h4V59',accent,2)+star(193,96,white,.8)+star(276,25,yellow,.9)
+}
+function ac(){
+ const body=block(-61,-24,122,52,ink,5)+block(-58,-22,116,47,lilac,4)+block(-58,-22,116,38,pale,4)+block(-58,-22,116,33,white,4)+rect(-53,13,106,1,violet)+block(-50,14,100,9,ink,2)+rect(-47,17,94,3,violet)+rect(-47,20,94,2,accent)+rect(-49,-12,12,3,accent)+rect(-49,-7,6,2,lilac)+text(48,3,'22°C',18,'#3061ab',700,'Consolas','text-anchor="end"')
+ const wind=many(5,i=>g(-37+i*18,30,pol('M-2 0H2V13H0V17H-3V21H-7V23H-14V20H-9V17H-5V13H-2Z','url(#wind)'),`rotate(${(2-i)*15})`))
+ return g(239,61,body+wind)+star(199,117,white,.7)+star(262,121,second,.9)+star(271,28,yellow,1.1)+star(226,129,white,.45)
+}
+const projects=[
+ ['Keyboard-Test','Keyboard','Test','Watch every keystroke light up.',mint,pink,keyboard],
+ ['24-hour-clock','24-Hour','Clock','Analog hands. Digital time.',yellow,'#ff839e',clock],
+ ['Small-fan','Desk','Fan','Three speeds and a gentle spin.',mint,'#ff9b9c',fan],
+ ['Portable-mini-air-conditioner','Mini Air','Conditioner','Set the dial and watch the air flow.',blue,mint,ac,undefined,94],
+ ['Gomoku','Gomoku','Five in a row','Play against the computer.',yellow,pink,gomoku,undefined,87],
+ ['Image-Viewer','Image','Viewer','Browse local photos without uploads.',mint,pink,imageViewer],
+ ['Lan-Drop','LAN','Drop','Send files directly between devices.',mint,pink,drop,'WEBRTC   /   JAVASCRIPT'],
+ ['Mac-desktop-web','Web','Desktop','A desktop that runs in a browser tab.',pink,blue,desktop],
+ ['message-board','Message','Board','Share posts, files and likes.',mint,pink,messages,'PHP   /   SQLITE'],
+ ['Minimal-Player','Minimal','Player','Play local media with live visuals.',pink,mint,player],
+ ['Minimalist-Drawing-Board','Drawing','Board','Paint in layers, even offline.',mint,pink,board],
+ ['NIT-University-Life-Simulator','NIT Campus','Life','Choose your own college story.',pink,'#e69987',campus,'JAVASCRIPT   /   SIMULATION',90],
+ ['screencast-lite','Screencast','Lite','Share a screen between browsers.',mint,pink,cast,'WEBRTC   /   JAVASCRIPT',96],
+ ['Windows-Blue-Screen-Update-Webpage','Windows','Simulator','Simulate updates and blue screens.',blue,pink,updates,undefined,96]
+]
+function gomoku(){
+ let art=block(-53,-53,106,110,ink,4)+block(-50,-50,100,104,'#b37775',3)+block(-50,-50,100,100,yellow,3)+many(9,i=>line(`M-44 ${i*11-44}h88M${i*11-44} -44v88`,'#af7369',.8))
+ const stones=[[[1,1],[2,2],[3,3],[4,4],[5,5],[5,2],[6,4],[3,6],[0,2]],[[2,1],[2,3],[2,4],[3,4],[4,3],[6,5],[5,4],[3,5]]]
+ for(let j=0;j<2;j++)for(const [u,v]of stones[j]){
+  const x=u*11-33,y=v*11-33
+  art+=g(x,y,disk(0,1,5,j?'#bc8c8e':'#773e55')+disk(0,0,5,j?white:ink)+rect(-2,-3,3,1,j?lilac:violet))
+ }
+ return base(133,109)+g(241,76,art,'rotate(-6)')+star(273,100,accent,1.4)+star(178,45,white,.85)
+}
+function mountain(x,y,night=false){
+ return g(x,y,block(-46,-32,92,64,ink,3)+block(-43,-29,86,58,night?shadow:blue,2)+disk(19,-13,10,night?yellow:white)+pol('M-43 3L-28-14L3 17L12 3L20 11L32-1L43 8V26H-43Z',night?violet:pale)+pol('M-43 16L-13-6L6 14L22 5L43 16V27H-43Z',night?pink:violet)+pol('M-42 24L-23 9L-5 21L8 15L23 22L42 16V27H-42Z',night?shadow:ink))
+}
+function imageViewer(){
+ const polaroid=block(-52,-38,104,84,ink,3)+block(-50,-36,100,80,white)+mountain(0,0)+rect(-42,36,23,2,lilac)+rect(-17,36,8,2,accent)
+ const lens=disk(0,0,22,ink)+disk(0,0,19,accent)+disk(0,0,16,shadow)+rect(-9,-2,18,4,white)+rect(-2,-9,4,18,white)+line('M15 15L28 28',ink,12)+line('M16 16L27 27',accent,7)
+ return g(246,59,block(-52,-35,104,81,ink,4)+block(-49,-32,98,75,second),'rotate(9)')+g(233,79,polaroid,'rotate(-9)')+g(272,103,lens,'scale(.88)')+star(179,46,yellow,.75)
+}
+function drop(){
+ const folder=c=>pol('M-32-12h4v-5h22v4h5v4h30v4h3v38h-64Z',ink)+pol('M-29-9h4v-5h15v4h6v4h32v36h-57Z',c)+rect(-22,-4,44,24,white)+rect(-18,0,33,2,lilac)+rect(-18,4,19,2,lilac)+pol('M-32 8h64v25H-32Z',ink)+rect(-29,11,58,19,c)+rect(-25,15,12,2,white)
+ const arrow=pol('M-10-5H1v-6L12 0L1 11V5h-11Z',white)
+ return g(207,52,folder(accent),'rotate(-8)')+g(275,95,folder(second),'rotate(8)')+line('M247 44h29v18',white,3)+g(276,62,arrow,'rotate(90) scale(.7)')+line('M236 115h-29V96',white,3)+g(207,96,arrow,'rotate(-90) scale(.7)')+star(252,25,yellow,.8)+star(180,111,white,.65)
+}
+function monitor(content){
+ return block(-13,24,26,26,ink)+rect(-10,29,20,19,lilac)+block(-29,45,58,8,ink)+block(-26,46,52,4,white,1)+block(-59,-43,118,80,ink,4)+block(-56,-40,112,74,white,3)+rect(-52,-36,104,62,ink)+content+rect(-3,29,6,2,accent)
+}
+function desktop(){
+ const cmdWindow=(c)=>block(0,0,50,32,ink)+rect(2,2,46,28,white)+rect(2,2,46,6,c)+many(3,j=>rect(5+j*4,4,2,2,shadow))+rect(5,12,11,15,c)+many(3,j=>rect(20,13+j*5,23-j*3,2,violet))
+ const content=g(0,-5,mountain(0,0,true),'scale(1.12 .92)')+g(-39,-30,cmdWindow(accent))+g(-13,-19,cmdWindow(second))+many(7,j=>block(-34+j*10,15,8,8,[blue,mint,yellow,pink,lilac,white,blue][j],1))
+ const pointer=pol('M0 0V24L6 19L12 29L19 25L13 16H24Z',ink)+pol('M3 6V18L7 15L13 25L15 24L10 14H15Z',white)
+ return base(130)+g(239,78,monitor(content))+g(275,85,pointer,'scale(1.4)')+star(190,28,accent,.8)
+}
+function messages(){
+ const bubble=(w,c,flip=false)=>block(-3,-3,w+6,47,ink,5)+block(0,0,w,41,c,4)+g(flip?w-13:10,38,pol('M-3 0v19l22-16Z',ink)+pol('M0 0v12L16 0Z',c),flip?'scale(-1 1)':'')
+ return g(180,23,bubble(88,pale)+g(7,4,cat(0,0),'scale(1.6)')+rect(38,11,38,4,violet)+rect(38,20,27,4,shadow)+rect(38,28,20,3,lilac))+g(217,76,bubble(79,accent,true)+many(3,i=>disk(18+i*14,20,4,shadow))+pol('M56 17l5-5 5 4 5-4 5 5v4L66 31 56 21Z',pink))+star(200,108,white,1)+star(282,44,yellow,.7)
+}
+function player(){
+ const waves=many(22,i=>{
+  const h=Math.round(5+Math.sin(i*.32)**2*15+Math.cos(i*1.3)**2*12)
+  return rect(-44+4*i,-10-h/2,2,h,[accent,blue,second,lilac][Math.floor(i/6)])
+ })
+ const shell=block(-59,-45,118,94,ink,5)+block(-56,-42,112,87,lilac,4)+block(-56,-42,112,83,white,4)+block(-51,-37,102,53,ink,3)
+ const controls=rect(-45,7,90,2,violet)+rect(-45,7,35,2,accent)+disk(-10,8,3,accent)+disk(0,28,11,shadow)+pol('M-3 22v12L6 28Z',white)+many(2,i=>g(i?23:-23,28,pol('M-6-5v10L2 0ZM2-5v10h3v-10Z',shadow),i?'':'scale(-1 1)'))
+ return base(126)+g(240,75,shell+waves+controls,'rotate(-5)')+star(174,46,yellow,.8)+star(302,117,second,.65)
+}
+function board(){
+ const edge=block(-55,-49,110,97,ink,5)+block(-52,-46,104,91,pale,4)+rect(-50,-44,100,12,lilac)+many(3,i=>disk(-44+i*7,-38,2,[pink,white,accent][i]))+rect(-47,-29,93,69,white)
+ const motif=pol('M-27 4V-4h8v-7h9v-7H6v7h9v7h8V4h-8v14H6v8h-16v-8h-9V4Z',accent)+g(-10,-8,cat(0,0),'scale(1.32)')
+ const swatches=many(5,i=>rect(-45,-27+i*13,10,10,[ink,second,lilac,blue,accent][i]))
+ const brush=block(-8,-56,16,63,ink,3)+rect(-5,-53,10,57,second)+rect(-5,-44,10,3,white)+rect(-5,-10,10,11,lilac)+pol('M-8 2Q-18 7-13 20L-13 27Q13 25 9 7L8 3Z',ink)+pol('M-5 6Q-12 9-10 23Q6 21 6 10L4 6Z',accent)
+ return g(235,78,edge+motif+swatches,'rotate(-3)')+g(269,86,brush,'rotate(31)')+star(174,26,white,.9)
+}
+function campus(){
+ const wing=block(-53,-8,106,48,ink)+rect(-50,-5,100,42,second)+rect(-50,-2,100,4,white)+many(2,j=>many(9,i=>rect(-48+i*11,6+15*j,8,10,shadow)+rect(-47+i*11,7+15*j,6,7,i%3?blue:yellow)))
+ const tower=rect(-17,-25,34,66,ink)+rect(-14,-21,28,58,pale)+block(-10,10,20,29,shadow,3)+rect(-6,14,5,23,violet)+rect(1,14,5,23,violet)+disk(0,-9,10,ink)+disk(0,-9,8,white)+line('M-4 -12L0 -9V-14',ink,1.5)+pol('M-24-21L0-39L24-21Z',ink)+pol('M-17-23L0-35L17-23Z',pink)+rect(-1,-55,2,19,ink)+pol('M1-55H19L14-50L19-45H1Z',accent)
+ const tree=rect(-2,0,4,15,ink)+disk(0,-6,12,ink)+disk(0,-6,10,accent)+disk(-3,-9,6,white)
+ return base(129,120)+g(240,84,wing+tower+rect(-55,38,110,5,lilac)+rect(-60,43,120,4,pale)+g(-51,26,tree)+g(51,26,tree))+star(190,50,white,.7)+star(282,38,yellow,1)
+}
+function cast(){
+ const screen=monitor(rect(-50,-34,100,58,shadow)+g(0,-5,mountain(0,0,true),'scale(1.10 .91)'))
+ const phone=block(-17,-31,34,62,ink,4)+block(-14,-28,28,56,pale,3)+rect(-12,-21,24,41,shadow)+rect(-4,-26,8,2,violet)+disk(0,24,2,shadow)+pol('M-10-9V9L8 0Z',accent)
+ const signal=many(3,i=>line(`M${i*8} 0Q0 ${-(i*8+16)} -24 ${-(i*8+16)}`,accent,3))
+ return base(121,100)+g(224,75,screen,'scale(.84)')+g(284,102,phone,'rotate(6)')+g(288,61,signal)+star(184,27,white,.7)
+}
+function updates(){
+ const content=rect(-50,-34,100,58,'#1556bc')+text(0,-6,'76%',17,white,700,'Consolas','text-anchor="middle"')+rect(-34,2,68,5,ink)+rect(-34,2,52,5,accent)+rect(-10,15,20,1,pale)
+ const reload=block(-22,-22,44,44,ink,5)+block(-19,-19,38,38,accent,4)+line('M10 4A11 11 0 1 1 9-6',shadow,4)+pol('M12 -15V-1H-1Z',shadow)
+ return base(131)+g(238,79,monitor(content))+g(280,101,reload)+star(181,27,accent,.9)
+}
+function render(p,i){
+ const [slug,t1,t2,tag,a,b,hero,tech='HTML   /   CSS   /   JAVASCRIPT',size=104]=p;accent=a;second=b
+ const defs=grad('sky',[[0,'#10123b'],[.42,'#353277'],[.74,'#9666a0'],[1,'#ffaca6']])+grad('veil',[[0,'#0e1133'],[.4,'#10133a',.91],[.63,'#13173d',0]],true)+grad('haze',[[0,ink,0],[.7,ink,0],[1,ink,.6]])+grad('wind',[[0,white],[.38,a],[1,a,.04]])+`<radialGradient id="light"><stop stop-color="${a}" stop-opacity=".52"/><stop offset="1" stop-color="${a}" stop-opacity="0"/></radialGradient>`
+ const art=g(0,0,sky(i+1)+hero()+cat(21,14),'scale(4)')
+ const header=text(166,110,'ANAN',35,white,900,'Segoe UI','letter-spacing="4"')+rect(307,85,2,28,violet)+text(335,109,'WEB STUDIO',28,lilac,700,'Consolas','letter-spacing="2"')
+ const title=text(78,264,t1,size*.95,white,900,'Segoe UI','letter-spacing="-2"')+text(78,372,t2,size*.95,a,900,'Segoe UI','letter-spacing="-2"')
+ const subtitle=text(84,443,tag,33,pale,600)
+ const footer=many(3,j=>pol(`M${83+j*16} 557l10-21h10l-10 21Z`,[a,b,lilac][j]))+text(155,555,tech,24,lilac,700,'Consolas','letter-spacing="1.4"')
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640"><defs>${defs}</defs>${art}${header}${title}${subtitle}${footer}</svg>`
+ write('profile/project-'+slug.toLowerCase()+'.svg',svg)
+}
+projects.forEach(render)
+}
+drawProjects()
 themes('stamps',night=>islandPass(night,slugs))
 themes('reef',night=>islandReef(night))
 
@@ -1329,81 +1634,627 @@ panel('progress',800,392,progress.map(([name,v,n,left],i)=>`<g transform="transl
  ${textAt(0,0,name,23,highlight,'start')+textAt(367,0,v+' / '+n,22,ice)+textAt(736,0,left,22,v===n?'#b3f2dc':gold,'end')}
  <rect width="736" height="11" y="13" rx="5" fill="#839cbb" opacity=".28"/>
  <rect width="${736*v/n}" height="11" y="13" rx="5" fill="${v===n?'#39bda6':'url(#rim)'}"/></g>`).join(''),false)
+// The runway, sea and route use one grid. Motion only augments the still frame.
+function islandAirport(night){
+ const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const p=(c,d)=>'<path fill="'+c+'" d="'+d+'"/>'
+ const b=(x,y,w,h)=>'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z'
+ const r=(x,y,w,h,c)=>p(c,b(x,y,w,h))
+ const g=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>'
+ const grad=(id,c)=>'<linearGradient id="'+id+'" x2="0" y2="1">'+c.map((k,i)=>'<stop offset="'+(i/(c.length-1))+'" stop-color="'+k+'"/>').join('')+'</linearGradient>'
+ const ink=night?'#121633':'#273456',shade=night?'#263967':'#4c6991',steel=night?'#505995':'#8aabcb',white=night?'#d3e8ff':'#fffcf1'
+ const apricot=night?'#ffc090':'#fff5bd',red=night?'#ef5e7b':'#e45061',leaf=night?'#277f84':'#3aaf86',palm=night?'#53c6aa':'#9bde86',land=night?'#194468':'#137e77'
+ const sea=night?['#977fb3','#446da2','#244475','#19274f']:['#bdefff','#55cde4','#22a7c8','#107998']
+ const sky=night?['#11113c','#423784','#a46fb0','#febca9']:['#369ef2','#83dafa','#c5f7fc','#fff0bf']
+ const foam=night?'#80cfe2':'#eafff1'
+ const flares=night?'#ffdf94':'#ffebb1'
+ const cross='M0-2H1V0H3V1H1V3H0V1H-2V0H0Z'
+ let art='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="256" viewBox="0 0 450 128" role="img" aria-label="Anan Island airport. A passenger plane takes off above three island stops."><defs>'+
+  grad('sky',sky)+grad('sea',sea)+'<clipPath id="clip"><rect width="450" height="128" rx="8"/></clipPath></defs>'+
+  '<style>@media (prefers-reduced-motion:no-preference){.takeoff{animation:flight 14s linear -8.4s infinite}.cloud{animation:breeze 17s ease-in-out infinite alternate}.lit{animation:flash 1.7s steps(2) infinite alternate}.surface{animation:wave 4s ease-in-out infinite alternate}.route{animation:map 3s linear infinite}.blades{animation:power 12s linear infinite}}'+
+  '@media (prefers-reduced-motion:no-preference){.gear{animation:retract 14s linear -8.4s infinite}}@keyframes retract{0%,30%{opacity:1;transform:translateY(0)}35%,100%{opacity:0;transform:translateY(-10px)}}'+
+  '@keyframes flight{0%{transform:translate(-104px,78px)}22%{transform:translate(4px,78px)}29%{transform:translate(38px,77px) rotate(-7deg)}47%{transform:translate(134px,49px) rotate(-13deg)}63%{transform:translate(220px,21px) rotate(-8deg)}79%{transform:translate(321px,1px) rotate(-5deg)}100%{transform:translate(463px,-12px) rotate(-3deg)}}'+
+  '@keyframes map{to{stroke-dashoffset:-18}}@keyframes power{to{transform:rotate(360deg)}}@keyframes breeze{from{transform:translateX(-9px)}to{transform:translateX(10px)}}@keyframes flash{from{opacity:.35}to{opacity:1}}@keyframes wave{to{transform:translateX(4px);opacity:.65}}</style>'+
+  '<g clip-path="url(#clip)" shape-rendering="crispEdges">'+r(0,0,450,71,'url(#sky)')+r(0,71,450,57,'url(#sea)')
+ const disc='M-5-11H5V-10H7V-9H9V-7H10V-5H11V5H10V7H9V9H7V10H5V11H-5V10H-7V9H-9V7H-10V5H-11V-5H-10V-7H-9V-9H-7V-10H-5Z'
+ art+=g(362,28,'<circle r="23" fill="#fff1ad" opacity=".1"/><circle r="16" fill="#fff1ad" opacity=".24"/>'+p(night?'#fff1c7':'#fffdd4',disc)+(night?p('#eacbc4','M-8-4H-5V-1H-8ZM-4 0H-2V2H-4ZM3 4H6V6H3Z'):''))
+ if(night)art+='<g class="lit">'+p('#e5fbff',rep(93,i=>b((23+137*i)%448,2+(19*i)%46,1,1)))+rep(8,i=>g(14+i*60,8+i*17%36,p(i%2?'#ffedac':'#b9edff',cross)))+'</g>'
+ const cloud='M0 1V0H6V-3H10V-5H16V-8H20V-10H31V-7H34V-5H39V-2H48V0H56V1Z'
+ art+='<g class="cloud" opacity="'+(night?'.56':'.94')+'">'+rep(8,i=>g(-6+i*59,14+(i*23)%43,
+  p(night?'#887bbc':'#fff9e7',cloud)+p(night?'#b998cf':'#ffffff','M2 0H10V-2H20V-4H31V-3H36V-1H47V0H54V2H2Z M9 4H36V5H9ZM39 4H46V5H39Z')))+'</g>'
+ art+=p(night?'#bc8db2':'#bec5dc',rep(90,i=>{const h=Math.round(5+Math.sin(i*.48)*3+Math.sin(i*.92)*1.5);return b(i*5,71-h,5,h)}))
+ art+=p(night?'#6e65a1':'#89add3',rep(75,i=>{const h=Math.round(4+Math.sin(i*.72)*2+Math.sin(i*.39)*1.5);return b(i*6,71-h,6,h)}))
+ art+=r(0,71,450,1,apricot)+'<g class="surface">'+p(foam,rep(95,i=>b((i*239)%450,(i*17)%29+72,2+i%8,1)))+p(flares,rep(15,i=>b(355+i*17%11,73+i*2,8+i%7,1)))+'</g>'
+ const base=(x,y,s)=>g(x,y,'<g transform="scale('+s+' 1)">'+
+   p(land,'M-33-4H-26V-7H-15V-10H-6V-8H7V-11H21V-7H27V-5H34V-2H31V1H-29V-1H-33Z')+
+   p(leaf,'M-30-4H-24V-7H-14V-9H-8V-6H0V-5H17V-7H23V-4H31V-3H-30Z')+
+   p(night?'#d28c92':'#ffcb90','M-32-2H31V-1H24V1H-23V0H-32Z')+p(foam,'M-38-1H-32V1H-21V2H24V1H32V-1H39V0H34V2H25V3H-24V2H-34V0H-38Z')+
+   p(steel,'M-28 4H-8V5H-28ZM-1 5H16V6H-1ZM21 4H34V5H21Z')+'</g>')
+ const mill=(x,y,s)=>g(x,y,'<g transform="scale('+s+')">'+p(white,'M-1 0H1V8H2V20H-2V9H-1Z')+r(-1,1,1,19,steel)+
+  '<g class="blades">'+rep(3,i=>'<g transform="rotate('+i*120+')">'+p(white,'M0 0V-8H1V-14H2V-3H1V0Z')+r(1,-14,1,3,red)+'</g>')+'</g>'+r(-1,-1,3,3,ink)+'</g>')
+ const palms=(x,y,flip)=>g(x,y,'<g transform="scale('+flip+' 1)">'+p(ink,'M-2 1V-4H-1V-9H1V-14H3V-8H1V-2H0V1Z')+
+  p(leaf,'M1-13H-5V-11H-9V-14H-6V-16H-1V-18H-3V-21H0V-19H2V-16H4V-19H9V-18H7V-16H5V-15H11V-12H13V-10H10V-12H6V-14H4V-11H6V-8H4V-10H2V-12H0V-9H-4V-11H-2V-13Z')+
+  p(palm,'M-7-14H-5V-16H0V-15H-5V-14ZM3-16H5V-18H9V-17H6V-16ZM6-15H10V-14H6Z')+'</g>')
+ art+=base(154,82,1.18)+mill(144,57,1)+mill(166,60,.83)+mill(128,65,.63)
+ art+=base(258,95,1.26)+palms(243,89,1)+palms(277,90,-1)+g(251,79,r(0,4,16,8,white)+p(red,'M-2 6V4H1V2H5V0H11V2H15V4H18V6Z')+r(5,7,4,5,shade)+r(11,7,3,3,apricot))
+ art+=base(395,81,1.14)+g(395,77,p(white,'M-6 0V-7H-5V-14H-4V-22H4V-14H5V-7H6V0Z')+
+  p(red,'M-5-7H5V-12H-5ZM-4-17H4V-22H-4Z')+r(-6,-24,12,2,ink)+r(-4,-30,8,6,shade)+r(-3,-29,6,5,apricot)+r(-1,-29,1,5,ink)+
+  p(red,'M-5-30V-32H-3V-34H-1V-36H1V-34H3V-32H5V-30Z')+r(-1,-4,3,4,ink)+'<g class="lit">'+r(-3,-29,6,5,'#fff8a5')+'</g>')
+ const route='M180 74Q207 45 231 77M283 81Q317 38 369 67'
+ art+='<g fill="none" stroke-linecap="round" shape-rendering="geometricPrecision"><path d="'+route+'" stroke="'+ink+'" opacity=".38" stroke-width="2.8"/><path class="route" d="'+route+'" stroke="#fffede" stroke-width="2.2" stroke-dasharray="2 7"/></g>'
+ for(const [x,y] of [[180,74],[231,77],[283,81],[369,67]])art+=g(x,y,r(-3,-3,6,6,ink)+r(-2,-2,4,4,'#ffda83'))
+ // Side-lit terminal, glass observation deck and rotating beacon.
+ art+=r(0,83,109,22,ink)+r(0,85,107,18,steel)+r(0,80,112,4,white)+r(0,84,113,2,shade)+r(0,99,110,5,shade)+
+  rep(11,i=>g(10*i,87,r(0,0,8,10,shade)+r(1,0,7,8,night?i%3?'#efaf8d':'#81b0df':'#82c8dc')+r(1,0,7,2,white)))
+ art+=g(50,34,p(ink,'M-13 69V12H13V69Z')+r(-11,14,22,54,steel)+r(-7,14,15,54,white)+
+   p(shade,rep(6,i=>b(-4,23+i*8,8,3)))+p(night?flares:'#59bfdb',rep(6,i=>b(-3,23+i*8,6,2)))+
+   p(ink,'M-24-7H24V-1H21V7H18V11H20V14H16V18H-16V14H-20V11H-18V7H-21V-1H-24Z')+
+   r(-17,11,34,3,red)+r(-22,-5,44,3,white)+r(-16,8,32,2,steel)+
+   rep(5,i=>g(-17+7*i,0,r(0,0,6,7,night?'#479fc6':'#5fb6d2')+r(0,0,6,2,night?'#ffaa89':'#c7f7fc')+r(1,2,2,4,night?'#e29b91':'#84dcf6')))+
+   r(-15,-11,30,4,shade)+r(-11,-13,22,3,white)+r(-6,-17,13,4,ink)+r(-1,-28,2,12,ink)+r(-12,-22,1,10,shade)+r(12,-20,1,9,shade)+
+   '<g class="lit">'+r(-2,-29,4,3,red)+r(-12,-23,2,2,flares)+r(12,-21,2,2,flares)+'</g>')
+ art+=r(0,103,450,25,ink)+r(0,104,450,15,shade)+r(0,106,450,1,steel)+r(0,117,450,1,steel)+p(flares,rep(14,i=>b(4+i*33,111,18,1)))+p(white,rep(20,i=>b(110+i*2,108,1,8)))+
+  '<g class="lit">'+p(apricot,rep(24,i=>b(2+i*19,102,3,2)))+'</g>'+r(0,120,450,8,land)+p(leaf,rep(34,i=>b((i*17)%450,121+i%6,3+i%8,1)))
+ art+=g(15,96,r(2,0,1,15,ink)+r(32,0,1,15,ink)+r(-1,-1,37,12,ink)+r(0,0,35,10,'#f9be52')+
+  p(ink,'M3 2H8V8H7V6H4V8H3Z M11 2H15V8H11Z M18 2H21V7H22V8H17V7H19V3H18ZM25 4H29V2H31V3H32V4H34V6H32V7H31V8H29V6H25Z')+r(4,3,3,2,'#f9be52')+r(12,3,2,4,'#f9be52'))
+ const jet='<g class="gear" opacity="0">'+[26,72].map(x=>r(x,22,2,10,ink)+r(x-1,28,4,4,ink)+r(x,29,2,2,steel)).join('')+'</g>'+p(ink,'M0 1H9V3H12V5H15V7H18V9H34V6H31V3H28V0H36V2H41V4H45V6H50V9H71V10H78V12H81V14H85V17H88V21H84V23H78V24H19V22H13V20H9V18H5V14H3V9H2V5H0Z')+
+  p(steel,'M31 1H35V3H40V5H44V7H49V10H36V8H34V6H32Z')+
+  p(red,'M2 2H8V4H11V6H14V8H17V10H20V15H6V12H5V8H4V5H2Z')+p('#ffe594','M8 6H10V8H12V10H10V12H8V10H6V8H8Z')+
+  p('#fff9e9','M7 14H17V11H71V12H77V14H81V16H84V18H86V20H81V21H18V20H13V18H9V16H7Z')+
+  p('#96b3d6','M14 19H86V20H83V21H77V22H20V21H14Z')+r(11,17,72,2,red)+p(ink,rep(13,i=>b(18+4*i,13,2,2))+'M73 13H77V14H79V16H72V14H73Z')+
+  p(ink,'M38 18H56V20H53V22H49V24H45V26H41V28H37V30H28V28H30V26H32V24H34V22H36V20H38Z')+
+  p(white,'M39 19H52V20H48V22H44V24H40V26H36V28H31V27H33V25H35V23H37V21H39Z')+
+  r(30,27,6,2,red)+r(48,20,12,6,ink)+r(49,21,9,4,steel)+r(50,21,7,2,white)+r(59,21,1,4,red)+
+  p(white,'M4 16H14V17H11V19H0V18H4Z')+'<g class="lit">'+r(24,9,2,2,red)+r(30,27,2,2,'#fff0bf')+'</g>'
+ art+='<g class="takeoff" transform="translate(215 25) rotate(-8)">'+jet+'</g>'
+ return art+'</g></svg>'
+}
+
+// A two-shelf grocer. Individual price tags stay visible even on narrow screens.
+function techShop(night){
+ const each=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const p=(c,d)=>'<path fill="'+c+'" d="'+d+'"/>'
+ const b=(x,y,w,h)=>'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z'
+ const r=(x,y,w,h,c)=>p(c,b(x,y,w,h))
+ const g=(x,y,s)=>'<g transform="translate('+x+' '+y+')">'+s+'</g>'
+ const label=(x,y,s,size,c,style='')=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="'+size+'" font-family="Arial,sans-serif" font-weight="bold" fill="'+c+'" '+style+'>'+s+'</text>'
+ const ink=night?'#161a39':'#342644',trim=night?'#422f59':'#92505a',wood=night?'#994f62':'#d47758',rim=night?'#eb9572':'#fba96b'
+ const white='#fff4d4',mint=night?'#78eddd':'#47bda4',cream='#ffe6a6',red=night?'#e35678':'#ed5354',yellow='#ffd15f',glass=night?'#284477':'#83cfe7'
+ const plus='M-1-3H1V-1H3V1H1V3H-1V1H-3V-1H-1Z'
+ let art='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="360" viewBox="0 0 450 180" role="img" aria-label="Miso Mart. HTML, CSS, JS, PHP, SQLite, Python, Git and Shell on two shelves with Miso at the counter.">'+
+ '<defs><clipPath id="box"><rect width="450" height="180" rx="8"/></clipPath></defs><style>@media (prefers-reduced-motion:no-preference){.eyes{animation:blink 5s steps(1) infinite}.light{animation:shine 3s ease-in-out infinite alternate}.paw{animation:wave 5s steps(4) infinite}.steam{animation:rise 3s linear infinite}.steam2{animation-delay:-1.4s}}'+
+ '@keyframes blink{0%,89%,93%,100%{opacity:1}90%{opacity:0}}@keyframes shine{to{opacity:.26}}@keyframes wave{0%,32%,100%{transform:translateY(0)}9%,23%{transform:translateY(-5px)}16%{transform:translateY(-1px)}}@keyframes rise{0%{opacity:0;transform:translate(0,3px)}30%{opacity:.84}100%{opacity:0;transform:translate(2px,-6px)}}</style>'+
+ '<g clip-path="url(#box)"><g shape-rendering="crispEdges">'+r(0,0,450,180,ink)+r(4,3,442,174,wood)+r(7,5,436,171,trim)
+ // Window, city lights, curtains and a pendant over the counter.
+ art+=r(327,19,113,141,ink)+r(330,23,107,123,glass)+r(330,60,107,74,night?'#695988':'#ffe0bd')
+ art+=each(10,i=>g(330+11*i,65+9*i%22,r(0,0,10,50,night?'#333967':'#8b9ac2')+p(night?yellow:white,each(6,j=>b(1+(j%2)*4,3+Math.floor(j/2)*6,2,3)))))
+ art+=p(ink,'M327 55H440V58H327ZM370 20H373V128H370ZM413 20H416V128H413Z')+r(438,23,5,112,wood)
+ art+=g(421,46,r(0,-29,2,24,ink)+'<circle fill="#fff6bb" r="19" opacity=".21"/>'+r(-4,3,10,5,ink)+r(-3,4,8,3,cream)+p(ink,'M-11 5V0H-9V-4H-4V-8H6V-4H11V0H13V5Z')+p(red,'M-9 3V0H-7V-3H-2V-6H4V-3H9V0H11V3Z')+r(-8,1,18,2,yellow))
+ const woodshelf=y=>g(7,y,r(0,0,316,69,ink)+r(3,2,310,64,wood)+r(6,4,304,50,trim)+r(7,8,302,46,night?'#52446b':'#cf885d')+r(7,11,302,41,night?'#78648a':'#f6bb82')+
+  r(2,50,312,15,wood)+r(2,49,312,3,rim)+r(3,64,310,2,trim)+each(4,i=>r(14+i*75,5,62,2,cream)+r(9+i*75,7,72,2,rim)))
+ art+=woodshelf(34)+woodshelf(102)
+ const products=[
+  ['HTML','#f66839','#b43335',p(white,'M-7-8H7V-5H-4V-2H6V5H4V7H1V8H-1V7H-5V5H-6V2H-3V4H-1V5H1V4H3V1H-7Z')],
+  ['CSS','#288ad8','#2454a2',p(white,'M-7-8H7V-2H5V0H6V5H4V7H1V8H-1V7H-5V5H-6V2H-3V4H-1V5H1V4H3V1H-2V-2H2V-3H4V-5H-7Z')],
+  ['JS','#ffdc53','#df8c36',label(1,7,'JS',15,ink)],
+  ['PHP','#9f9fea','#66559d',label(0,4,'php',10,ink,'font-style="italic"')],
+  ['SQLite','#62d8e1','#2488a7',p(ink,'M-8-7H3V-5H-8ZM-8-3H0V-1H-8ZM-8 1H-3V3H-8ZM-8 5H-4V7H-8Z M-3 8V5H-1V1H1V-3H3V-6H5V-8H10V-5H8V-2H6V0H4V2H1V4H0V5H-1V8Z')],
+  ['Python','#f8f0d7','#b69977',p('#2b68ab','M-4-3V-8H4V-7H6V0H-2V2H-4V5H-8V-2H1V-3Z')+r(-2,-7,2,2,white)+p('#f6bd21','M4 4V8H-4V7H-6V6H-3V2H-1V1H7V-4H9V3H-1V4Z')+r(1,5,2,2,white)],
+  ['Git','#ee5c49','#a52f49',p(white,'M-5-9H-3V-6H0V-4H2V-2H5V-1H7V3H3V1H1V-1H-1V4H0V8H-4V4H-3V-2H-5V-6H-4Z')],
+  ['Shell','#283c58','#1c253d',p('#8bffdb','M-9-5H-6V-3H-4V-1H-2V2H-4V4H-6V6H-9V3H-7V1H-5V0H-7V-2H-9Z M0 4H9V6H0Z')]
+ ]
+ const can=(x,c,lid,h)=>g(x,49-h,r(0,0,11,h,ink)+r(1,1,9,h-2,c)+r(1,1,9,2,lid)+r(2,4,2,4,white)+r(2,h-8,7,5,lid)+r(3,h-7,5,1,white))
+ products.forEach(([name,c,edge,icon],i)=>{
+   const h=[34,32,32,34,33,31,34,30][i],t=i%4
+   const little=can(-30,c,cream,21+i%3*2)+can(-21,edge,white,17)+can(18,edge,cream,22)+can(22,c,white,19+i%3*2)
+   const lid=t===0||i===6?r(-12,-6,24,7,ink)+r(-10,-4,20,4,white)+r(-8,-2,16,1,edge):t===1?r(-14,-2,28,3,ink)+r(-12,-1,24,2,white):r(-13,-2,26,4,ink)+r(-12,-1,24,2,edge)+p(white,each(7,j=>b(-10+j*3,0,1,1)))
+   const goods=r(-16,0,32,h,ink)+r(-14,2,28,h-4,c)+r(11,2,3,h-4,edge)+r(-14,h-5,28,3,edge)+r(-13,3,2,5,white)+lid+g(0,Math.floor(h/2)-1,icon)
+   const tag=r(-30,51,60,16,ink)+r(-29,52,58,14,white)+r(-27,57,2,3,edge)+r(25,57,2,3,edge)+label(0,63,name,12,ink)
+   art+=g(52+i%4*75,34+68*Math.floor(i/4),little+g(0,49-h,goods)+tag)
+ })
+ // Miso's uniform, register and mug.
+ art+=g(383,94,p(ink,'M-23 5H23V11H27V39H-27V11H-23Z')+r(-24,11,48,27,white)+r(-15,14,30,24,red)+r(-18,23,36,15,red)+r(-10,17,20,4,yellow)+
+  p(ink,'M-26-39H-21V-36H-16V-32H-12V-29H12V-32H16V-36H21V-39H26V-17H29V3H25V9H19V13H12V15H-12V13H-19V9H-25V3H-29V-17H-26Z')+
+  p(white,'M-23-35H-21V-32H-17V-29H-14V-26H14V-29H17V-32H21V-35H23V-15H26V2H23V7H17V10H11V12H-11V10H-17V7H-23V2H-26V-15H-23Z')+
+  p('#f99099','M-21-29H-19V-26H-16V-23H-21Z M21-29H19V-26H16V-23H21Z M-22-3H-15V0H-22ZM15-3H22V0H15Z M-2-4H2V-1H-2Z')+
+  r(-15,-8,5,2,ink)+r(10,-8,5,2,ink)+'<g class="eyes">'+r(-15,-12,5,7,ink)+r(10,-12,5,7,ink)+r(-14,-11,2,2,'#fff')+r(11,-11,2,2,'#fff')+'</g>'+
+  p(ink,'M-1-1H1V1H4V-1H6V2H5V3H1V2H-1V3H-5V2H-6V-1H-4V1H-1Z')+
+  p(ink,'M-14-36H-10V-39H10V-36H14V-29H18V-24H-18V-29H-14Z')+r(-12,-34,24,7,red)+r(-8,-37,16,5,red)+r(-16,-28,32,2,yellow)+g(0,-32,p(cream,plus))+
+  '<g class="paw">'+p(ink,'M22 26H37V7H34V4H31V2H22V4H19V8H17V18H20V21H22Z')+p(white,'M25 25H34V8H31V5H23V7H21V9H20V16H23V19H25Z')+p('#f7959d','M25 12H31V16H25ZM23 9H25V11H23ZM27 8H29V10H27ZM31 9H33V11H31Z')+'</g>')
+ art+=r(324,128,119,47,ink)+r(326,130,116,6,rim)+r(327,139,114,35,wood)+p(trim,each(10,i=>b(329+i*12,139,2,35)))+r(345,145,77,22,ink)+r(347,147,73,18,mint)+label(383,161,'OPEN',14,ink,'letter-spacing="2"')
+ art+=g(333,101,r(0,0,41,18,ink)+r(2,2,37,14,cream)+r(4,4,33,10,ink)+p(mint,'M7 6H11V8H13V6H17V10H15V12H9V10H7Z M21 6H33V8H21ZM21 10H28V12H21Z')+
+  r(-3,18,47,10,ink)+r(-1,19,43,7,cream)+r(20,21,18,3,ink)+r(2,21,5,3,red)+r(9,21,5,3,mint))
+ art+=g(423,117,r(2,0,9,9,ink)+r(4,2,5,5,white)+r(-10,-2,17,14,ink)+r(-8,0,13,10,mint)+r(-7,0,11,2,trim)+r(-6,3,2,5,white)+
+  '<g class="steam">'+p(white,'M-4-5V-8H-6V-12H-4V-9H-2V-5Z')+'</g><g class="steam steam2">'+p(white,'M0-6V-10H2V-13H4V-9H2V-6Z')+'</g>')
+ // Scalloped striped awning and central shop sign.
+ art+=each(25,i=>g(i*18,0,r(0,0,18,23,ink)+r(2,22,14,4,ink)+r(4,26,10,2,ink)+r(0,0,18,17,i%2?white:red)+r(0,17,18,4,i%2?cream:'#b9335a')+r(2,20,14,4,i%2?cream:'#b9335a')+r(4,23,10,2,i%2?cream:'#b9335a')+r(1,15,16,1,i%2?'#fff8d9':'#ff967b')))
+ art+=g(225,18,r(-92,-15,184,31,ink)+r(-95,-12,190,24,ink)+r(-90,-13,180,26,yellow)+r(-92,-10,184,20,yellow)+r(-88,-11,176,22,ink)+label(0,7,'MISO MART',18,white,'letter-spacing="2"')+
+  '<g class="light">'+g(-73,0,p(mint,plus))+g(73,0,p(mint,plus))+'</g>')
+ art+=p(white,each(7,i=>b(10+i*18,28,2,2)+b(331+i*18,28,2,2)))
+ return art+'</g></g></svg>'
+}
+
+// Miso's cottage, seen from across the garden. One design pixel is three image pixels.
+function misoHome(night, season, artDay) {
+  const pose = artDay % 3
+  const ink=night?'#181530':'#382c51', wood=night?'#583854':'#976077', edge=night?'#976071':'#d68c85', oak=night?'#c48476':'#fec18d'
+  const light='#fff4cd',gold='#ffcd64',mint='#84fbf7',pink='#ff87a5',cat='#fff5db',shade='#c2d0ef'
+  const dark=night?'#182443':'#345077',green=night?'#185469':'#209785',leaf=night?'#4e968e':'#79c379'
+  const foliage=[
+    ['#436294','#72a3cb','#b5deff','#f8fcff'],
+    night?['#713f73','#ab567e','#e077a2','#ffbea9']:['#b8598a','#ec83a2','#ffaac3','#ffe2db'],
+    night?['#1b3761','#205a68','#479881','#8cca96']:['#16797b','#38a978','#7acd73','#daef94'],
+    night?['#783357','#ba485f','#ed6e55','#ffac5a']:['#a23e61','#e85744','#ff9442','#ffdf78']
+  ][season]
+  const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+  const p=(fill,d,props='')=>'<path fill="'+fill+'" d="'+d+'" '+props+'/>'
+  const b=(x,y,w,h)=>'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z'
+  const r=(x,y,w,h,c)=>p(c,b(x,y,w,h))
+  const pos=(x,y,s,extra='')=>'<g transform="translate('+x+' '+y+')'+extra+'">'+s+'</g>'
+  const anim=(name,s,delay=0)=>'<g class="'+name+'" style="animation-delay:-'+delay+'s">'+s+'</g>'
+  const grad=(name,...stops)=>'<linearGradient id="'+name+'" x2="0" y2="1">'+stops.map((c,i)=>'<stop offset="'+(i/(stops.length-1))+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+  const box=(x,y,w,h,c)=>r(x,y,w,h,ink)+r(x+1,y+1,w-2,h-2,c)
+  const plus='M-1-3H1V-1H3V1H1V3H-1V1H-3V-1H-1Z'
+  const glow=(x,y,m,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+m+'" fill="'+c+'" opacity=".13"/>'
+  let s='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="396" viewBox="0 0 300 132" role="img">'+
+    '<title>Miso’s home · '+['A nap by the aquarium','Watching the garden','A game before tea'][pose]+' · '+['Winter','Spring','Summer','Autumn'][season]+'</title>'+
+    '<style>@media (prefers-reduced-motion:no-preference){'+
+    '.shimmer{animation:glow 2s ease-in-out infinite alternate}.breathe{animation:rest 4s steps(2) infinite}.tap{animation:type 1.7s steps(1) infinite}'+
+    '.nap{animation:dream 4s steps(12) infinite}.swim{animation:loop 13s linear infinite}.fast{animation:loop 10s linear infinite reverse}'+
+    '.grass{animation:sway 3s ease-in-out infinite alternate}.air{animation:rise 5s linear infinite}.leaves{animation:fall 8s linear infinite}'+
+    '.flick{animation:wag 5s steps(3) infinite}.eyes{animation:blink 5.2s steps(1) infinite}.sky{animation:clouds 14s linear infinite alternate}'+
+    '}@keyframes glow{from{opacity:.35}to{opacity:1}}@keyframes rest{50%{transform:translateY(-2px)}}'+
+    '@keyframes type{20%,40%,62%{transform:translateY(2px)}32%,55%,72%{transform:translateY(0)}}'+
+    '@keyframes dream{0%{transform:translate(0,4px);opacity:0}24%,66%{opacity:1}100%{transform:translate(6px,-8px);opacity:0}}'+
+    '@keyframes loop{0%{transform:translate(-8px,0)}21%{transform:translate(0,2px)}46%{transform:translate(9px,-2px)}48%{transform:translate(9px,-2px) scaleX(-1)}68%{transform:translate(1px,1px) scaleX(-1)}97%{transform:translate(-8px,0) scaleX(-1)}100%{transform:translate(-8px,0)}}'+
+    '@keyframes rise{0%{opacity:0;transform:translate(0,11px)}25%{opacity:1;transform:translate(1px,0)}70%{opacity:1;transform:translate(-1px,-9px)}100%{opacity:0;transform:translate(2px,-23px)}}'+
+    '@keyframes sway{from{transform:skewX(-5deg)}to{transform:skewX(6deg)}}@keyframes clouds{to{transform:translateX(9px)}}'+
+    '@keyframes fall{0%{opacity:0;transform:translate(-6px,-21px)}20%,70%{opacity:1}47%{transform:translate(6px,5px)}100%{transform:translate(1px,33px);opacity:0}}'+
+    '@keyframes wag{0%,38%,65%,100%{transform:rotate(0)}55%{transform:rotate(-16deg)}86%{transform:rotate(12deg)}}'+
+    '@keyframes blink{0%,94%,98%{transform:scaleY(1)}95%{transform:scaleY(.2)}}</style>'+
+    '<defs>'+grad('sky',...(night?['#172052','#675392','#ff989b']:['#60b3f0','#a4eaff','#ffefd2']))+
+    grad('wall',...(night?['#472e55','#b25e65','#53344c']:['#b87184','#ffe3ae','#e7967e']))+
+    grad('ocean',...(night?['#6267b1','#214074']:['#83ecfd','#419bc2']))+
+    grad('aqua','#52ecf1','#207fba','#233473')+'<clipPath id="frame"><rect width="300" height="132" rx="8"/></clipPath></defs>'+
+    '<g shape-rendering="crispEdges" clip-path="url(#frame)">'
+  // The view through the cottage window continues to the left of the cutaway.
+  s+=r(0,0,300,66,'url(#sky)')
+  s+=pos(64,34,glow(0,0,18,gold)+glow(0,0,13,light)+p(light,'M-4-10H4V-9H6V-7H8V-5H10V5H8V7H6V9H4V10H-4V9H-6V7H-8V5H-10V-5H-8V-7H-6V-9H-4Z')+(night?p('#efd5db','M-7-3h4v3h-4ZM2 3h3v3h-3Z'):''))
+  if(night)s+=anim('shimmer',p(light,many(44,i=>b(7+i*17%165,8+i*23%43,1,1)))+[[48,17],[77,11],[36,39],[143,41]].map(([x,y])=>pos(x,y,p(light,plus))).join(''))
+  s+=anim('sky',p(night?'#baa0d4':'#ffffff',[[19,52],[51,47],[120,43]].map(([x,y])=>'M'+x+' '+y+'h7v-2h4v-2h6v-3h6v4h4v1h4v1h7v1Z').join(''),'opacity=".6"'))
+  s+=p(night?'#604c87':'#84b4dc',many(43,i=>b(i*4,Math.round(60+Math.sin(i*.6)*4+Math.sin(i*.34)*2),4,13)))
+  s+=r(0,66,180,26,'url(#ocean)')+r(0,66,180,1,night?'#ffc594':'#fff7dc')+p(night?'#aaa2da':'#cef8ff',many(45,i=>b(i*41%170,67+i*7%14,i%5+2,1)))
+  s+=p(dark,'M102 68V65H110V63H118V59H130V61H138V65H145V66H156V68ZM0 70V60H26V63H34V67H43V70Z')
+  s+=p(light,'M121 59V53H122V47H128V53H129V59Z')+p('#ec6074','M120 46V44H122V42H124V40H126V42H128V44H130V46ZM122 50H128V54H122Z')+r(123,46,4,3,gold)
+  s+=r(0,83,300,49,season===0?foliage[2]:green)+r(0,90,300,42,season===0?foliage[3]:leaf)
+  s+=p(wood,many(13,i=>b(i*7,74+i%2,5,16)))+r(0,78,89,2,edge)+r(0,85,89,2,edge)+r(0,77,89,1,season===0?light:oak)
+  // Stepping stones and seasonal foliage under the eaves.
+  s+=p(season===0?foliage[1]:green,many(88,i=>b((i*19)%94,91+(i*23)%41,1+i%3,1)))
+  for(const [x,y,w] of [[29,129,25],[47,121,22],[61,114,17],[72,108,14]]){
+    s+=pos(x,y,r(0,0,w,4,dark)+r(2,-2,w-4,5,night?'#897296':'#b1a4bf')+r(3,-2,w-7,1,night?'#c09cbd':'#fae8cc'))
+  }
+  const tuft=(x,y,c)=>pos(x,y,p(c,'M0 0V-3H-2V-4H-3V-8H-1V-6H1V-11H3V-7H4V-9H6V-5H5V-3H3V0Z'))
+  s+=many(15,i=>tuft(i*6,96-i%4,green))
+  s+=p(ink,'M0 110V35H8V51H13V58H18V52H22V42H27V34H32V46H28V54H24V61H20V68H16V88H20V96H26V100H31V104H20V107H6V110Z')+
+     p(wood,'M9 98V73H7V59H12V63H17V57H21V62H18V68H14V92H17V97H21V101H14V97Z')
+  function crown(x,y,k){
+    return pos(x,y,p(foliage[0],'M-18-3H-15V-8H-10V-11H-5V-13H6V-10H12V-6H16V-1H19V6H16V10H10V13H1V11H-3V13H-12V10H-16V6H-18Z')+
+      p(foliage[1],'M-18-3H-15V-8H-9V-10H9V-7H13V-3H16V5H11V8H5V6H1V9H-8V6H-15V2H-18Z')+
+      p(foliage[2],'M-16-6H-12V-10H-6V-13H6V-10H12V-8H14V-4H11V-2H4V0H-2V-3H-9V-1H-16Z')+
+      p(foliage[3],many(12,i=>b(-12+(7*i+3*k)%24,-8+(3*i+k)%8,i%4+1,1)))+
+      p(foliage[2],many(7,i=>b(-13+(11*i+k)%27,2+(2*i+k)%7,2,2))))
+  }
+  s+=[[3,43],[27,34],[39,21],[4,28],[19,15],[30,3],[3,4],[-5,59]].map(([x,y],i)=>crown(x,y,i)).join('')
+  const flower=(x,y,n)=>pos(x,y,r(-1,0,2,n,green)+p(green,'M0 9H-4V8H-6V5H-2V7H0ZM1 11V8H4V6H7V9H5V11Z')+p('#ffa330','M-5-5H5V5H-5Z')+p('#ffdb56','M-2-7H2V-4H4V-2H7V2H4V4H2V7H-2V4H-4V2H-7V-2H-4V-4H-2Z')+r(-3,-3,6,6,wood)+r(-1,-2,2,2,ink))
+  if(season===2)s+=flower(27,78,24)+flower(41,85,18)+flower(68,70,27)+flower(56,78,25)
+  if(season===0)s+=pos(42,96,p('#b5deff','M-8 0V-11H-5V-20H5V-11H8V0Z')+p('#fffaff','M-6-2V-11H-4V-20H5V-11H7V-2Z')+p(ink,'M-6-19V-23H5V-19H7V-18H-7V-19ZM-3-16h1v2h-1ZM2-16h1v2H2Z')+r(0,-14,4,1,'#f38c46')+r(-6,-12,12,2,pink)+r(2,-10,2,6,pink))
+  s+=many(14,i=>pos(3+19*i%73,31+31*i%67,anim('leaves',p(season===2?gold:foliage[3],season===3?'M-2-1H0V-3H1V-1H3V1H1V3H0V1H-2Z':'M0 0h2v1H1v1H0Z'),(i*1.7).toFixed(1))))
+  // Posts, wall and large picture window.
+  s+='<defs><clipPath id="walls"><path clip-rule="evenodd" d="M80 0H300V132H80ZM99 33H162V82H99Z"/></clipPath></defs><g clip-path="url(#walls)">'+
+    r(82,15,218,117,ink)+r(88,25,212,88,'url(#wall)')+p(wood,many(16,i=>b(88+i*14,25,1,81)),'opacity=".32"')+box(94,28,73,58,edge)+box(97,31,67,53,ink)+'</g>'
+  s+=r(80,106,220,12,edge)+r(80,106,220,3,oak)+r(80,118,220,2,ink)+r(80,120,220,12,wood)+p(ink,many(13,i=>b(82+i*18,120,2,12)))
+  s+=p(oak,many(30,i=>b(84+(i*39)%208,110+(i*5)%7,i%7+2,1)))
+  s+=r(83,23,6,85,wood)+r(83,23,2,85,oak)+r(289,20,11,88,wood)+r(290,25,2,81,edge)
+  s+=r(99,51,63,2,wood)+r(132,33,2,49,wood)+box(92,81,77,6,edge)+r(93,82,75,1,oak)
+  s+=p('#fff','M107 33H112L99 60V50ZM115 33H117L99 69V64ZM146 33H153L129 81H122Z','opacity=".13"')
+  s+=p(night?'#3a4a86':'#5188b2','M95 28H111V36H109V45H106V52H104V60H101V72H99V79H93V53H95ZM148 28H166V76H160V65H157V56H155V47H152V39H148Z')+
+    p(night?'#686cb0':'#86c9d6','M102 31H105V43H102V52H99V42H102ZM155 31H160V47H158V42H155Z')
+  // Rows of curved blue roof tiles, paper lantern and warm bulbs.
+  const tile=night?'#344271':'#4c6ca3',ridge=night?'#646bae':'#91b8d9'
+  s+=r(75,17,225,10,ink)+r(75,20,225,2,edge)+r(73,15,227,4,tile)
+  s+=many(3,row=>pos(85-row*5,row*6,r(0,0,220,5,tile)+p(ridge,many(23,i=>b(i*10,0,7,1)+b(i*10-1,1,2,4)))+p(dark,many(23,i=>b(i*10,5,9,1)+b(i*10+7,0,2,5)))))
+  s+=many(22,i=>pos(79+i*10,17,r(-3,0,6,3,ink)+r(-2,1,4,1,ridge)))
+  if(season===0)s+=p('#e5f4ff',many(24,i=>b(82+i*9,0,10,3+(i*13)%5))+many(10,i=>b(89+i*23,2,2,7+i%4)))
+  s+=pos(84,24,r(-1,0,2,9,ink)+anim('shimmer',glow(0,18,14,gold)+glow(0,18,11,gold))+
+    p(ink,'M-5 7H5V10H8V13H10V24H8V27H5V30H-5V27H-8V24H-10V13H-8V10H-5Z')+
+    p('#dc526e','M-5 10H5V12H8V25H5V27H-5V25H-8V12H-5Z')+r(-5,11,10,15,'#ff9264')+r(-3,11,6,15,'#ffcd73')+
+    p('#e65c52',many(5,i=>b(-8,12+i*3,16,1)))+r(-1,30,2,6,gold)+r(-2,36,4,2,pink))
+  s+='<path stroke="'+ink+'" fill="none" d="M153 22Q184 44 224 22Q258 45 296 22"/>'+
+    many(12,i=>{const j=i%6,y=[27,31,33,33,31,27][j]
+      return pos(159+i*12,y,r(-1,-1,2,3,ink)+anim('shimmer',glow(0,2,5,gold),i*.7)+r(-1,1,3,3,i%4===2?mint:light))})
+  s+=box(166,55,48,5,edge)+r(168,56,44,1,oak)+many(6,i=>{
+    const h=10+i*7%5
+    return pos(169+4*i,55-h,r(0,0,4,h,ink)+r(0,1,3,h-1,[pink,mint,oak][i%3])+r(0,3,3,1,light))})
+  s+=pos(203,55,box(-5,-7,10,7,oak)+tuft(0,-6,green)+tuft(-4,-6,leaf)+r(-5,-6,10,2,light))
+  // The aquarium and two drawers sit on the same low cabinet.
+  s+=box(218,41,70,65,wood)+box(220,43,66,48,ink)+r(222,45,62,43,'url(#aqua)')+
+    r(222,45,62,2,'#beffff')+p(mint,many(9,i=>b(223+7*i,48+i%2,5,1)))
+  s+=p('#ddffff','M227 47H237L222 79V57ZM240 47H244L226 86H222ZM272 47H282L264 86H254Z','opacity=".16"')
+  s+=p('#23356c','M222 87V79H226V75H231V79H236V81H239V84H263V79H267V76H272V79H280V75H284V87Z')
+  const algae='M0 0V-5H-3V-8H-5V-11H-2V-8H0V-13H-2V-17H0V-15H2V-10H3V-13H6V-9H5V-8H2V0Z'
+  s+=[227,233,264,271,279].map((x,i)=>pos(x,86,anim('grass',p(i%2?'#4db4ae':'#75ffcf',algae),i*.9),' scale(1 '+[1.3,.8,.7,1,1.4][i]+')')).join('')
+  s+=p('#ffbc83',many(28,i=>b(223+(i*13%59),86+i%2,2,1)))+r(222,88,62,1,edge)
+  const fish=(x,y,v,c)=>pos(x,y,anim(v?'fast':'swim',p(c,'M-7-3H-6V-2H-4V-1H-3V-3H3V-2H5V-1H6V2H4V3H-3V1H-5V3H-7Z')+r(2,-1,2,2,ink)+r(-2,-3,2,6,light)+r(-1,3,2,1,c),x%7))
+  s+=fish(242,56,false,'#ffae46')+fish(266,64,true,pink)+fish(248,74,true,'#ffe27c')+
+    many(10,i=>pos([233,258,275][i%3]+i%2,69+i%6,anim('air',p('#d9ffff',i%2?'M0-1H1V0H2V1H1V2H0V1H-1V0H0Z':'M0 0h1v1H0Z'),i*.47)))
+  s+=r(219,91,68,1,oak)+many(2,i=>pos(220+i*33,93,box(0,0,32,11,edge)+r(1,1,30,2,oak)+r(12,4,8,3,wood)+r(13,4,6,2,gold)))
+  // Compact game desk and a little side-scrolling platformer.
+  s+=box(177,91,39,15,wood)+r(179,94,35,11,ink)+box(169,89,48,5,oak)+box(180,63,34,22,wood)+r(182,65,30,18,'#297fa1')+
+    r(193,85,7,4,ink)+r(188,88,18,1,ink)+r(176,87,15,2,ink)+r(178,87,12,1,shade)
+  s+=p(mint,'M182 81H190V78H196V80H204V77H212V83H182Z')+pos(192,73,anim('breathe',r(-2,-1,5,5,light)+r(-2,-2,5,2,pink)+r(1,0,1,2,ink)))+
+    pos(205,70,anim('shimmer',p(gold,plus)))+p(mint,'M184 67h4v1h-4ZM190 67h4v1h-4ZM196 67h4v1h-4Z')
+  s+=r(181,97,14,8,wood)+r(181,97,14,2,edge)+r(186,100,4,2,oak)+
+    r(202,96,10,9,dark)+r(203,98,8,1,ridge)+r(209,101,1,1,mint)
+  // Cushion, curled tail and the three poses. The subtle movements are local to the head and paws.
+  s+=pos(pose===2?12:0,0,p(ink,'M100 107V100H104V97H160V100H164V107Z')+r(102,101,60,5,'#c85078')+r(105,98,54,6,pink)+r(106,98,51,2,'#ffc6b5'))
+  const face=(sleep,side)=>p(ink,'M-13-14H-10V-12H-7V-10H-5V-9H5V-10H7V-12H10V-14H13V-2H15V6H13V9H10V11H-9V10H-12V8H-14V4H-15V-2H-13Z')+
+    p(cat,'M-11-11H-9V-9H-7V-7H7V-9H9V-11H11V-1H13V5H11V8H8V9H-9V8H-11V6H-12V4H-13V-1H-11Z')+
+    p(pink,'M-10-8H-9V-7H-8V-5H-10ZM10-8H9V-7H8V-5H10Z')+p(shade,'M-13-1H-11V4H-9V6H-7V8H-11V6H-12V4H-13Z')+
+    pos(side,2,(sleep?p(ink,'M-9-1H-8V0H-5V-1H-4V1H-9ZM3-1H4V0H7V-1H8V1H3Z'):anim('eyes',p(ink,'M-7-3h3v5h-3ZM4-3h3v5H4Z')+p(light,'M-7-3h1v1h-1ZM4-3h1v1H4Z')))+r(-1,2,3,2,pink)+r(-9,3,3,1,pink)+r(6,3,3,1,pink))
+  const tail=pos(-9,0,anim('flick',p(ink,'M2-1H-5V-3H-10V-6H-13V-10H-15V-16H-13V-18H-9V-16H-8V-10H-5V-8H2Z')+
+    p(shade,'M0-3H-5V-5H-8V-7H-11V-11H-13V-16H-10V-9H-8V-7H-5V-6H0Z')+r(-13,-16,3,4,cat)))
+  if(pose===0){
+    s+=pos(134,98,tail+anim('breathe',p(ink,'M-18 0V-14H-15V-19H-10V-22H2V-20H7V0Z')+p(cat,'M-16 0V-14H-13V-17H-8V-20H2V0Z')+r(-3,-17,7,14,'#2bb7ce'))+
+      pos(10,-10,face(true,0))+box(0,-2,9,4,cat)+box(11,-2,9,4,cat)+pos(20,-29,anim('nap',p(light,'M0 0H5V2H3V4H5V5H0V3H2V1H0ZM6-7H13V-5H11V-3H9V-1H13V0H6V-2H8V-4H10V-6H6Z'))))
+  }else{
+    const playing=pose===2
+    s+=pos(playing?157:132,98,tail+p(ink,'M-12 0V-11H-10V-17H-6V-22H8V-19H12V0Z')+r(-10,-10,20,9,cat)+r(-8,-18,17,10,cat)+r(-10,-9,4,8,shade)+
+      p('#20a6cb','M-10-16H12V-12H-6V-10H-9V-8H-16V-12H-13V-14H-10Z')+r(4,-13,3,4,gold)+box(-9,-2,9,4,cat)+box(4,-2,9,4,cat)+
+      anim('breathe',pos(playing?3:-3,-25,face(false,playing?3:-3)))+
+      (playing?anim('tap',box(9,-14,15,5,cat)+r(21,-10,3,2,shade)):pos(-22,-31,anim('shimmer',p(gold,plus)))))
+  }
+  s+=many(11,i=>tuft(i*4,133-i%5,i%2?dark:green))+many(12,i=>tuft(252+i*5,135-i%7,i%2?dark:green))
+  s+=many(12,i=>pos(i<6?3+6*i:250+6*(i-6),122+(i*7)%9,p(foliage[3],plus)+r(-1,-1,2,2,gold)))
+  return s+'</g></svg>'
+}
+
+// The cavern opens onto the sky. Static meteors and reflections are painted first.
+function wishPool(night){
+ const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const path=(c,d,attr='')=>'<path fill="'+c+'" d="'+d+'" '+attr+'/>'
+ const tile=(x,y,w,h=1)=>'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z'
+ const rect=(x,y,w,h,c)=>path(c,tile(x,y,w,h))
+ const group=(x,y,draw,extra='')=>'<g transform="translate('+x+' '+y+')'+extra+'">'+draw+'</g>'
+ const motion=(name,draw,delay=0)=>'<g class="'+name+'" style="animation-delay:-'+delay+'s">'+draw+'</g>'
+ const grad=(id,...cols)=>'<linearGradient id="'+id+'" x2="0" y2="1">'+cols.map((c,i)=>'<stop offset="'+i/(cols.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+ const glow=(x,y,r,c,a=.14)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" opacity="'+a+'"/>'
+ const ink=night?'#0c0d29':'#19183e',rock=night?'#1b2453':'#302965',mid=night?'#294378':'#51488f',edge=night?'#5079b0':'#8e7ac5'
+ const blue=night?'#15bddd':'#15cfda',teal=night?'#49f8ec':'#62fff5',moon='#fff1c6',star='#fcffff'
+ const cross='M-1-3H1V-1H3V1H1V3H-1V1H-3V-1H-1Z'
+ const spark=(x,y,c,n)=>group(x,y,motion('pulse',glow(0,0,4,c)+path(c,cross)+rect(0,-1,1,2,star),n))
+ let s='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="294" viewBox="0 0 300 98" role="img"><title>Wish Pool · A meteor shower above the crystal cavern</title>'+
+  '<style>@media (prefers-reduced-motion:no-preference){.pulse{animation:light 2s ease-in-out alternate infinite}.fall{animation:fall 8s linear infinite}.swell{animation:wave 3s ease-in-out infinite alternate}.ring{animation:echo 4s linear infinite}.dust{animation:drift 5s ease-in-out alternate infinite}.drip{animation:drip 4s ease-in infinite}}'+
+  '@keyframes light{from{opacity:.4}to{opacity:1}}@keyframes wave{from{transform:translate(-2px,0)}to{transform:translate(2px,1px)}}'+
+  '@keyframes echo{0%{opacity:0;transform:scale(.1)}25%{opacity:1}100%{opacity:0;transform:scale(1.32)}}'+
+  '@keyframes fall{0%{opacity:0;transform:translate(30px,-15px)}4%{opacity:1}13%{opacity:.96}23%,100%{opacity:0;transform:translate(-64px,32px)}}'+
+  '@keyframes drift{0%{transform:translate(1px,1px)}100%{transform:translate(-3px,-4px)}}'+
+  '@keyframes drip{0%,79%{opacity:0;transform:translateY(0)}80%{opacity:1}98%{opacity:.9;transform:translateY(32px)}100%{opacity:0;transform:translateY(33px)}}</style>'+
+  '<defs>'+grad('heaven',...(night?['#161840','#32448b','#804f9f','#ed8fc8']:['#313384','#635cc2','#f78cb1','#ffd9b2']))+
+  grad('pool',...(night?['#4c88ba','#0a4880','#11759b','#11285b']:['#f3a6cd','#456bc6','#168eaf','#213572']))+
+  grad('ice','#efffff','#61fbe5','#278aca','#403e9b')+grad('gem','#fff4ec','#ffa3f5','#9963f5','#443785')+
+  '<clipPath id="frame"><rect width="300" height="98" rx="7"/></clipPath><clipPath id="top"><rect width="300" height="51"/></clipPath></defs><g clip-path="url(#frame)" shape-rendering="crispEdges">'
+ s+=rect(0,0,300,52,'url(#heaven)')+rect(0,52,300,46,'url(#pool)')+'<g clip-path="url(#top)">'
+ // A band of star dust and a crescent over the ridge.
+ for(let layer=0;layer<3;layer++)s+=path(['#7ca9ff','#cca6ff','#ffcff7'][layer],many(55,i=>tile(i*3+48,Math.round(51-i+Math.sin(i*.86+layer)*3)-11+layer*4,3,20-layer*6)),'opacity=".12"')
+ s+=path(star,many(95,i=>tile(34+(i*37)%213,2+((i*13+i*i*7)%47),1)),'opacity=".73"')
+ s+=motion('pulse',path('#ffdff3',many(72,i=>tile(55+(i*59)%157,Math.round(51-(i*59%157)/3+(i*31%13)-7),1))))
+ s+=[[68,39],[94,20],[126,36],[141,13],[181,23],[206,33],[225,14]].map(([x,y],i)=>spark(x,y,i%2?moon:teal,.5*i)).join('')
+ s+=group(112,25,glow(0,0,14,moon,.12)+glow(0,0,10,moon,.1)+path(moon,'M-3-9H2V-8H0V-7H-2V-5H-4V1H-2V3H0V4H5V3H7V1H9V4H8V6H6V8H3V9H-4V8H-6V6H-8V4H-9V-3H-8V-6H-6V-8H-3Z'))
+ const meteor=(x,y,delay,c)=>group(x,y,motion('fall',glow(0,0,4,c)+path(c,many(12,i=>tile(i*2,-i,2)))+
+   path(c,many(6,i=>tile(24+i*2,-12-i,2)),'opacity=".46"')+path(star,cross)+rect(-1,0,2,1,star),delay))
+ s+=meteor(88,19,0,'#ffc2d9')+meteor(147,27,2,'#9befff')+meteor(185,12,4,'#fff3be')+meteor(209,25,6,'#ffc7ff')+'</g>'
+ for(let j=0;j<2;j++){
+  s+=path(j?rock:mid,many(74,i=>{
+   const h=2+Math.round((Math.sin(i*.32+j*2)+1)*(j?2:4)+Math.abs(36-i)*.24+Math.sin(i*1.1))
+   const rise=Math.min(h,3+Math.max(0,Math.abs(i-54)-3)*2)
+   return tile(4*i,52-rise,4,rise)
+  }))
+ }
+ s+=rect(0,52,300,1,night?'#b882da':'#ffe6bd')+
+  path(night?'#a087c3':'#ffdcba',many(33,i=>tile(63+(i*73)%165,53+i*5%7,i%8+2)))+
+  motion('swell',path(moon,many(13,i=>tile(103+(i*11)%14,54+i*2,3+i*7%9)),'opacity=".75"'))+
+  path(blue,many(77,i=>tile(i*97%300,58+i*19%39,3+i*7%14)),'opacity=".73"')+
+  motion('swell',path(teal,many(46,i=>tile(i*37%300,63+i*13%34,2+i*7%10)),'opacity=".72"'),2)
+ // Crystals are edged on the side that faces the water.
+ const crystal=(x,y,k,angle,v)=>group(x,y,path(v?'url(#gem)':'url(#ice)','M-4 0V-19H-3V-22H-2V-24H-1V-26H1V-24H2V-22H3V-19H4V0Z')+
+   path('#fff','M0-26V-17L-3-19V-22H-2V-24H-1V-26ZM-4-18L-2-17V-2H-4Z','opacity=".52"')+
+   path(ink,'M4 0H1V-17L4-19Z','opacity=".35"')+rect(0,-17,1,10,star),' rotate('+angle+') scale('+k+')')
+ const bank=(other)=>{
+  let a=path(mid,'M0 0H105V3H92V5H83V8H79V15H72V11H68V17H61V24H54V32H47V37H42V45H36V52H49V54H67V56H85V59H72V61H36V71H0Z')
+  a+=path(rock,'M0 0H91V4H72V8H67V12H58V18H49V27H44V37H36V47H29V54H47V58H56V61H35V64H0Z')
+  a+=path(ink,'M0 0H78V3H60V6H52V10H42V17H35V25H28V35H20V50H25V57H36V65H29V69H0Z')
+  for(const [x,y,n] of [[35,19,12],[47,13,18],[57,10,17],[70,4,17],[84,1,10],[100,0,6]]){
+    a+=path(rock,tile(x-4,y,7,4)+tile(x-3,y+1,5,n-5)+tile(x-2,y+4,3,n-4)+tile(x-1,y+n,1,3))+
+      path(mid,tile(x-2,y+3,1,n-4)+tile(x,y+n-4,1,4))+rect(x-1,y+n+1,1,2,blue)
+  }
+  a+=path(edge,'M31 62H53V61H65V60H75V59H84V60H77V61H63V62H52V63H31Z')
+  a+=path(night?'#103c5a':'#224d6e','M0 98V49H8V54H13V61H29V68H46V74H55V84H67V90H75V94H94V98Z')
+  a+=glow(25,65,24,teal)+glow(46,77,15,'#cc90fb')+crystal(12,70,1.2,-13,1)+crystal(21,72,1.38,10,0)+crystal(28,75,.84,27,0)+crystal(42,80,.87,8,1)+crystal(44,79,.55,38,1)+crystal(9,75,.77,19,0)
+  a+=path(rock,'M0 69H16V73H25V76H36V79H50V83H60V87H67V91H82V94H101V98H0Z')
+  a+=path(teal,'M0 69H16V73H25V76H36V79H50V80H36V78H24V75H14V71H0Z')
+  a+=path(ink,'M0 75H11V76H19V80H30V83H43V87H51V91H67V94H81V97H108V98H0Z')+
+    path(mid,'M1 81H12V84H21V86H30V87H18V85H10V83H1ZM49 82H57V84H49ZM4 92H24V94H4Z')
+  a+=spark(25,42,teal,other?1:2)+spark(43,59,'#fecaff',other?3:0)
+  return group(other?300:0,0,a,other?' scale(-1 1)':'')
+ }
+ s+=bank(false)+bank(true)
+ const ripple=(x,y,delay)=>group(x,y,motion('ring',path(teal,'M-7-2H7V-1H-7ZM7-1H12V0H7ZM12 0H14V1H12ZM7 1H12V2H7ZM-7 2H7V3H-7ZM-12 1H-7V2H-12ZM-14 0H-12V1H-14ZM-12-1H-7V0H-12Z'),delay))
+ s+=ripple(69,65,0)+ripple(140,78,1.1)+ripple(177,64,3)+ripple(222,89,2)+
+   motion('drip',rect(69,29,1,3,teal))+motion('dust',path(moon,many(29,i=>tile(41+i*43%200,55+i*19%41,1))))
+ // Miso sits above the pool, facing the shooting stars.
+ s+=path(ink,'M191 98V95H199V91H206V87H210V82H207V79H204V73H199V69H197V66H247V72H258V98Z')+
+   path(mid,'M197 66H242V69H213V72H200V69H197ZM211 73H231V75H211ZM216 78H223V87H220V80H216Z')+
+   rect(197,65,49,2,blue)+rect(202,65,26,1,teal)+rect(214,68,8,1,edge)
+ s+=group(220,65,path(ink,'M-9 0V-3H-7V-10H-10V-12H-12V-22H-10V-20H-8V-18H-3V-20H-1V-22H1V-13H0V-10H3V-7H5V-3H11V-5H14V-8H17V-4H15V-2H12V0Z')+
+    path('#f8bccc','M-12-22H-10V-21H-11V-13H-12ZM-9-18H-4V-17H-9ZM-9-10H-4V-9H-9Z')+
+    path('#ff7994','M-9-11H2V-9H-9ZM0-10H5V-12H10V-10H6V-8H2V-9H0Z')+rect(-11,-15,1,2,moon))
+ s+=motion('dust',spark(86,73,moon,0)+spark(163,84,teal,2)+spark(188,54,moon,1)+spark(118,90,teal,.5))
+ return s+'</g></svg>'
+}
+
+// The top floor stays illuminated until the first floor of the next tier opens.
+function awardTower(night,xp,celebrate){
+ const total=Math.max(0,Math.floor(Number(xp)||0)),floor=Math.floor(total/50)
+ const tier=Math.max(1,Math.ceil(floor/10)),lit=floor-(tier-1)*10,left=50-total%50
+ const milestone=Math.floor(total/100)*100,party=Boolean(celebrate&&milestone)
+ const ink=night?'#f1f7ff':'#182f53',teal=night?'#83edd5':'#006e66',gold=night?'#ffd587':'#854508'
+ const bg=night?'#112142':'#eff9ff',edge=night?'#495d8e':'#9ec1d4'
+ const hue=night?['#0c1641','#483870','#b56692','#ffb098']:party?['#334680','#9f6c99','#ff9c7d','#ffdfad']:['#418cd0','#7ccef3','#d1f5f7','#fff2c4']
+ const dark=night?'#0f1636':'#203551',light=night?'#b5a4df':'#fff7df',trim=night?'#4f467f':'#607ba2',roof=night?'#4dacbf':'#27a9b0'
+ const sky=night?'#ffdb88':'#fff4c1',harbor=night?'#231f4e':'#4679a1'
+ const times=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const path=(c,d,a='')=>`<path fill="${c}" d="${d}" ${a}/>`
+ const box=(x,y,w,h,c,a='')=>path(c,`M${x} ${y}h${w}v${h}h-${w}Z`,a)
+ const pos=(x,y,content,a='')=>`<g transform="translate(${x} ${y})" ${a}>${content}</g>`
+ const text=(x,y,s,val,color=ink,end=false,a='')=>`<text x="${x}" y="${y}" fill="${color}" font-family="Arial,sans-serif" font-weight="700" font-size="${s}" text-anchor="${end?'end':'start'}" ${a}>${val}</text>`
+ const cross=(x,y,c)=>pos(x,y,path(c,'M-1-3h2v2h2v2h-2v2h-2v-2h-2v-2h2Z'))
+ const cloud=(x,y)=>pos(x,y,path('#fff4dc','M0 0h6v-2h7v-4h8v-2h9v4h8v3h13v3H0Z M22 4h17v1H22Z','opacity=".28"'))
+ function burst(x,y,r,col,delay){
+  const spokes=times(20,j=>{
+   const a=j*Math.PI/10,b=(j%2?.76:1)*r
+   const p=(q,z,c)=>box(Math.round(Math.sin(a)*q*b),Math.round(-Math.cos(a)*q*b+q*q*5),z,z,c)
+   return p(.45,1,'#fffbea')+p(.62,2,col)+p(.76,1,sky)+p(.93,2,col)+(j%2?'':p(1.06,1,'#ffffff'))
+  })
+  return pos(x,y,`<g class="burst" style="animation-delay:-${delay}s">${spokes+cross(0,0,sky)}</g>`)
+ }
+ const fest=party?burst(48,37,32,'#ffc565',.8)+burst(185,55,39,night?'#78fff0':'#93ffff',2.55)+burst(215,18,15,'#ffbdd4',1.63):''
+ const twinkles=times(44,i=>box((i*43+20)%237,4+(i*i*37+11)%75,1,1,sky))+
+  (party?'':cross(78,34,sky)+cross(159,25,'#fff9de')+cross(205,65,'#ffdc84'))
+ const disc=pos(43,39,path(sky,'M-17-6h2v-5h4v-4h5v-2H6v2h5v4h4v5h2V6h-2v5h-4v4H6v2H-6v-2h-5v-4h-4V6h-2Z')+
+  (night?path('#dbc9b5','M-10-4h4v3h-4ZM-4 5H2V8H-4ZM6-9H9V-6H6Z','opacity=".7"'):'')) 
+ const city=(near)=>times(26,i=>{
+  const w=9+(i*7)%6,h=(near?12:29)+(i*i*11+i*7+(near?3:9))%30
+  const c=near?harbor:night?'#574675':'#8ba3b8'
+  return pos(i*10-3,133-h,box(0,0,w,h,c)+box(2,-3,w-5,3,c)+(i%4===1?box(4,-9,1,8,c)+box(4,-10,1,1,sky):'')+
+   times(Math.floor(h/6),k=>box((k+i)%2?2:5,4+6*k,3,2,(k+i)%3?edge:sky,'opacity=".75"')))
+ })
+ const water=box(0,132,240,28,night?'#162853':'#3988aa')+box(0,132,240,2,night?'#895782':'#74bec6')+
+   times(76,i=>box((i*83)%240,135+(i*43+i*i)%24,3+(i*53)%13,1,[sky,trim,'#81c4ea',light][i%4],'opacity=".58"'))+
+   times(12,i=>box(100+(i*47)%32,137+i*2,5+(i*47)%11,1,lit?sky:trim,'opacity=".8"'))
+ const beacon=pos(120,0,box(-1,6,2,18,dark)+box(0,6,13,7,'#ff818d')+box(2,8,5,2,sky)+box(11,11,2,2,'#d65583')+
+   path(dark,'M-23 29v-3h5v-3h7v-3h7v-4h8v4h7v3h7v3h5v3Z')+
+   path(roof,'M-16 26h6v-3h7v-3h6v3h7v3h6v1h-32Z')+box(-22,28,44,2,light))
+ const levels=times(10,i=>{
+  const on=i<lit
+  const lamps=times(5,j=>pos(4+j*8,2,box(0,0,6,6,on?'#e98745':night?'#252d5a':'#345578')+
+   box(1,0,4,5,on?'#fff79e':night?'#394978':'#49789e')+box(1,1,4,1,on?'#fffbd4':night?'#52659a':'#6499b6')))
+  return pos(98,120-i*10,box(0,0,46,10,dark)+box(1,1,44,8,trim)+lamps+
+   box(0,2,2,6,light)+box(44,2,2,6,light)+box(-2,8,50,2,dark)+box(-2,8,50,1,roof)+
+   (i===lit-1?pos(55,1,path('#ffdf85','M0 3h2V1h2v-2h4V9H4V7H2V5H0Z')):''))
+ })
+ const quay=box(71,131,100,5,dark)+box(88,128,66,4,dark)+box(90,128,62,2,light)+
+  times(2,i=>pos(i===0?81:157,117,box(2,0,2,14,dark)+box(0,0,6,7,dark)+box(1,1,4,4,sky)+box(2,-2,2,2,dark)))
+ const art=`<g transform="scale(2)" shape-rendering="crispEdges" clip-path="url(#scene)">${box(0,0,240,160,'url(#sunset)')+twinkles+(party?'':disc)+cloud(19,57)+cloud(167,79)+city(false)+city(true)+water+beacon+levels+quay+fest}</g>`
+ const heading=text(515,48,23,'MILESTONE TOWER',teal,false,'letter-spacing="2"')+
+   text(512,110,floor>999?40:50,'Floor '+floor)+text(866,108,total>99999?24:30,total+' XP',gold,true)
+ const row=text(515,155,26,'Tier '+tier,ink)+text(866,155,26,lit+' of 10 lit',teal,true)
+ const ticks=times(10,i=>box(516+i*35,177,30,13,i<lit?(night?'#68e8ce':'#0d9586'):(night?'#374c74':'#bfd6ea')))
+ const caption=text(515,234,29,left+' XP to Floor '+(floor+1))
+ const note=party?pos(529,273,path(gold,'M0-13L4-4L12 0L4 4L0 13L-4 4L-12 0L-4-4Z'))+text(550,282,24,milestone+' XP milestone',gold):text(515,281,23,'50 XP per floor',teal)
+ const motion=party?'<style>@media (prefers-reduced-motion:no-preference){.burst{animation:fire 3.6s ease-out infinite}}@keyframes fire{0%{opacity:0;transform:scale(.05)}8%{opacity:1;transform:scale(.24)}45%{opacity:1;transform:scale(.95)}72%,100%{opacity:0;transform:translateY(8px) scale(1.08)}}</style>':''
+ const gradient='<linearGradient id="sunset" x2="0" y2="1">'+hue.map((c,i)=>`<stop offset="${[0,.45,.66,.87][i]}" stop-color="${c}"/>`).join('')+'</linearGradient>'
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320"><title>Milestone tower · Floor ${floor} · ${total} XP · ${left} XP to Floor ${floor+1}${party?' · '+milestone+' XP celebration':''}</title><defs>${gradient}<clipPath id="scene"><rect width="240" height="160"/></clipPath><clipPath id="card"><rect width="900" height="320" rx="24"/></clipPath></defs>${motion}<g clip-path="url(#card)">${box(0,0,900,320,bg)+art+heading+row+ticks+caption+note}</g><rect x="1" y="1" width="898" height="318" rx="23" fill="none" stroke="${edge}" stroke-width="2"/></svg>`
+}
+
+// A dated spiral, one point per observed day. The calendar and reports use UTC.
+const thisMonth=today.slice(0,7)
+const monthLabel=now.toLocaleString('en-US',{month:'long',year:'numeric',timeZone:'UTC'})
+const observed=all.filter(([date])=>date.startsWith(thisMonth+'-'))
+const activeMonth=observed.filter(([,n])=>n>0)
+const monthlyTotal=observed.reduce((s,d)=>s+d[1],0)
+const bestDay=activeMonth.slice().sort((a,b)=>b[1]-a[1])[0]
+const born=repos.filter(p=>p.created_at.startsWith(thisMonth))
+const coverage=observed.length===now.getUTCDate()
+const reportMonth=monthLabel+' · '+monthlyTotal+' contributions across '+activeMonth.length+' active days'+(coverage?'':' · partial calendar')
+const inYear=all.filter(([date])=>date.startsWith(year+'-'))
+const observedStars=inYear.filter(d=>d[1]>0).length
+const sparkleColors=['#95f1d7','#ffca82','#e5aeff','#8cc5ff','#ff9db7','#f9f0ae']
+const midnightStyle=`<style>@media(prefers-reduced-motion:no-preference){.starA{animation:alive 2s ease-in-out alternate infinite}.starB{animation:alive 3s ease-in-out alternate-reverse infinite}.planet{animation:drift 4s ease-in-out alternate infinite}}@keyframes alive{0%{opacity:.55}100%{opacity:1}}@keyframes drift{to{transform:translateY(-5px)}}</style>`
+themes('galaxy',night=>{
+ const ink=night?'#101730':'#223268',a=night?'#644c9f':'#a96aab'
+ const peakN=Math.max(1,...inYear.map(d=>d[1]))
+ const nebula=inYear.map(([date,n],i)=>{
+  const t=(Date.parse(date)-Date.UTC(year,0,1))/86400000
+  const spiral=t/366
+  const phase=spiral*12.1+t%3*2.0944
+  const x=round(421+Math.cos(phase)*(30+346*spiral)+Math.sin(t*578)*11)
+  const y=round(166+Math.sin(phase)*(12+105*spiral)+Math.cos(t*73)*9)
+  const r=n?round(1.8+3.7*Math.sqrt(n/peakN)):1.25
+  const shade=n?['#fff7cf','#92f5ff','#ffd3a5','#dda9fc'][i%4]:'#93abdf'
+  return n?`<g class="star${i%2?'A':'B'}" style="animation-delay:-${i%10/3}s"><circle cx="${x}" cy="${y}" r="${r*1.8}" fill="${shade}" opacity=".18"/>${shine(x,y,r/5,shade)}</g>`:`<circle cx="${x}" cy="${y}" r="${r}" fill="${shade}" opacity=".65"/>`
+ }).join('')
+ const planets=dimensions.map(([name,n],i)=>{
+  const x=420+(i-(dimensions.length-1)/2)*Math.min(154,790/dimensions.length)
+  const c=sparkleColors[i],r=15+Math.round(15*Math.sqrt(n/Math.max(sampled,1)))
+  return `<g transform="translate(${round(x)} 361)"><g class="planet" style="animation-delay:-${i*.84}s"><circle r="${r}" fill="${c}"/><circle r="${r*.72}" cx="${r*.25}" cy="${r*.15}" fill="#281453" opacity=".16"/>
+   <path fill="none" d="M${-r*.71} -6L${r*.6} -11M${-r*.61} 9L${r*.76} 4" stroke="${ink}" stroke-width="3" opacity=".3"/>
+   ${i%2===0?`<ellipse rx="${r*1.53}" ry="${r*.31}" transform="rotate(-16)" fill="none" stroke="${c}" stroke-width="3"/>`:shine(-r-7,-r*.7,.87,'#ffdf91')}
+   <circle cx="${-r*.48}" cy="${-r*.53}" r="4" fill="#fff" opacity=".72"/></g>
+   ${textAt(0,61,escape(name),Math.min(23,Math.floor(212/name.length)),'#f1f4ff')+textAt(0,91,n,23,c)}</g>`
+ }).join('')
+ return `${svgRoot} viewBox="0 0 840 480"><title>Contribution Galaxy · ${year}</title>
+ ${midnightStyle}<defs><radialGradient id="stars" cy=".35" r=".63"><stop stop-color="${a}"/><stop offset=".33" stop-color="${night?'#263967':'#395094'}"/><stop offset=".98" stop-color="${ink}"/></radialGradient></defs>
+ <rect width="840" height="480" fill="url(#stars)" rx="26"/>
+ ${pixel('GALAXY',30,21,4,'#b5f4ef')+textAt(809,46,year+'   /   '+observedStars+' active days',25,'#fff5cd','end')}
+ ${[1,2,3].map(j=>`<ellipse cx="421" cy="166" rx="${122*j}" ry="${35*j}" transform="rotate(-3 421 166)" fill="none" stroke="#afc8fd" stroke-dasharray="3 8" opacity=".22"/>`).join('')}
+ ${nebula}${shine(420,165,2.4,'#fff6bc')}
+ <path d="M28 308H812" stroke="#9ec8ee" stroke-dasharray="4 6" opacity=".63"/>
+ ${planets||textAt(420,394,'Language data unavailable',24)}</svg>`
+})
+const monthStart=new Date(Date.UTC(year,now.getUTCMonth(),1)).getUTCDay()
+const monthDays=new Date(Date.UTC(year,now.getUTCMonth()+1,0)).getUTCDate()
+const rowsOfDays=Math.ceil((monthDays+monthStart)/7)
+const nMax=Math.max(1,...observed.map(d=>d[1]))
+panel('calendar',840,146+rowsOfDays*66,night=>{
+ const cells=repeatArt(monthDays,i=>{
+  const dayKey=thisMonth+'-'+String(i+1).padStart(2,'0')
+  const c=history.get(dayKey),future=dayKey>today
+  const x=30+(monthStart+i)%7*72,y=116+Math.floor((monthStart+i)/7)*66
+  const color=c?['#d6f7f3','#96e3de','#5bcbc4','#45b9ad'][Math.min(3,Math.floor(4*c/nMax))]:(night?'#26435b':'#e6eefb')
+  return `<g transform="translate(${x} ${y})" opacity="${future?.4:1}"><rect width="61" height="54" rx="8" fill="${color}" stroke="${dayKey===today?gold:'#809bba'}" stroke-width="${dayKey===today?4:1}"/>
+  ${textAt(30,35,i+1,24,c?'#142b48':highlight)}${c?'<path fill="#0e5860" d="M23 43H37V48H23Z"/>':!future&&c==null?textAt(49,20,'?',16,ice):''}</g>`
+ })
+ const rows=[[monthlyTotal,'Contributions'],[activeMonth.length,'Active days'],[born.length,'New projects'],[bestDay?bestDay[0].slice(8)+'  /  '+bestDay[1]:'—','Peak day  /  count']]
+ return textAt(31,54,monthLabel,32,highlight,'start',700)+textAt(803,52,(coverage?'':'PARTIAL   /   ')+'UTC',24,gold,'end')+
+ ['Su','Mo','Tu','We','Th','Fr','Sa'].map((d,i)=>textAt(60+i*72,99,d,21,ice)).join('')+cells+
+ `<path d="M551 81V${109+rowsOfDays*66}" stroke="${ice}" stroke-width="2" opacity=".42"/>`+
+ rows.map(([n,k],j)=>textAt(582,117+j*rowsOfDays*16,k,23,ice,'start',500)+textAt(582,158+j*rowsOfDays*16,n,33,highlight,'start',700)).join('')
+},false)
+const projectLink=r=>'['+(pretty[r.name]||r.name.replaceAll('-',' '))+']('+base+'/'+r.name+')'
+const timelines=ordered.map(r=>'| '+projectLink(r)+' | '+r.created_at.slice(0,10)+' | '+r.pushed_at.slice(0,10)+' |').join('\n')
+const inLastWeek=all.filter(([date])=>Date.parse(date)>=Date.parse(today)-6*86400000).reduce((n,d)=>n+d[1],0)
+const celebrate=Math.floor(xp/100)>Math.floor((xp-inLastWeek)/100)
+themes('tower',night=>awardTower(night,xp,celebrate))
+
+// The observatory leads through a side door to a different charm each Sunday.
+const wishes=[
+ 'May the next idea arrive before the train does.',
+ 'May your first draft surprise you.',
+ 'May you find a quiet hour for the project you miss.',
+ 'May the rain stop just as you reach the pier.',
+ 'May someone smile at a detail you almost left out.',
+ 'May the path home take you past something new.',
+ 'May you get a window seat and a clear sky.',
+ 'May your next small experiment find a friend.',
+ 'May the last light stay a little longer.',
+ 'May a forgotten sketch turn into something you can play.',
+ 'May the next bug leave a good clue.'
+]
+const wish=wishes[artDay%wishes.length]
+const sunday=new Date(local+'T00:00:00Z').getUTCDay()===0
+const specials=[['Lunar pearl',1,'#bcceff'],['Solstice sun',2,'#ffd896'],['Tide crystal',3,'#8aeafb'],['Comet bell',6,'#ffaac2']]
+const catchIndex=Math.floor(artDay/7)%4
+specials.forEach(([name,i,c],k)=>{
+ write('profile/relic-'+k+'.svg',`${svgRoot} viewBox="0 0 420 160"><title>Rare · ${name}</title>${midnightStyle}
+ <defs><linearGradient id="prism"><stop stop-color="#baaefc"/><stop offset=".5" stop-color="#ffe5b0"/><stop offset="1" stop-color="#7ae8f0"/></linearGradient></defs>
+ <path d="M22 4H398L416 22V138L398 156H22L4 138V22Z" fill="#18224c" stroke="url(#prism)" stroke-width="6"/>
+ <g transform="translate(82 80)"><path d="M0-58L50-29V29L0 58L-50 29V-29Z" fill="#25366a" stroke="${c}" stroke-width="3"/>
+ <path d="${charms[i]}" transform="scale(.8)" fill="none" stroke="${c}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/></g>
+ ${pixel('RARE',160,30,4,c)}${textAt(159,102,name,33,'#fff7f1','start',700)}${textAt(161,129,'Star pool   /   0'+(k+1),19,c,'start')}
+ <g class="starA">${shine(122,39,1.45,'#fffbd8')+shine(376,48,1.7,c)+shine(340,31,.8,'#badcfc')}</g></svg>`)
+})
+const rareFind=sunday?`<a href="https://raw.githubusercontent.com/Anan-up/Anan-up/main/profile/relic-${catchIndex}.svg"><img src="./profile/relic-${catchIndex}.svg" width="330" alt="Sunday treasure · ${specials[catchIndex][0]}"></a>
+
+**${specials[catchIndex][0]}** · A rare charm washed ashore. Open it to keep a copy.`:'On Sundays, a rare charm floats to the surface. The pool follows Beijing time.'
+write('profile/house-title.svg',`${svgRoot} viewBox="0 0 265 42"><rect x="2" y="2" width="261" height="38" rx="5" fill="#152a4b" stroke="#6091b7" stroke-width="2"/><path fill="#9deede" d="M7 6H49V36H7Z"/>${pixel('06',12,11,3,'#152a4b')}<path d="M58 21L69 11L80 21H77V32H61V21Z" fill="#9deede"/>${pixel('MISO HOME',91,11,3,'#ffffff')}</svg>`)
+const scene=['asleep beside the aquarium','watching the garden','playing a computer game'][artDay%3]
+themes('home',night=>misoHome(night,season,artDay))
+themes('flight',night=>islandAirport(night))
+themes('market',night=>techShop(night))
+themes('pool',night=>wishPool(night))
+themes('dialogue',night=>dialogue(night))
+const portals=[['Blog','/posts'],['Gallery','/gallery'],['Guestbook','/guestbook']].map(([s,url],i)=>portal(i,s,url)).join(' ')
+write('profile/crest.svg',`${svgRoot} viewBox="0 0 340 90"><title>Anan Island · web maker</title><path fill="#12244d" d="M4 14H16V4H325V14H336V76H325V86H16V76H4Z" stroke="#80d4dc" stroke-width="3"/><g transform="translate(21 11) scale(.63)">${sourceLogo}</g>
+ ${pixel('ANAN ISLAND',103,17,3,'#9df3e1')+textAt(103,67,'Web maker',22,'#fff2d0','start')+shine(295,59,1.4,'#ffbfcf')}</svg>`)
+const backdrop=thumbnail(wall)
+write('profile/credits.svg',`${svgRoot} viewBox="0 0 900 315">
+ <title>Ending credits · Thank you for visiting Anan Island</title>
+ <defs><clipPath id="wide"><rect width="900" height="315" rx="24"/></clipPath>
+ <clipPath id="ticker"><rect x="27" y="140" width="525" height="156"/></clipPath>
+ <linearGradient id="iris"><stop stop-color="#111633"/><stop offset=".39" stop-color="#161934" stop-opacity=".97"/><stop offset=".72" stop-color="#181a34" stop-opacity=".15"/><stop offset="1" stop-color="#11192f" stop-opacity=".3"/></linearGradient></defs>
+ <style>@media(prefers-reduced-motion:no-preference){.credits{animation:roll 14s infinite ease-in-out}.star{animation:pulse 3s ease-in-out alternate infinite}}@keyframes roll{0%,47%{transform:translateY(0)}58%,93%{transform:translateY(-156px)}100%{transform:translateY(-312px)}}@keyframes pulse{from{opacity:.3}to{opacity:1}}</style>
+ <g clip-path="url(#wide)"><rect width="900" height="315" fill="#171835"/><image x="298" width="602" height="315" preserveAspectRatio="xMidYMin slice" xlink:href="data:image/webp;base64,${backdrop}"/><rect width="900" height="315" fill="url(#iris)"/>
+ ${pixel('09 ENDING CREDITS',40,32,3,'#9fe6fb')+textAt(38,114,'Thanks for visiting!',46,'#fff7ec','start',700)}
+ <path d="M40 135H413" stroke="#baa1e5" stroke-width="2"/><g clip-path="url(#ticker)"><g class="credits">
+ ${['Design and code','Island guide','Special guest','Scenery','Season','Next train','Design and code','Island guide','Special guest'].map((role,i)=>textAt(40,179+i*52,role,24,'#bfc7ff','start',500)+textAt(274,179+i*52,['Anan','Miso','You','Anan’s gallery',label,'Tomorrow'][i%6],25,'#fff8dc','start',700)).join('')}</g></g>
+ <g class="star">${repeatArt(18,i=>shine(455+i*83%436,21+i*67%267,.46+i%3*.34,i%2?'#fff2ca':'#c7fcff'))}</g></g></svg>`)
+
 const title=spotlights[focus][1]
+const trial='https://game.anan666.cn/'+spotlights[focus][0]+'/'
 const md=`<div align="center">
 
-${picture('profile/day.svg','profile/dusk.svg','Anan · Tiny tools and playful web experiments')}
+${picture('profile/day.svg','profile/dusk.svg','Prologue · Anan Island · '+edition+' in '+label)}
 
-**[Repositories](${base}?tab=repositories) · [Blog](${blog}/posts) · [Guestbook](${blog}/guestbook)**
+**[Repositories](${base}?tab=repositories) · [Studio](#user-content-01-studio) · [Galaxy](#user-content-02-activity) · [Islands](#user-content-03-collection) · [Miso](#user-content-miso)**
 
-${quick}
+<a href="${trial}">${pair('dialogue','Hi, I’m Anan. '+bio+' '+speech[focus].join(' '))}</a>
+
+**[Try ${title} ↗](${trial})** · [View source](${base}/${spotlights[focus][0]})
+
+${portals}
 
 </div>
 
-**Hi, I’m Anan.** I turn the things on my desk into tiny web apps. Try switching off my [fan](https://game.anan666.cn/Small-fan/) and watch the blades coast to a stop.
-
 <details>
-<summary><strong>Character card · Level ${level} · ${xp} XP</strong></summary>
+<summary><strong>About me · Character card · Level ${level}</strong></summary>
 
 ${pair('passport','Anan · '+cardNo+' · '+rarity+' · Level '+level+' · '+xp+' XP')}
 
-I like building things that feel familiar on the first click. Many of my projects fit in a single HTML file. Open one, change a few lines and see what happens.
+I like the moment a digital object starts to feel familiar. A fan should coast after you cut the power. A keyboard should remember which keys you’ve tested. Many of my projects fit in one HTML file, so you can open one, change a few lines and see what happens.
+
+<a href="./profile/wordmark.svg"><img width="185" alt="Anan Island · Web maker" src="./profile/crest.svg"></a> <a href="./profile/flag.svg"><img width="50" src="./profile/flag.svg" alt="Island flag"></a>
+
+${pair('market','Miso’s shop · HTML, CSS, JavaScript, PHP, SQLite, Python, Git and Shell')}
+
+${pair('tree','Skill tree · Interface, data and automation')}
 
 <img src="./assets/toolbox.svg" width="210" alt="HTML, CSS, JavaScript, PHP, SQLite">
-
-<sub>My card’s rarity follows the four stages of my pixel cat.</sub>
 
 </details>
 
 ${titles[0]}
 
-<a href="https://game.anan666.cn/${spotlights[focus][0]}/">${pair('room','Pixel studio with a keyboard, clock, fan and air conditioner. Today’s spotlight is '+title+'.')}</a>
-
-<sub>${label} · ${skyState} · Follow the gold spark to try ${title}.</sub>
-
 ${features[focus]}
 
 <details>
-<summary><strong>Explore more desk projects</strong></summary>
+<summary><strong>Inside the studio · Three more demos and four design stories</strong></summary>
+
+<a href="${trial}">${pair('room','A pixel studio with a keyboard, clock, fan and air conditioner. The gold spark marks '+title+'.')}</a>
+
+<sub>${label} · ${skyState} · Follow the gold spark to try ${title}.</sub>
 
 ${features.filter((s,i)=>s&&i!==focus).join('\n\n')}
-</details>
 
-<details>
-<summary><strong>Cover gallery · ${slugs.length} projects</strong></summary>
-
-Choose a cover to visit its repository.
-
-${exhibit}
-
-</details>
-
-<details>
-<summary><strong>Behind the desk · Four design stories</strong></summary>
+#### Behind the desk
 
 ${stories}
 
 </details>
 
 <details>
-<summary><strong>Project map · ${repos.length} repositories</strong></summary>
+<summary><strong>Project gallery · ${pinned.length} pinned · ${slugs.length} illustrated covers</strong></summary>
+
+#### Pinned on GitHub
+
+${pinArt}
+
+#### More from my workbench
+
+${exhibits}
 
 ${catalog}
 
-**[Browse all repositories →](${base}?tab=repositories)**
-
-#### Recently pushed
-
-${recent}
-
-</details>
-
-<details>
-<summary><strong>Skill tree · Web development and tools</strong></summary>
-
-${pair('tree','Interface · HTML, CSS, JavaScript. Data · PHP and SQLite. Automation · Python and Shell.')}
-
-<sub>Branches group the languages and tools I use by purpose.</sub>
+**[All repositories →](${base}?tab=repositories)**
 
 </details>
 
@@ -1411,34 +2262,50 @@ ${pair('tree','Interface · HTML, CSS, JavaScript. Data · PHP and SQLite. Autom
 
 ${titles[1]}
 
-${pair('city',year+' contribution city. Each building shows one month of GitHub contributions.')}
+${pair('galaxy','Contribution Galaxy · '+observedStars+' active days in '+year+' · Languages by project count · '+dimensions.map(([s,n])=>s+' '+n).join(', '))}
+
+<sub>One star per recorded day in ${year}. Brighter stars mean more contributions. Each planet counts projects using that language.${sampled===repos.length?'':' Language data covers '+sampled+' of '+repos.length+' projects.'}</sub>
 
 <details>
-<summary><strong>Daily quests · ${done} of 3 complete</strong></summary>
+<summary><strong>Monthly report · ${monthLabel} · ${monthlyTotal} contributions</strong></summary>
+
+${pair('calendar',reportMonth)}
+
+**${reportMonth}.** ${bestDay?'The busiest day was '+bestDay[0]+' with '+bestDay[1]+' contribution'+(bestDay[1]===1?'':'s')+'.':'No active day recorded yet.'}
+
+${born.length?'New this month · '+born.map(projectLink).join(' · '):'No new public projects this month.'}
+
+<sub>Highlighted days have contributions. A question mark means a date is missing. All dates follow UTC.</sub>
+
+${pair('city',year+' contribution city. Each building represents one month.')}
 
 ${pair('quests',quests.map(([name,v,n])=>name+' · '+(v==null?'unavailable':Math.min(v,n)+' of '+n)).join(' / '))}
 
-<sub>Updated twice a day from the public contribution calendar. Daily goals follow UTC.</sub>
+**Daily quests** · ${done} of 3 complete
 
 </details>
 
 <details>
-<summary><strong>Project islands · ${year} · ${mapProjects.length} projects</strong></summary>
+<summary><strong>Project timeline · ${repos.length} repositories and latest pushes</strong></summary>
 
-${pair('atlas',year+' projects grouped by the quarter each repository was created')}
+${pair('journey','Joined GitHub and selected repository creation dates')}
 
-${mapLinks||'The first island is waiting for a new project.'}
+#### Recently pushed
 
-<sub>Grouped by repository creation date in UTC. Forks and this profile are excluded.</sub>
+${recent}
+
+| Project | Created | Last push |
+| :--- | :--- | :--- |
+${timelines}
+
+<sub>Dates are in UTC. Forks and this profile are excluded.</sub>
 
 </details>
 
 <details>
-<summary><strong>Activity, language radar and annual reports</strong></summary>
+<summary><strong>Activity · Language radar, annual reports and contribution snake</strong></summary>
 
 ${picture('profile/day-stats.svg','profile/dusk-stats.svg','Projects, stars, languages and 30-day contributions')}
-
-#### Language radar
 
 ${radar}
 
@@ -1450,36 +2317,24 @@ ${years}
 | :---: | :---: | :---: |
 | **${age}** | **${run}** | **${longest}** |
 
-<sub>Joined Aug 3, 2025. Streaks include today if active. Project totals exclude forks and this profile.</sub>
-
-${pair('journey','Joined GitHub and selected repository creation dates')}
-
-</details>
-
-<details>
-<summary><strong>Watch the contribution snake</strong></summary>
+<sub>Joined Aug 3, 2025. Streaks include today if active.</sub>
 
 ${picture('profile/snake.svg','profile/night.svg','Contribution snake')}
 
 </details>
 
-<details>
-<summary><strong>Latest blog posts</strong></summary>
-
-<!-- posts -->
-${posts}
-<!-- posts -->
-
-[Visit my blog ↗](${blog}/posts)
-
-</details>
-
 ${titles[2]}
 
-${pair('diary','Anan Island · Miso’s diary · '+local+' · '+diary.join(' '))}${hat?'\n\n**'+event+'** · Miso is wearing the '+hat[0].toLowerCase()+' today.':''}
+${pair('flight','A plane takes off from Anan Island and flies over the project islands.')}
 
 <details>
-<summary><strong>Adventure passport · ${slugs.length} stamps</strong></summary>
+<summary><strong>Island map and passport · ${slugs.length} stamps</strong></summary>
+
+${pair('atlas',year+' projects grouped by the quarter each repository was created')}
+
+${mapLinks||'The first island is waiting for a new project.'}
+
+<sub>Grouped by creation date in ${year} UTC. Forks and this profile are excluded.</sub>
 
 ${pair('stamps','Anan Island passport · '+slugs.map(s=>pretty[s]||s.replaceAll('-',' ')).join(', '))}
 
@@ -1488,26 +2343,29 @@ ${pair('stamps','Anan Island passport · '+slugs.map(s=>pretty[s]||s.replaceAll(
 </details>
 
 <details>
-<summary><strong>Today’s fortune · ${luck}</strong></summary>
+<summary><strong>Achievement tower · Floor ${Math.floor(xp/50)} · ${unlocked.length} of ${specimens.length} badges${celebrate?' · Fireworks tonight!':''}</strong></summary>
 
-${pair('fortune',luck+' · '+hint+' Lucky charm · '+charm)}
+${pair('tower','Achievement tower · '+xp+' XP · '+(50-xp%50)+' XP to the next floor')}
 
-</details>
-
-<details>
-<summary><strong>Milestone album · ${unlocked.length} of ${specimens.length} unlocked</strong></summary>
-
-${pair('badges','Personal milestones · '+repos.length+' projects · '+stars+' stars · '+longest+' streak days')}
-
-${pair('album','Unlocked milestones · '+unlocked.map(s=>s[0]).join(', '))}
+Every 50 XP lights a floor. Fireworks appear for seven days after I cross a 100 XP milestone.
 
 ${pair('progress',progress.map(([name,v,n,left])=>name+' · '+v+' of '+n+' · '+left).join(' / '))}
 
+${pair('badges','Personal milestones · '+repos.length+' projects · '+stars+' stars · '+longest+' streak days')}
+
+${pair('album','Milestone album · '+unlocked.map(s=>s[0]).join(', '))}
+
 **Unlocked** · ${unlocked.map(s=>s[0]).join(' · ')||'Just getting started'}
 
-<sub>These are personal milestones based on public projects, stars, streaks, project languages and contribution history.</sub>
-
 </details>
+
+<a name="miso"></a>&nbsp;
+
+<img width="230" src="./profile/house-title.svg" alt="06 Miso’s Home">
+
+${pair('home','Miso’s home · '+label+' garden and aquarium · Miso is '+scene)}
+
+${pair('diary','Miso’s diary · '+local+' · '+diary.join(' '))}${hat?'\n\n**'+event+'** · Miso is wearing the '+hat[0].toLowerCase()+' today.':''}
 
 <details>
 <summary><strong>Meet Miso · ${companion} · Level ${level}</strong></summary>
@@ -1533,25 +2391,29 @@ ${titles[3]}
 **[Full gallery ↗](${blog}/gallery)** · [Daily wallpaper ↗](https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky${wall}.webp)
 
 <details>
-<summary><strong>Today’s wallpaper · ${local}</strong></summary>
+<summary><strong>Today’s wallpaper and recent blog posts</strong></summary>
 
 <a href="https://raw.githubusercontent.com/Anan-up/Anan-up/main/assets/gallery/sky${wall}.webp"><img width="100%" src="./assets/gallery/sky${wall}.webp" alt="Daily gallery selection"></a>
+
+<!-- posts -->
+${posts}
+<!-- posts -->
+
+[Visit my blog ↗](${blog}/posts)
 
 </details>
 
 <details>
 <summary>✧ There’s a folded note under the keyboard…</summary>
 
-**You found the underwater observatory!**
+#### 08 · Secret room · The underwater observatory
 
 ${pair('reef','A whale swims above luminous corals and drifting jellyfish.')}
 
-${pair('secret','Hidden room with a diving cat, jellyfish and a treasure chest')}
-
-Miso left a key in the sand. Look for the chest beneath the window.
+${pair('secret','A diving cat guards a treasure chest beneath the window.')}
 
 <details>
-<summary><strong>Open the treasure chest</strong></summary>
+<summary><strong>Open the treasure chest and follow the paw prints</strong></summary>
 
 <img width="100%" src="./assets/gallery/sky${secret}.webp" alt="A hidden illustration from my gallery">
 
@@ -1559,18 +2421,25 @@ Miso left a key in the sand. Look for the chest beneath the window.
 
 [Save today’s badge ↗](https://raw.githubusercontent.com/Anan-up/Anan-up/main/profile/find-${found}.svg) · The chest holds a new pair each day.
 
+#### Beyond the chest · Follow the paw prints
+
+${pair('pool','A shooting star crosses the wishing pool in a crystal cave.')}
+
+**At the wishing pool** · ${wish}
+
+${rareFind}
+
+${pair('fortune',luck+' · '+hint+' Lucky charm · '+charm)}
+
 </details>
-
-Thanks for exploring all the way down here. If you could bring one more object on your desk to life, what would it do?
-
-[Leave me a note ↗](${blog}/guestbook)
 
 </details>
 
 <div align="center">
 
-*“${quote}”*  
-<sub>Daily note</sub>
+<img width="100%" alt="Ending credits · Anan, Miso and you. Thanks for visiting!" src="./profile/credits.svg">
+
+*“${quote}”*
 
 <a href="${blog}/guestbook">${pair('guestbook','Sign my guestbook')}</a>
 
