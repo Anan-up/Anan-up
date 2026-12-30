@@ -22,9 +22,9 @@
  <text x="0" y="0" text-anchor="start" fill="#ffffff" font-family="Arial,sans-serif" font-size="23" font-weight="600">Navigator</text><text x="367" y="0" text-anchor="middle" fill="#a0eaff" font-family="Arial,sans-serif" font-size="22" font-weight="600">400 / 400</text><text x="736" y="0" text-anchor="end" fill="#b3f2dc" font-family="Arial,sans-serif" font-size="22" font-weight="600">Unlocked</text>
  <rect width="736" height="11" y="13" rx="5" fill="#839cbb" opacity=".28"/>
  <rect width="736" height="11" y="13" rx="5" fill="#39bda6"/></g><g transform="translate(32 342)">
- <text x="0" y="0" text-anchor="start" fill="#ffffff" font-family="Arial,sans-serif" font-size="23" font-weight="600">High flyer</text><text x="367" y="0" text-anchor="middle" fill="#a0eaff" font-family="Arial,sans-serif" font-size="22" font-weight="600">423 / 700</text><text x="736" y="0" text-anchor="end" fill="#ffdb96" font-family="Arial,sans-serif" font-size="22" font-weight="600">277 XP left</text>
+ <text x="0" y="0" text-anchor="start" fill="#ffffff" font-family="Arial,sans-serif" font-size="23" font-weight="600">High flyer</text><text x="367" y="0" text-anchor="middle" fill="#a0eaff" font-family="Arial,sans-serif" font-size="22" font-weight="600">438 / 700</text><text x="736" y="0" text-anchor="end" fill="#ffdb96" font-family="Arial,sans-serif" font-size="22" font-weight="600">262 XP left</text>
  <rect width="736" height="11" y="13" rx="5" fill="#839cbb" opacity=".28"/>
- <rect width="444.7542857142857" height="11" y="13" rx="5" fill="url(#rim)"/></g>
+ <rect width="460.5257142857143" height="11" y="13" rx="5" fill="url(#rim)"/></g>
    
    <rect x="3" y="3" width="794" height="386" rx="23" fill="none" stroke="url(#rim)" opacity=".74" stroke-width="3"/>
    
