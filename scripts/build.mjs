@@ -90,7 +90,7 @@ const light=[0,2,7,43,65][artDay%5],dark=[3,6,40][artDay%3]
 const wall=[0,3,7,40,2,6,65,43][artDay%8]
 const portraitDay=light===2?7:2,portraitNight=dark===40?6:40
 const extras=[0,2,3,6,7,40,43,65].filter(id=>![light,dark,portraitDay,portraitNight,wall].includes(id))
-const secret=extras[artDay%extras.length]
+const secret=extras[Math.floor(Math.abs(Math.sin(artDay*491.7))*extras.length)%extras.length]
 const pick=[0,2,7,3,6,40,43,65].filter(x=>x!==light&&x!==dark&&x!==wall&&x!==secret).sort((a,b)=>Math.sin(artDay*31+a*73)-Math.sin(artDay*31+b*73)).slice(0,4)
 function palette(id){
  const path='assets/gallery/sky'+id+'.webp'
@@ -268,7 +268,312 @@ function pixel(str,x,y,size,fill,center=false){
  }
  return `<path d="${d}" transform="translate(${x-(center?(6*str.length-1)*size/2:0)} ${y}) scale(${size})" fill="${fill}" shape-rendering="crispEdges"/>`
 }
+// Four stops on the island railway. Each landscape shares the same horizon, rail and sea level.
+function railway(night,index){
+  const fill=(color,d)=>'<path fill="'+color+'" d="'+d+'"/>'
+  const block=(x,y,w,h)=>'M'+x+' '+y+'h'+w+'v'+h+'h-'+w+'Z'
+  const rect=(x,y,w,h,c)=>fill(c,block(x,y,w,h))
+  const group=(x,y,body,extra='')=>'<g transform="translate('+x+' '+y+')" '+extra+'>'+body+'</g>'
+  const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+  const grad=(id,colors)=>'<linearGradient id="'+id+'" x2="0" y2="1">'+colors.map((c,i)=>'<stop offset="'+i/(colors.length-1)+'" stop-color="'+c+'"/>').join('')+'</linearGradient>'
+  const ink=night?'#101733':'#293456',shadow=night?'#213660':'#4c6293',steel=night?'#51628d':'#8498bd'
+  const cream=night?'#fff2c1':'#fffdf2',lit=night?'#ffdc83':'#fff6bb',coral=night?'#f47695':'#e7556c'
+  const sky=night?['#161944','#41488a','#876ab0','#ffaeab']:['#66b6f5','#a3e5ff','#ffedd4']
+  const sea=night?['#495d9c','#214476','#192549']:['#66c8e5','#319fcb','#176a99']
+  const cloud=night?'#8f81ba':'#fffdf5',mist=night?'#8665a5':'#b3bede',ridge=night?'#574e95':'#88add3'
+  const fern=night?'#1c4163':'#147b83',leaf=night?'#30717e':'#44afa0',bud=night?'#79d9be':'#9de39e'
+  const halo=night?'#ffdb89':'#fff9aa',sunX=[242,87,133,339][index]
+  const cross='M-1-3H1V-1H3V1H1V3H-1V1H-3V-1H-1Z'
+  // A static, fully populated scene remains when CSS animation is unavailable or disabled.
+  const motion='<style>@media (prefers-reduced-motion:no-preference){'+
+    '.express{animation:ride 22s linear -'+[10,8,14,12][index]+'s infinite}'+
+    '.cirrus{animation:drift 18s ease-in-out infinite alternate}'+
+    '.ripple{animation:foam 6s ease-in-out infinite alternate}'+
+    '.lamp{animation:glow 3s ease-in-out infinite alternate}'+
+    '.petal{animation:fall 8s linear infinite}.later{animation-delay:-4s}'+
+    '}@keyframes ride{from{transform:translateX(-172px)}to{transform:translateX(484px)}}'+
+    '@keyframes drift{from{transform:translateX(-9px)}to{transform:translateX(10px)}}'+
+    '@keyframes foam{from{opacity:.76;transform:translateX(-3px)}to{opacity:.37;transform:translateX(3px)}}'+
+    '@keyframes glow{from{opacity:.34}to{opacity:1}}'+
+    '@keyframes fall{0%{opacity:0;transform:translate(0,-7px)}25%{opacity:1}80%{opacity:.86}100%{opacity:0;transform:translate(30px,33px)}}</style>'
+  let line='<svg xmlns="http://www.w3.org/2000/svg" width="960" height="120" viewBox="0 0 480 60">'+motion+
+    '<defs>'+grad('sky',sky)+grad('water',sea)+'<clipPath id="edge"><rect width="480" height="60" rx="6"/></clipPath></defs><g clip-path="url(#edge)" shape-rendering="crispEdges">'
+  line+=rect(0,0,480,34,'url(#sky)')+rect(0,34,480,26,'url(#water)')
+  line+=group(sunX,15,'<circle r="14" fill="'+halo+'" opacity=".19"/><circle r="11" fill="'+halo+'" opacity=".29"/>'+
+    fill(cream,'M-3-8H3V-7H5V-6H6V-5H7V-3H8V3H7V5H6V6H5V7H3V8H-3V7H-5V6H-6V5H-7V3H-8V-3H-7V-5H-6V-6H-5V-7H-3Z')+
+    (night?fill('#edd7cb','M-5-3h2v2h-2ZM1 4h3v1H1ZM3 1h2v1H3Z'):''))
+  if(night)line+='<g class="lamp">'+fill('#e5f9ff',repeat(64,i=>block((143*i+index*53)%480,2+(i*17)%25,1,1)))+
+    repeat(5,i=>group(45+i*98+index*4,5+(i*7+index)%11,fill(i%2?cream:'#84e5ff',cross)))+'</g>'
+  const puff='M0 0v-1h8v-2h7v-2h4v-3h8v1h6v3h4v2h8v1h10v1Z'
+  line+='<g class="cirrus" opacity="'+(night?'.43':'.87')+'">'+repeat(6,i=>group(9+i*79,12+(i*7+index*9)%15,
+    fill(cloud,puff)+rect(8,2,18,1,cloud)+rect(29,2,5,1,cloud)))+'</g>'
+  // Distant hills are stepped contours. Their endpoints meet from one strip to the next.
+  for(let j=0;j<2;j++)line+=fill(j?ridge:mist,repeat(120,i=>{
+    const a=(index*120+i)*Math.PI/240
+    const h=Math.round((j?4:7)+Math.sin(a*12+j)*2.5+Math.sin(a*31+j)*1.1)
+    return block(4*i,34-h,4,h)
+  }))
+  line+=rect(0,34,480,1,night?'#c291c0':'#e0faf9')
+  line+='<g class="ripple">'+fill(night?'#9da6e1':'#c6faff',repeat(100,i=>block(i*149%481,35+(i*11)%25,2+i*7%12,1)))+
+    fill(halo,repeat(12,i=>block(sunX-10+(i*5)%13,35+2*i,10+i%6,1)))+'</g>'
+  function boat(x,y,color){
+    return group(x,y,fill(ink,'M-10-2h21l-4 4H-6Z M0-19h1V0H0Z')+fill(cream,'M-1-17V-4H-9Z')+
+      fill(color,'M2-15V-4H9Z M0-20h7L0-17Z')+rect(-5,3,11,1,cloud))
+  }
+  function town(x,width,count){
+    return repeat(count,i=>{
+      const w=width-2,h=7+(i*29+index)%12,roof=i%3
+      return group(x+width*i,36-h,rect(0,0,w,h,night?'#364676':'#eac1b8')+rect(w-4,0,4,h,night?'#202b57':'#a88cab')+
+        fill([shadow,coral,fern][roof],'M-1 1V-1H1V-3H3V-4H'+(w-3)+'V-3H'+(w-1)+'V-1H'+(w+1)+'V1Z')+
+        fill(night?lit:shadow,repeat(2,j=>block(2+j*4,3,2,3)))+rect(4,h-4,3,4,shadow))
+    })
+  }
+  function headland(x,y,w){
+    return group(x,y,fill(shadow,'M0 5V3H6V1H15V0H'+(w-11)+'V2H'+(w-6)+'V4H'+w+'V6H0Z')+
+      rect(10,2,w-20,2,fern)+rect(15,0,w-33,2,leaf))
+  }
+  function tree(x,y,s){
+    const dark=night?'#6f477e':'#b5608e',mid=night?'#b9639f':'#ed86ab',light=night?'#f6afcf':'#ffbed0'
+    const bunch=(u,v)=>group(u,v,fill(dark,'M-12-2h2v-4h6v-3h8v2h6v3h3v7h-4v3h-6v1h-9v-2h-5Z')+
+      fill(mid,'M-12-3h2v-4h6v-3h8v2h6v4h2v4h-4v3h-7v-2h-7v2h-5Z')+
+      fill(light,'M-10-3v-3h6v-3h7v2h6v2h-8v2h-4v-2h-3v2Z M3-1h3v2H3Z')+rect(-4,-6,4,1,'#ffdfd1'))
+    return group(x,y,'<g transform="scale('+s+')">'+fill(ink,'M-4 0L-2-9L-6-20L-4-21L0-14L7-24H9L2-10L4 0Z M0-8L-14-15V-17L0-12Z')+
+      bunch(-10,-23)+bunch(10,-20)+bunch(1,-30)+bunch(-18,-17)+'</g>')
+  }
+  if(index===0){
+    // A striped light keeps watch over the ferry port.
+    line+=headland(35,34,89)+boat(171,39,coral)+boat(344,38,'#f7a04b')+town(386,15,5)+headland(371,35,100)
+    line+=group(78,34,fill(cream,'M-8 0V-6H-6V-15H-5V-20H5V-15H6V-6H8V0Z')+
+      fill(coral,'M-6-15H6V-9H-6ZM-8-4H8V0H-8ZM-7-26V-28H-4V-30H3V-28H6V-26Z')+
+      fill(ink,'M-8-21H8V-18H-8ZM-5-27H5V-21H-5ZM-1-32H0V-29H-1ZM-2-5H2V0H-2Z')+
+      '<g class="lamp">'+rect(-3,-26,6,5,lit)+'<path d="M3-25L49-30V-17L3-22Z" fill="'+lit+'" opacity=".28"/></g>')
+    line+=tree(21,45,.69)
+  }else if(index===1){
+    // Glass towers and a coral radio mast.
+    const skyline=night?['#333777','#404e96','#243562']:['#7496c5','#5892b5','#626ca3']
+    for(let j=0;j<2;j++){
+      const count=j?20:31
+      line+=repeat(count,i=>{
+        const step=j?22:15,w=step-2,x=i*step+9+j*12,h=8+(i*17+9*j)%(j?13:22),y=36-h
+        if((x>49&&x<112)||(x>314&&x<365))return ''
+        return group(x,y,rect(0,0,w,h,skyline[(i+j)%3])+rect(3,-2,5,2,steel)+rect(w-4,0,4,h,j?shadow:steel)+
+          fill(night?(i%2?lit:'#96e9fb'):'#bfddf2',repeat(Math.floor((h-1)/4),k=>repeat(j?3:2,l=>
+            (k*7+l*3+i*5)%6===0?'':block(2+l*(j?5:3),2+k*4,j?3:2,2)))))
+      })
+    }
+    line+=group(343,37,fill(coral,'M-13 0L-4-14L-2-23H2L4-14L13 0H9L0-14L-9 0Z M-1-32H1V-19H-1Z M-9-6H9V-4H-9Z')+
+      fill(cream,'M-6-13H6V-11H-6ZM-1-28H1V-26H-1Z')+rect(-6,-21,12,5,ink)+rect(-5,-20,10,2,lit)+
+      '<g class="lamp">'+rect(-1,-34,2,2,'#ff6688')+'</g>')
+    line+=boat(85,40,'#7affdf')
+  }else if(index===2){
+    // Blossoms frame the snow cap and the lakeside gate.
+    line+=fill(night?'#544d96':'#779ac2','M177 34L213 20L231 6H247L267 22L301 34Z')+
+      fill(night?'#454287':'#6691ae','M240 6H247L267 22L301 34H266Z')+
+      fill(night?'#cac9f0':'#fff6f4','M214 20L231 6H247L265 20L250 15L250 20L239 14L233 18L228 15Z')
+    line+=headland(99,35,87)+group(143,35,fill(coral,'M-11 0V-20H-8V0ZM8 0V-20H11V0ZM-15-15H15V-12H-15ZM-16-21H16V-18H-16Z')+
+      fill(ink,'M-18-24H-14V-23H14V-24H18V-21H-18Z M-3-18H3V-13H-3Z')+rect(-1,-18,2,4,lit))
+    line+=rect(0,36,480,7,fern)+rect(0,36,480,1,leaf)
+    line+=tree(15,40,.72)+tree(99,41,.68)+tree(57,41,.95)+tree(337,41,.70)+tree(390,40,.98)+tree(447,39,.74)
+    line+=repeat(2,j=>'<g class="petal'+(j?' later':'')+'">'+fill('#ffdae0',repeat(29,i=>block(i*137%470,(i*23+j*7)%19,2,1)))+'</g>')
+  }else{
+    // The last span faces the home island.
+    line+=boat(51,39,'#ff9a92')+headland(358,35,105)+town(380,15,4)+tree(449,37,.74)
+    line+=fill(steel,'M78 32H287V35H78Z M105 13H109V37H105ZM254 13H258V37H254Z')+
+      '<path d="M62 32Q96 28 107 12Q182 42 256 12Q272 26 303 32" fill="none" stroke="'+shadow+'" stroke-width="1.5"/>'+
+      fill(shadow,repeat(15,i=>{const y=Math.round(27-14*((i-7)/7)**2);return block(111+10*i,y,1,32-y)}))+
+      rect(103,10,8,3,cream)+rect(252,10,8,3,cream)+rect(105,7,4,3,coral)+rect(254,7,4,3,coral)
+  }
+  if(!night)line+='<g class="cirrus">'+repeat(3,i=>group([283,51,278,315][index]+i*11,9+(i%2)*5,fill(shadow,'M0 0h2v1h2V0h2v1H4v1H2V1H0Z')))+'</g>'
+  // The viaduct, catenary and rails share a fixed datum across all four stops.
+  line+=fill(shadow,repeat(8,i=>block(26+60*i,51,9,9)))+fill(steel,repeat(8,i=>block(26+60*i,51,3,9)+block(23+60*i,51,15,3)))+
+    rect(0,47,480,4,ink)+rect(0,49,480,1,steel)+rect(0,51,480,1,shadow)+fill(lit,repeat(24,i=>block(i*20+9,49,2,1)))
+  line+='<g opacity=".65">'+rect(0,27,480,1,shadow)+repeat(3,i=>group(24+160*i,24,fill(ink,'M0 0H2V23H0Z M-3 2H12V3H-3Z M2 10L10 3H8L2 8Z')))+'</g>'
+  const trainWhite=night?'#ccdeee':'#fffaf0',band='#36b9bf',glass=night?'#ffd990':'#5aa0c7'
+  function car(i){
+    const windowRow=repeat(5,j=>group(10+7*j,4,rect(0,0,6,5,ink)+rect(1,0,4,4,glass)+rect(1,0,2,1,cream)+
+      ((i+j)%3===1?rect(3,2,2,2,shadow):'')))
+    return group(i*54,0,fill(ink,'M0 4H2V2H50V4H52V15H0Z M4 14H12V17H4ZM40 14H48V17H40Z M10 0H20V2H10ZM31 0H40V2H31Z')+
+      rect(1,3,50,10,trainWhite)+rect(1,9,50,2,band)+rect(1,12,50,1,coral)+windowRow+
+      repeat(2,j=>group(4+j*42,4,rect(0,0,4,9,steel)+rect(1,0,2,4,ink)+rect(1,5,2,3,trainWhite))))
+  }
+  const train=rect(0,8,160,5,ink)+repeat(3,car)+fill(ink,'M69 0L74-3H83L78 0H76L80-2H75L72 0Z M157 2H161L167 9V15H157Z')+
+    fill(trainWhite,'M157 3H160L165 9V13H157Z')+fill(shadow,'M157 4H160L164 9H157Z')+rect(157,9,7,2,band)+rect(163,11,3,2,lit)+rect(0,11,3,2,coral)
+  line+=group(0,30,group([122,68,201,155][index],0,train,'class="express"'))
+  line+=repeat(8,i=>group(17+i*63,52,fill(fern,'M0 8V6H4V3H7V5H11V2H15V4H20V6H24V8Z')+
+    fill(leaf,'M5 4h2v2H5ZM11 1h4v2h-4ZM18 4h2v2h-2Z')+rect(10,6,2,1,bud)+rect(14,4,2,2,index===2?'#ffb8d1':lit)))
+  return line+'</g></svg>'
+}
+// The open-water crossing. All motion is opt-in, with a composed still frame.
+function islandReef(night){
+ const n=!!night
+ const repeat=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('')
+ const path=(fill,d,attrs='')=>`<path fill="${fill}" d="${d}" ${attrs}/>`
+ const place=(x,y,art,scale=1)=>`<g transform="translate(${x} ${y}) scale(${scale})">${art}</g>`
+ const box=(x,y,w,h,c)=>path(c,`M${x} ${y}h${w}v${h}h-${w}Z`)
+ const motion=(name,body,delay=0)=>`<g class="${name}" style="animation-delay:-${delay}s">${body}</g>`
+ const gradient=(id,colors)=>`<linearGradient id="${id}" x2="0" y2="1">${colors.map((color,i)=>`<stop offset="${i/(colors.length-1)}" stop-color="${color}"/>`).join('')}</linearGradient>`
+ const ink=n?'#090e33':'#122554',shore=n?'#111951':'#1e4477',far=n?'#23326a':'#266ea5'
+ const ray=n?'#89c9ff':'#f4fff4',mint=n?'#50ffde':'#83f8da',rose=n?'#fa83ca':'#ff8288',lilac=n?'#b797ff':'#b9abff',gold='#ffe69a'
+ const shine='M-1-4H1V-1H4V1H1V4H-1V1H-4V-1H-1Z'
+ const pulse=(x,y,c,i)=>place(x,y,motion('shine',path(c,shine),i),i%2?.6:1)
+ const aura=(x,y,s,c)=>place(x,y,path(c,'M-12-6H-9V-9H-6V-12H6V-9H9V-6H12V6H9V9H6V12H-6V9H-9V6H-12Z','opacity=".09"'),s)
+ const css=`<style>
+ @media (prefers-reduced-motion:no-preference){
+ .swim{animation:dive 17s ease-in-out infinite}
+ .tail{animation:swing 4.6s ease-in-out infinite}
+ .fin{animation:stroke 4.6s ease-in-out infinite}
+ .current{animation:drift 12s ease-in-out infinite}
+ .light{animation:drift 27s ease-in-out infinite reverse}
+ .jelly{animation:paddle 6s ease-in-out infinite}
+ .bell{animation:breathe 3s ease-in-out infinite}
+ .tendril{animation:sway 3s ease-in-out infinite alternate}
+ .bubbles{animation:rise 13s linear infinite}
+ .shine{animation:twinkle 4.5s ease-in-out infinite alternate}
+ @keyframes dive{0%,100%{transform:translate(-12px,4px) rotate(-2deg)}50%{transform:translate(10px,-5px) rotate(2deg)}}
+ @keyframes swing{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(13deg)}}
+ @keyframes stroke{0%,100%{transform:rotate(6deg)}50%{transform:rotate(-14deg)}}
+ @keyframes drift{0%,100%{transform:translate(-9px,1px)}50%{transform:translate(10px,-1px)}}
+ @keyframes paddle{0%,100%{transform:translate(0,4px)}25%{transform:translate(2px,-5px)}55%{transform:translate(-1px,-1px)}75%{transform:translate(-3px,-7px)}}
+ @keyframes breathe{0%,100%{transform:scale(1,.92)}40%{transform:scale(.87,1.1)}}
+ @keyframes sway{from{transform:skewX(-7deg)}to{transform:skewX(9deg)}}
+ @keyframes rise{0%{transform:translate(0,134px);opacity:0}15%,87%{opacity:.8}50%{transform:translate(4px,61px)}100%{transform:translate(0,-8px);opacity:0}}
+ @keyframes twinkle{from{opacity:.25}to{opacity:1}}
+ }</style>`
+ let art=`<svg xmlns="http://www.w3.org/2000/svg" width="880" height="275" viewBox="0 0 880 275" role="img" aria-label="A whale glides past luminous jellyfish over a coral reef">${css}<defs>
+ ${gradient('tide',n?['#28618e','#134178','#202d67','#111044']:['#5de0ee','#2aaacc','#237aba','#234080'])}
+ ${gradient('back',n?['#7f9ffc','#3e61bd','#2d3b84']:['#559cea','#2b68b0','#284287'])}
+ <linearGradient id="rays" x2="0" y2="1"><stop stop-color="${ray}" stop-opacity=".38"/><stop offset="1" stop-color="${ray}" stop-opacity="0"/></linearGradient>
+ <clipPath id="frame"><rect width="440" height="137.5" rx="10"/></clipPath>
+ </defs><g transform="scale(2)" clip-path="url(#frame)" shape-rendering="crispEdges">`
+ art+=box(0,0,440,138,'url(#tide)')
+ art+=motion('light',path('url(#rays)','M94 -4H150L32 131H12ZM155-4H165L52 132H33ZM196-4H235L125 145H97ZM278-4H307L239 130H199ZM317-4H326L269 131H250ZM367-4H442L396 135H346Z'))
+ art+=path(ray,repeat(44,i=>`M${i*71%443} ${i*11%15}h${4+i%17}v${i%2+1}h-${4+i%17}Z`),'opacity=".32"')
+ art+=path(ray,repeat(118,i=>`M${i*97%440} ${7+i*77%104}h1v1h-1Z`),'opacity=".58"')
+ // Stepped, layered ridges leave a light channel in the center.
+ const ridge=(color,y,b)=>path(color,repeat(30,i=>{
+  const h=Math.floor(Math.abs(i-14)*1.65)+i*17%10
+  return `M${i*15-5} ${y-h}h4v-${3+i*b%9}h11v${i*b%9}h5V140h-20Z`
+ }))
+ art+=ridge(far,116,5)
+ const kelp='M-1 0V-9H-4V-16H-7V-24H-4V-21H-2V-15H0V-28H-2V-38H0V-35H2V-31H3V-19H6V-26H9V-18H7V-15H4V-9H2V0Z'
+ art+=repeat(21,i=>place(i*71%440,111-(i*7%13),path(shore,kelp),.52+(i%6)/12))+ridge(shore,130,11)
+ const tiny='M-6-3H-4V-2H-2V-1H0V-2H5V-1H7V1H5V2H0V1H-2V2H-4V3H-6Z'
+ art+=motion('current',repeat(9,i=>place(34+i*31%74,42+i*11%34,path(n?'#7baedf':'#195e97',tiny),.42+i%3*.12)),4)
+ // The fluke and near flipper pivot independently of the whale's center of mass.
+ const tail=path(ink,'M6-5H-5V-8H-10V-14H-14V-20H-18V-24H-25V-27H-38V-24H-34V-19H-31V-13H-27V-9H-23V-6H-18V-4H-29V-1H-34V3H-37V8H-40V11H-24V9H-17V6H-12V3H-6V4H6Z')+
+  path('#4168bc','M4-3H-7V-6H-12V-13H-16V-19H-21V-22H-28V-24H-34V-21H-31V-15H-27V-11H-22V-8H-16V-5H-13V-2H-27V0H-31V4H-34V7H-24V6H-17V3H-12V1H4Z')+
+  path('#87dafa','M-35-25H-26V-23H-20V-21H-17V-19H-24V-21H-30V-23H-35ZM-32 3H-28V0H-18V2H-25V4H-32Z')
+ const flipper=path(ink,'M-8-4H12V6H9V10H4V14H-1V18H-10V21H-19V23H-36V20H-30V16H-24V11H-17V7H-12V2H-8Z')+
+  path('#4771be','M-6-4H10V5H6V9H2V13H-5V16H-15V19H-27V17H-22V13H-15V8H-10V4H-6Z')+
+  path('#78cbe9','M-25 16H-21V12H-15V7H-10V2H-6V6H-9V10H-13V13H-19V17H-25Z')
+ const whale=place(-68,-3,motion('tail',tail))+
+  path(ink,'M-71-9H-59V-12H-51V-16H-44V-19H-34V-22H-29V-28H-33V-32H-38V-34H-27V-32H-20V-28H-15V-25H-4V-27H12V-29H50V-27H61V-24H69V-20H74V-14H78V-8H81V5H79V11H75V16H69V20H61V24H50V27H14V25H0V22H-13V19H-22V16H-31V13H-39V10H-47V7H-56V4H-63V2H-71Z')+
+  path('url(#back)','M-72-7H-58V-10H-50V-14H-42V-17H-33V-20H-27V-28H-30V-31H-26V-29H-21V-26H-16V-23H-3V-25H13V-27H49V-25H60V-22H68V-18H72V-13H76V-7H79V5H76V10H72V15H66V18H58V22H47V24H16V22H1V20H-12V17H-21V14H-30V11H-38V8H-46V5H-54V2H-62V0H-72Z')+
+  path('#86d9ff','M-56-11H-49V-14H-42V-17H-33V-19H-24V-21H-14V-23H-2V-25H13V-27H48V-25H59V-23H66V-21H69V-19H61V-21H48V-23H18V-22H-1V-20H-15V-18H-31V-16H-39V-13H-47V-10H-56Z')+
+  path(n?'#bde5ff':'#d9f9ff','M-47 4H-33V7H-21V9H-8V11H7V13H39V11H54V9H67V7H77V11H73V15H68V18H60V22H49V25H15V23H1V20H-12V17H-21V14H-30V11H-38V8H-45Z')+
+  path('#74b2df','M19 15H22V19H27V21H21V18H19ZM29 15H32V19H36V22H32V20H29ZM40 14H43V18H47V21H43V19H40ZM51 13H54V16H58V18H54V17H51Z')+
+  path(ink,'M55 4H59V6H71V4H79V7H72V9H58V7H55Z M41 0V-4H45V-6H51V-4H53V2H51V4H44V2H41Z')+
+  box(45,-4,3,3,'#fff')+box(49,1,2,1,mint)+box(34,3,7,2,'#fbafbf')+
+  path('#a9ebff','M-18 -12h5v3h-5ZM-10-15h7v4h-7ZM2-11h4v3h-4ZM-2-6h4v3h-4ZM17-18h9v2h-9ZM28-18h4v2h-4ZM62-12h5v3h-5Z')+
+  pulse(10,-16,gold,1)+place(9,9,motion('fin',flipper))
+ art+=place(206,58,motion('swim',whale))
+ const fish=(x,y,c,s,flip,i)=>place(x,y,motion('current',`<g transform="scale(${flip?-1:1} 1)">`+path(ink,'M-10-5H-8V-3H-5V-2H-3V-4H1V-5H6V-3H9V-1H11V2H9V4H6V5H0V4H-4V2H-6V3H-8V5H-10Z')+path(c,'M-9-3H-7V-1H-3V-3H1V-4H6V-2H8V0H10V1H8V3H5V4H0V3H-3V1H-7V3H-9Z')+box(1,-4,2,8,'#fff4df')+box(6,-1,2,2,ink)+'</g>',i),s)
+ art+=fish(75,82,gold,.92,false,2)+fish(103,92,rose,.7,false,4)+fish(106,70,mint,.58,false,1)+fish(325,90,gold,.83,true,2)+fish(311,101,rose,.56,true,1)
+ function jelly(x,y,s,c,i){
+  const cap='M-14 2V-5H-12V-9H-9V-12H-5V-14H5V-12H9V-9H12V-5H14V2H10V4H6V2H2V4H-2V2H-6V4H-10V2Z'
+  const bell=motion('bell',path(c,cap,'opacity=".83"')+path('#fff','M-10-6H-8V-9H-5V-11H1V-9H-3V-7H-6V-4H-10Z M6-8h2v2H6Z','opacity=".76"')+
+    path('#fff6f1','M-14 0H-10V2H-6V0H-2V2H2V0H6V2H10V0H14V2H10V4H6V2H2V4H-2V2H-6V4H-10V2H-14Z'),i)
+  return place(x,y,motion('jelly',aura(0,-5,1.8,c)+aura(0,-5,1.35,c)+repeat(5,j=>place(-10+5*j,1,motion('tendril',path(j%2?c:'#fff8ee',`M0 0H2V6H4V12H2V17H0V${18+j*2}H-1V15H1V10H2V8H0Z`,'opacity=".84"'),j*.75)))+bell,i),s)
+ }
+ art+=jelly(371,39,1.1,lilac,4)+jelly(327,51,.73,rose,1)+jelly(407,57,.59,mint,2)+jelly(60,26,.6,n?mint:lilac,2)
+ const air=path('none','M-2-3H2V-2H3V2H2V3H-2V2H-3V-2H-2Z','stroke="#b8f6ff" stroke-width=".8"')+box(-2,-2,2,1,'white')
+ art+=repeat(17,i=>place([33,95,141,255,296,346,390][i%7]+i*11%17,0,`<g transform="translate(0 ${16+i*29%99})" class="bubbles" style="animation-delay:-${i*.72}s">${place(0,0,air,.48+(i*17%7)/10)}</g>`))
+ // Lit tips on the branching corals and trumpet sponges frame the floor.
+ art+=path(ink,'M0 93H17V101H31V108H48V111H71V116H97V119H125V125H155V131H191V134H277V129H325V123H354V116H368V107H402V99H419V85H440V138H0Z')
+ const branches='M-3 0V-14H-11V-18H-15V-27H-13V-31H-10V-22H-7V-17H-3V-29H-6V-34H-9V-41H-5V-36H-2V-32H1V-44H5V-33H8V-37H12V-30H9V-27H2V-18H6V-21H10V-26H15V-18H12V-15H9V-11H2V0Z'
+ const coral=(x,y,c,s)=>place(x,y,aura(0,-25,1.5,c)+path(c,branches)+path('#fff4de','M-13-31h3v3h-3ZM-9-41h4v3h-4ZM1-44h4v4H1ZM8-37h4v3H8ZM10-26h5v3h-5Z')+pulse(3,-45,'#fff',x%6),s)
+ art+=[[15,102,rose,1.22],[47,115,mint,.68],[118,130,lilac,.58],[181,138,mint,.52],[280,137,rose,.32],[358,126,mint,.74],[395,113,rose,.69],[423,105,lilac,1.15]].map(a=>coral(...a)).join('')
+ art+=repeat(16,i=>{
+  const x=[7,27,35,57,83,91,147,167,247,271,319,340,375,389,410,435][i]
+  return place(x,138,path(i%2?'#127d92':'#1b697e',kelp)+path('#27b7b3','M-1-25h2v-9H0v-3h-1ZM-6-21h2v4h-2Z'),.55+Math.abs(225-x)/230+i%3*.19)
+ })
+ const sponge=(x,y,c)=>place(x,y,repeat(3,i=>place((i-1)*8,i===1?-8:0,box(-4,-11,8,18,shore)+box(-3,-11,3,17,c)+box(-5,-13,10,5,c)+box(-3,-12,6,2,ink))))
+ art+=sponge(56,127,gold)+sponge(133,137,rose)+sponge(306,133,lilac)+sponge(406,118,mint)
+ art+=path(ink,'M0 126H36V122H49V129H71V133H124V136H340V132H378V125H409V119H440V138H0Z')
+ art+=repeat(14,i=>pulse(i*97%427+7,101+i*19%33,i%2?gold:mint,i))
+ return art+'</g></svg>'
+}
+// Postage-stamp album with a distinct miniature for each public project.
+function islandPass(night,slugs){
+ const paper=night?'#162c4a':'#fff7e5',title=night?'#e1f7ff':'#213f63'
+ const ink='#192f52',white='#fffcf3',blue='#73b8ff',mint='#7cedd6',red='#fc728e',gold='#ffce6d',violet='#c5a8ff'
+ const swatches=night?
+  [['#123f4f','#97f3df','#226673'],['#48304a','#ffcad6','#703e59'],['#2a385f','#b5d9ff','#364f7e'],['#493949','#ffe29b','#745051'],['#39345b','#d9ceff','#534d7a']]:
+  [['#e2f6e8','#116661','#abe0d0'],['#ffe5dc','#9a384d','#ffbcb8'],['#e3effe','#20538a','#bcd6f3'],['#ffedb7','#824727','#f4ce87'],['#f3e3ff','#5a4483','#d7c2eb']]
+ const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const path=(fill,d)=>`<path fill="${fill}" d="${d}"/>`
+ const line=(color,d,w=1,dash='')=>`<path fill="none" stroke="${color}" stroke-width="${w}" ${dash?'stroke-dasharray="'+dash+'"':''} d="${d}"/>`
+ const rect=(x,y,w,h,fill)=>path(fill,`M${x} ${y}h${w}v${h}h-${w}Z`)
+ const pos=(x,y,b,t='')=>`<g transform="translate(${x} ${y})${t}">${b}</g>`
+ const label=(x,y,value,size,color,anchor='middle')=>`<text x="${x}" y="${y}" text-anchor="${anchor}" font-family="Arial,sans-serif" font-size="${size}" font-weight="700" fill="${color}">${value}</text>`
+ const box=(x,y,w,h,c)=>rect(x,y,w,h,ink)+rect(x+1,y+1,w-2,h-2,c)
+ const gem=(x,y,c)=>pos(x,y,path(c,'M-1-2h2v1h1v2h-1v1h-2v-1h-1v-2h1Z'))
+ const twinkle=(x,y,c)=>pos(x,y,path(c,'M-1-3h2v2h2v2h-2v2h-2v-2h-2v-2h2Z'))
+ const folder=(x,y,c)=>pos(x,y,path(ink,'M0 0h5v1h5v7H0Z')+path(c,'M1 1h3v1h5v5H1Z')+rect(1,3,8,1,white))
+ const monitor=(c)=>rect(9,11,4,4,ink)+rect(6,15,10,1,ink)+box(1,1,20,12,c)
+ const wave=path(night?mint:ink,'M5 11h2v3H5ZM8 11h2v4H8ZM12 11h2v4h-2ZM15 11h2v3h-2Z')
+ const stamp={
+  '24-hour-clock':['Clock',3,()=>{
+   const rim='M8 0h6v1h2v1h1v1h1v2h1v6h-1v2h-1v1h-1v1h-2v1H8v-1H6v-1H5v-1H4v-2H3V5h1V3h1V2h1V1h2Z'
+   return path(ink,rim)+pos(11,8,pos(-11,-8,path(gold,rim)),' scale(.88)')+pos(11,8,pos(-11,-8,path(white,rim)),' scale(.73)')+
+    path(ink,'M6 5h2v1h1v1h2V6h1V5h1V4h1V3h1v2h-1v1h-1v1h-1v2H9V8H8V7H7V6H6Z')+
+    rect(11,9,1,4,red)+rect(10,7,2,2,red)
+  }],
+  'Gomoku':['Gomoku',1,()=>box(3,0,16,16,gold)+line('#ad6b45',times(5,i=>`M${5+i*3} 1v14M4 ${2+i*3}h14`),.35)+gem(8,5,white)+gem(11,5,ink)+gem(14,8,white)+gem(11,8,ink)+gem(8,11,ink)+gem(11,11,white)+rect(10,7,1,1,blue)],
+  'Image-Viewer':['Viewer',2,()=>box(6,0,15,13,violet)+box(1,3,17,13,white)+rect(3,5,13,8,blue)+rect(12,6,2,2,gold)+path('#246675','M3 13v-2h2V9h2V7h2v2h2v2h2v2Z')+path(mint,'M8 13v-1h3v-2h2V9h1v2h2v2Z')],
+  'Keyboard-Test':['Keys',4,()=>box(0,2,22,13,white)+times(3,i=>times(7,j=>box(1+j*3,3+i*3,3,3,i===1&&j<4?red:(i+j)%2?mint:blue)))+box(4,12,14,2,white)+rect(5,12,12,1,gold)+rect(1,12,2,2,ink)+rect(19,12,2,2,ink)],
+  'Lan-Drop':['LAN Drop',0,()=>folder(0,0,mint)+folder(12,8,blue)+path(night?white:ink,'M12 2h4V0h1v1h1v1h1v2h-1v1h-1v1h-1V4h-4ZM10 12H6v-2H5v1H4v1H3v2h1v1h1v1h1v-2h4Z')],
+  'Mac-desktop-web':['Desktop',2,()=>monitor(blue)+box(3,3,11,8,white)+rect(4,4,9,1,red)+rect(4,6,2,4,violet)+box(9,6,10,7,gold)+rect(10,7,8,1,white)+rect(11,9,4,2,mint)],
+  'message-board':['Messages',1,()=>box(1,0,14,9,white)+path(ink,'M3 9v3h1v-1h1v-1h1V9Z')+rect(3,2,9,1,blue)+rect(3,5,3,1,blue)+box(7,6,14,8,mint)+path(ink,'M16 14v1h1v1h2v-2Z')+path(red,'M11 8h2v1h1V8h2v2h-1v1h-1v1h-1v-1h-1v-1h-1Z')],
+  'Minimal-Player':['Player',3,()=>box(2,1,18,14,white)+rect(3,2,16,9,ink)+times(7,i=>rect(4+2*i,9-[2,4,2,6,5,2,4][i],1,[2,4,2,6,5,2,4][i],i%2?red:mint))+rect(4,12,14,1,violet)+rect(4,12,6,1,blue)+rect(9,11,2,3,red)],
+  'Minimalist-Drawing-Board':['Drawing',4,()=>box(1,1,16,14,white)+rect(2,2,14,2,blue)+rect(3,5,2,2,red)+rect(3,8,2,2,mint)+rect(3,11,2,2,gold)+pos(16,6,box(-2,-7,4,13,gold)+rect(-1,-6,2,2,red)+rect(-1,4,2,2,white)+rect(-1,6,2,2,ink),' rotate(40)')+rect(7,12,4,1,ink)],
+  'NIT-University-Life-Simulator':['Campus',0,()=>box(1,7,20,9,red)+times(2,i=>times(2,j=>rect(3+i*13,9+j*3,3,2,white)))+box(7,4,8,12,white)+path(ink,'M5 6V5h2V4h2V3h1V0h1v3h2v1h2v1h2v1Z')+rect(11,0,4,2,red)+gem(11,9,blue)+rect(11,8,1,2,ink)+rect(10,9,1,1,ink)+rect(10,12,2,4,ink)],
+  'Portable-mini-air-conditioner':['Mini AC',2,()=>box(0,1,22,9,white)+rect(1,2,20,1,'#c7e3ff')+rect(3,7,16,2,ink)+rect(4,8,14,1,blue)+rect(16,4,3,1,mint)+wave+rect(5,11,1,2,blue)+rect(16,11,1,2,blue)],
+  'screencast-lite':['Cast',1,()=>monitor(violet)+rect(2,2,10,10,blue)+box(13,6,8,10,mint)+rect(15,14,4,1,ink)+path(white,'M5 4h1v1h2v1h2v2H8v1H6v1H5Z')+rect(14,8,5,3,blue)],
+  'Small-fan':['Desk Fan',0,()=>rect(10,9,2,6,ink)+box(6,13,10,3,white)+path(ink,'M8 0h6v1h2v2h1v6h-1v2h-2v1H8v-1H6V9H5V3h1V1h2Z')+pos(11,6,times(4,i=>`<g transform="rotate(${90*i})">${path(mint,'M0 0h-1v-2h-2v-2h1v-1h4v2H1v2H0Z')}</g>`)+gem(0,0,white)+rect(-1,-1,2,2,gold))],
+  'Windows-Blue-Screen-Update-Webpage':['Simulator',4,()=>monitor('#3383d4')+rect(5,8,12,2,ink)+rect(5,8,8,2,white)+rect(5,4,3,2,white)+rect(10,4,6,1,mint)]
+ }
+ const fallback=['Island',3,()=>gem(11,8,gold)+twinkle(11,8,ink)]
+ const count=slugs.length,rows=Math.ceil((count+1)/3),h=102+rows*200
+ const waveLines=times(3,i=>line(title,'M-108 '+(i*12)+'q18-9 36 0t36 0 36 0 36 0 36 0 36 0',2))
+ const seal=`<g opacity=".7">${pos(0,-12,waveLines)}<circle r="80" stroke="${title}" stroke-width="4" fill="${paper}"/><circle r="71" stroke="${title}" stroke-width="2" stroke-dasharray="4 4" fill="none"/></g>
+ ${label(0,-39,'ANAN',23,title)}
+ ${pos(0,-2,path(title,'M-30 24H30V9H25V5H22V1H19V-4H-19V1H-22V5H-25V9H-30ZM-18-3V-17H-10V-3ZM10-3V-17H18V-3Z')+rect(-17,6,7,8,paper)+rect(10,6,7,8,paper)+rect(-4,14,8,3,red)+twinkle(0,-15,night?gold:'#bd6d35'))}
+ ${label(0,52,'ISLAND',23,title)}`
+ const shapes=slugs.map((slug,i)=>{
+  const [name,shade,draw]=stamp[slug]||fallback
+  const [tint,dye,sky]=swatches[shade],x=144+256*(i%3),y=186+200*Math.floor(i/3)
+  return pos(x,y,`<g transform="rotate(${[-2,1,2,1,-1,-2][i%6]})">
+   <rect x="-117" y="-91" width="234" height="182" rx="8" fill="${tint}" stroke="${paper}" stroke-linecap="round" stroke-dasharray=".1 14" stroke-width="9"/>
+   <rect x="-108" y="-82" width="216" height="164" rx="4" fill="none" stroke="${dye}" stroke-width="2"/>
+   <rect x="-101" y="-75" width="202" height="113" rx="4" fill="${sky}"/>
+   ${label(-92,-53,String(i+1).padStart(2,'0'),19,dye,'start')}
+   ${pos(82,-57,twinkle(0,0,dye),' scale(2)')}
+   ${pos(-66,-67,draw(),' scale(6)')}
+   ${label(0,70,name,29,dye)}</g>`)
+ }).join('')
+ const dotted=`<pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="2" height="2" fill="${title}" opacity=".12"/></pattern>`
+ const medal=pos(144+256*(count%3),186+200*Math.floor(count/3),seal,' rotate(-8)')
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 ${h}" role="img" aria-label="Anan Island adventure passport">
+ <title>Adventure passport · ${count} project stamps</title>
+ <defs>${dotted}</defs><rect width="800" height="${h}" rx="23" fill="${paper}"/><rect width="800" height="${h}" rx="23" fill="url(#grid)"/>
+ <rect x="8" y="8" width="784" height="${h-16}" rx="19" fill="none" stroke="${title}" opacity=".45" stroke-width="2" stroke-dasharray="8 6"/>
+ ${pos(53,46,path(title,'M-23 0L-23-8L-9-4L2-10L-14-22L-7-24L13-16L21-20L27-20L30-16L28-12L5 2L5 20L-2 24L-7 8L-16 11Z'))}
+ ${label(101,57,'Adventure Passport',34,title,'start')+label(761,56,count+' stamps',26,title,'end')}
+ ${line(title,'M34 78H766',1,'5 6')}${shapes}${medal}</svg>`
+}
 function section(title,d,i){
+ themes("rail-"+i,night=>railway(night,i))
  const w=110+18*title.length,number='0'+(i+1),key=number+'-'+title.toLowerCase()
  const tone=['#86ede5','#ffce91','#d1b5fa','#ffb6cc'][i]
  write('profile/icon-'+i+'.svg',`${svgRoot} width="${w}" height="42" viewBox="0 0 ${w} 42">
@@ -276,7 +581,7 @@ function section(title,d,i){
  <path fill="${tone}" d="M7 6H49V36H7Z"/>${pixel(number,12,11,3,'#152a4b')}
  <path transform="translate(57 9)" d="${d}" fill="none" stroke="${tone}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
  ${pixel(title,91,11,3,'#ffffff')}</svg>`)
- return `<a name="${key}"></a>&nbsp;\n\n${divider}\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/icon-${i}.svg">`
+ return `<a name="${key}"></a>&nbsp;\n\n${pair('rail-'+i,['Harbor lighthouse','City skyline','Cherry blossoms','Coastal bridge'][i]+' · Anan Island Railway')}\n\n<img width="${Math.round(w*.86)}" alt="${number} ${title}" src="./profile/icon-${i}.svg">`
 }
 // A gold knot and a pair of blue ribbons echo the existing profile portrait.
 function opening(mark,hue){
@@ -839,13 +1144,26 @@ function thumbnail(n){
  try{return execFileSync('python3',['-c','import sys; from PIL import Image; im=Image.open(sys.argv[1]); im.thumbnail((560,360)); im.save(sys.stdout.buffer,"WEBP",quality=82)',path],{timeout:5000,stdio:['ignore','pipe','ignore']}).toString('base64')}
  catch{return fs.readFileSync(path).toString('base64')}
 }
-const reel=pick.map((n,i)=>`<image x="${i*320}" y="0" width="310" height="180" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,${thumbnail(n)}"/>`).join('')
-write('profile/reel.svg',`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 950 180"><defs><g id="strip">${reel}</g><clipPath id="mask"><rect width="950" height="180" rx="18"/></clipPath></defs><g clip-path="url(#mask)"><g><use xlink:href="#strip"/><use xlink:href="#strip" x="1280"/><animateTransform attributeName="transform" type="translate" values="0 0;-1280 0" dur="52s" repeatCount="indefinite"/></g></g></svg>`)
+// Each illustration is embedded once. A second use of the strip closes the loop.
+const reel=pick.map((n,i)=>`<image x="${i*320+5}" y="23" width="310" height="180" preserveAspectRatio="xMidYMid slice" xlink:href="data:image/webp;base64,${thumbnail(n)}"/>${textAt(i*320+300,219,'0'+(i+1),14,'#ffcf88')}`).join('')
+const sprockets=Array.from({length:4},(_,n)=>Array.from({length:12},(_,i)=>`<rect x="${n*320+9+i*24}" y="7" width="13" height="9" rx="2"/><rect x="${n*320+9+i*24}" y="210" width="13" height="9" rx="2"/>`).join('')).join('')
+write('profile/reel.svg',`${svgRoot} viewBox="0 0 960 226"><title>Anan Island · From the gallery</title>
+ <style>@media (prefers-reduced-motion:no-preference){.reel{animation:roll 52s linear infinite}}@keyframes roll{to{transform:translateX(-1280px)}}</style>
+ <defs><g id="strip"><g fill="#f6eddf">${sprockets}</g>${reel}</g><clipPath id="mask"><rect width="960" height="226" rx="12"/></clipPath></defs>
+ <g clip-path="url(#mask)"><rect width="960" height="226" fill="#10192d"/><g class="reel"><use xlink:href="#strip"/><use xlink:href="#strip" x="1280"/></g></g></svg>`)
 panel('guestbook',800,132,`${bubbles(5,780,120)}<g transform="translate(39 37)" stroke="${gold}" stroke-width="4" fill="none"><rect width="82" height="56" rx="6"/><path d="M2 4l39 29L80 4M3 52l26-26M79 52L53 26"/></g>
  ${textAt(158,60,'Sign my guestbook',34,highlight,'start')}${textAt(159,94,'What should I build next?',22,ice,'start',400)}
  <path d="M705 66h48m-20-20 20 20-20 20" stroke="${gold}" stroke-width="4" fill="none" stroke-linecap="round"/>`)
 const sprite=['..........b....b.','..........bb..bb.','b.........bbbbbb.','bb.......bwwwwwwb','.b.......bwbwwbwb','.bbbbbbbbbwwppwwb','..bwwwwwbbbbbbbb.','..bwwwwwwwccccb..','..bwwwwwwwwwwb...','..bbbbbbbbbbbb...']
 // Cat form follows observed lifetime contributions. Pace follows the last seven days.
+// Miso keeps the same scarf and outline when a seasonal accessory is equipped.
+const hat={
+ 'Christmas':['Santa cap','#e54568','M9 1V-1H10V-2H11V-3H12V-4H17V-3H18V-1H16V-2H15V-1H16V1Z','#fff8dc','M9 0H17V1H9ZM17-2H19V0H17Z'],
+ 'New Year':['Party hat','#9776fe','M10 1V-1H11V-3H12V-4H14V-3H15V-1H16V1Z','#ffdf88','M12-5H14V-4H12ZM11-2H15V-1H11ZM10 0H16V1H10Z'],
+ 'Lunar New Year':['Lantern cap','#df344d','M9 0V-2H10V-3H12V-4H14V-3H16V-2H17V0Z','#ffd475','M9 0H17V1H9ZM12-5H14V-4H12ZM12-2H14V0H12Z'],
+ 'GitHub Day':['Birthday cake','#fb86ad','M10 1V-2H16V1Z','#fff7b1','M10-2H16V-1H10ZM12-4H13V-2H12ZM14-4H15V-2H14Z']
+}[event]
+const holidayHat=hat?`<path d="${hat[2]}" fill="${hat[1]}"/><path d="${hat[4]}" fill="${hat[3]}"/>`:''
 function kitty(step,night){
  const scarf=['#7ad091','#38b9eb','#aa99ff','#ffb145'][step]
  const wool=night?'#f6fbff':'#fff8e8'
@@ -855,7 +1173,7 @@ function kitty(step,night){
  const leaves='<path d="M13 2V-1h-2V-3h2v2h1v-2h2v2h-2v3Z" transform="translate(0 0)" fill="#4aab79"/>'
  const bandana='<path d="M11 7H7V6H5V5H3V7H5V8H11Z" fill="#39b7df"/>'
  const outline=night?sprite.map((row,y)=>[...row].map((c,x)=>c==='.'?'':'M'+x+' '+y+'h1v1h-1Z').join('')).join(''):''
- return (night?'<path d="'+outline+'" fill="#8bcee9" stroke="#8bcee9" stroke-width=".52"/>':'')+body+(step<3?leaves:'')+(step>0?bandana:'')+(step>1?wings:'')+(step>2?crown:'')
+ return (night?'<path d="'+outline+'" fill="#8bcee9" stroke="#8bcee9" stroke-width=".52"/>':'')+body+(step<3&&!hat?leaves:'')+(step>0?bandana:'')+(step>1?wings:'')+(holidayHat||(step>2?crown:''))
 }
 const paws=[3,6,10,13].map((x,i)=>`<path fill="#173655" d="M${x} 10h2v2h-2Z"><animateTransform attributeName="transform" type="translate" values="-1 0;0 -1;1 0;0 0" calcMode="discrete" begin="${i%2?'-.3s':'0s'}" dur=".6s" repeatCount="indefinite"/></path>`).join('')
 // The cat follows the sand to the water and pauses as the greeting appears.
@@ -920,6 +1238,97 @@ function picture(src,night,alt){
  return `<picture><source media="(prefers-color-scheme: dark)" srcset="./${night}"><img width="100%" src="./${src}" alt="${alt}"></picture>`
 }
 const recent=repos.slice().sort((a,b)=>b.pushed_at.localeCompare(a.pushed_at)).slice(0,3).map(r=>'- '+r.pushed_at.slice(0,10)+' · ['+(pretty[r.name]||r.name.replaceAll('-',' '))+']('+base+'/'+r.name+')').join('\n')
+// Public project covers and their matching passport stamps share one order.
+const collection={
+ "Keyboard-Test": "https://repository-images.githubusercontent.com/1355479007/ab1dac8d-31d4-484e-a87e-910eec4788df",
+ "24-hour-clock": "https://repository-images.githubusercontent.com/1345345016/98a46595-077f-4de9-b5bc-b63a01dc1b8b",
+ "Small-fan": "https://repository-images.githubusercontent.com/1341297557/e6668fa8-aded-4871-b514-933648f9f62d",
+ "Portable-mini-air-conditioner": "https://repository-images.githubusercontent.com/1341332465/8efe2be4-aa52-4325-817e-fdcf241654f0",
+ "Gomoku": "https://repository-images.githubusercontent.com/1466416538/ec9a1d93-b922-491c-9f3e-7829863e8527",
+ "Image-Viewer": "https://repository-images.githubusercontent.com/1368446179/676b2820-9511-4dc3-b2e8-380dbeb0ee2c",
+ "Lan-Drop": "https://repository-images.githubusercontent.com/1368117578/991f49a2-e094-43fa-8641-59a745dfc056",
+ "Mac-desktop-web": "https://repository-images.githubusercontent.com/1346039404/3ab75a9c-71ba-4042-acee-bf14f5319c11",
+ "message-board": "https://repository-images.githubusercontent.com/1310895374/1f1593a3-0971-4bcb-be1e-9b52cc373d64",
+ "Minimal-Player": "https://repository-images.githubusercontent.com/1354190435/a6999f82-41f5-4cfc-a178-1936bd04d854",
+ "Minimalist-Drawing-Board": "https://repository-images.githubusercontent.com/1356638613/965d262c-2670-484a-9122-561e6a9ce3a6",
+ "NIT-University-Life-Simulator": "https://repository-images.githubusercontent.com/1500762016/c59885fa-6838-4132-8010-f5698145a282",
+ "screencast-lite": "https://repository-images.githubusercontent.com/1411291487/d781ac78-cf10-44e7-b0fc-fdb697c7d9ba",
+ "Windows-Blue-Screen-Update-Webpage": "https://repository-images.githubusercontent.com/1345151627/e026ac20-be27-4320-bd1b-769cb3287e81"
+}
+const slugs=Object.keys(collection).filter(s=>repos.some(r=>r.name===s))
+const frames=slugs.map(s=>'<a href="'+base+'/'+s+'"><img width="49%" src="'+collection[s]+'" alt="'+(pretty[s]||s.replaceAll('-',' '))+'"></a>')
+const exhibit=frames.map((f,i)=>(i%2?' ':i?'\n\n':'')+f).join('')
+themes('stamps',night=>islandPass(night,slugs))
+themes('reef',night=>islandReef(night))
+
+const notes=[
+ ['The first clue is the key you just released.','A pressed key turns black, then settles into gray. The keyboard keeps a trace of your last few seconds, so a quick sweep across a row reveals the key you missed.'],
+ ['What happens to the hour hand at noon?','Switch the dial to 24 hours. Noon moves to the bottom, midnight stays at the top, and a whole day fits into a single turn. The digital display gives you a familiar time to compare it with.'],
+ ['The most telling moment comes after you switch it off.','The blades reach about 63% of their target speed in 0.9 seconds. After you cut the power, shedding that same fraction of speed takes 2.2 seconds. That difference gives the blades a sense of weight.'],
+ ['A tiny vent makes a good power indicator.','Watch the flap open when the unit starts. The airflow changes color when you switch modes and moves faster as you turn up the fan. The controls still make sense with the sound muted.']
+]
+const stories=notes.map(([lead,story],i)=>'**['+spotlights[i][1]+']('+base+'/'+spotlights[i][0]+')** · '+lead+'\n\n'+story).join('\n\n')
+
+const journal=[
+ ['A wave brought me a shell.','I held it up to both ears.'],
+ ['I counted seven train cars.','Then my tail got in the way.'],
+ ['I left a paw print on Enter.','Anan called it a shortcut.'],
+ ['The fan stopped spinning.','My whiskers kept going.'],
+ ['I went fishing for stars.','One got caught in my scarf.'],
+ ['I slept through my stop.','The next one had better sun.'],
+ ['A jellyfish blinked at me.','I blinked back, very slowly.'],
+ ['I sat on the space bar.','Now the ocean is wider.'],
+ ['I hid a key in the sand.','Low tide will give it away.'],
+ ['I tried to catch the clock’s','second hand. It got away.'],
+ ['A whale sang under the pier.','I purred the low part.'],
+ ['My shadow crossed the bridge','a whisker ahead of me.'],
+ ['I rode in the last carriage','to watch the sea unwind.'],
+ ['I gave the lighthouse a star.','It gave me the way home.']
+]
+const diary=journal[artDay%journal.length]
+function islandStars(){
+ const letters=[[[0,52],[9,29],[20,0],[31,29],[40,52],[9,29],[31,29]],[[0,52],[0,0],[20,26],[40,52],[40,0]]]
+ return [0,1,0,1].map((a,i)=>{
+  const dots=letters[a].slice(0,5)
+  const lines=a?'M0 52V0L20 26L40 52V0':'M0 52L9 29L20 0L31 29L40 52M9 29H31'
+  return `<g transform="translate(${29+i*56} 42)"><path d="${lines}" fill="none" stroke="#9ceaff" stroke-width="2.6"/>${dots.map(([x,y],j)=>`<g transform="translate(${x} ${y})"><circle r="3.2" fill="#ffffea"/><path class="spark" style="animation-delay:-${(i*5+j)*.27}s" fill="#ffe29a" d="M0-9L2-2L8 0L2 2L0 9L-2 2L-8 0L-2-2Z"/></g>`).join('')}</g>`
+ }).join('')
+}
+const mascot=`<g shape-rendering="crispEdges" transform="translate(15 46) scale(5.5)">${kitty(stage,true)}<path fill="#9dc9ed" d="M3 10h3v2H3ZM11 10h3v2h-3Z"/></g>`
+const brand=`<circle cx="62" cy="65" r="59" fill="#143756" stroke="#ffdb90" stroke-width="4"/><circle cx="62" cy="65" r="51" fill="#215882" stroke="#9ee9ff" stroke-dasharray="4 8" stroke-width="2"/>${mascot}<path fill="#ffdd94" d="M42 21L46 33L57 37L46 41L42 53L38 41L27 37L38 33Z"/>`
+write('profile/miso.svg',`${svgRoot} viewBox="0 0 124 130"><title>Miso · Anan Island</title>${brand}</svg>`)
+themes('diary',night=>{
+ const ink=night?'#fff4d7':'#143659',sky=night?'#18243f':'#e1f2ff'
+ return `${svgRoot} viewBox="0 0 840 184"><title>Miso’s diary · ${local}</title>
+ <style>@media (prefers-reduced-motion:no-preference){.spark{animation:twinkle 3.5s ease-in-out infinite alternate}}@keyframes twinkle{from{opacity:.25}to{opacity:1}}</style>
+ <defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#0a173a"/><stop offset=".72" stop-color="#254678"/><stop offset="1" stop-color="#b37499"/></linearGradient><clipPath id="rim"><rect width="840" height="184" rx="23"/></clipPath></defs>
+ <g clip-path="url(#rim)"><rect width="840" height="184" fill="${sky}"/><rect width="320" height="184" fill="url(#s)"/>
+ ${Array.from({length:54},(_,i)=>`<circle cx="${(i*167)%320}" cy="${(i*i*41)%153}" r="${i%3===0?1.5:.8}" fill="#9ce0fb" opacity=".55"/>`).join('')}
+ ${islandStars()}${pixel('ISLAND',132,115,4,'#ffda90',true)}
+ <path fill="#122a4d" d="M0 157H20V163H29V167H54V172H72V175H135V173H191V168H227V163H241V155H273V143H320V184H0Z"/>
+ <g transform="translate(250 22) scale(1.08)">${brand}</g>
+ ${textAt(412,49,'MISO’S DIARY',22,night?'#8be7de':'#046075','start',700)}
+ ${textAt(810,49,local,21,night?'#ffda9a':'#665190','end')}
+ <path d="M412 65H810" stroke="#649fc0" stroke-dasharray="4 5"/>
+ ${diary.map((line,i)=>textAt(412,108+i*36,line,26,ink,'start',600)).join('')}</g></svg>`
+})
+// Daily find. The permanent badge files remain available when the chest changes.
+const finds=[0,1,2,3,4,5,6,7,8].map(i=>draws[i][2])
+const cycle=Math.floor(artDay/finds.length)
+const found=finds.map((_,i)=>i).sort((a,b)=>Math.sin(cycle*373+a*47)-Math.sin(cycle*373+b*47))[artDay%finds.length]
+finds.forEach((name,i)=>{
+ const tint=['#9cebf5','#e4c3ff','#ffc277','#7dd3ff','#ffd972','#ffe5a1','#bfb3ff','#ffbd85','#bdd4e9'][i]
+ write('profile/find-'+i+'.svg',`${svgRoot} viewBox="0 0 458 138"><title>${name} · Anan Island</title>
+ <path d="M15 4H443V15H454V123H443V134H15V123H4V15H15Z" fill="#112849" stroke="${tint}" stroke-width="4"/>
+ <circle cx="74" cy="69" r="52" fill="#244268" stroke="${tint}" stroke-width="3" stroke-dasharray="6 5"/>
+ <path transform="translate(74 69) scale(.83)" d="${charms[i]}" fill="none" stroke="${tint}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+ ${pixel('ANAN ISLAND',151,24,3,tint)}${textAt(149,85,name,35,'#fff7e8','start',700)}${textAt(151,112,'Reef collection    /    0'+(i+1)+' of 09',18,tint,'start',500)}</svg>`)
+})
+const progress=specimens.map(([name,v,n,unit])=>[name,Math.min(v,n),n,v>=n?'Unlocked':(n-v)+' '+(n-v===1?unit.replace(/s$/,''):unit)+' left'])
+panel('progress',800,392,progress.map(([name,v,n,left],i)=>`<g transform="translate(32 ${42+i*60})">
+ ${textAt(0,0,name,23,highlight,'start')+textAt(367,0,v+' / '+n,22,ice)+textAt(736,0,left,22,v===n?'#b3f2dc':gold,'end')}
+ <rect width="736" height="11" y="13" rx="5" fill="#839cbb" opacity=".28"/>
+ <rect width="${736*v/n}" height="11" y="13" rx="5" fill="${v===n?'#39bda6':'url(#rim)'}"/></g>`).join(''),false)
 const title=spotlights[focus][1]
 const md=`<div align="center">
 
@@ -958,6 +1367,22 @@ ${features[focus]}
 <summary><strong>Explore more desk projects</strong></summary>
 
 ${features.filter((s,i)=>s&&i!==focus).join('\n\n')}
+</details>
+
+<details>
+<summary><strong>Cover gallery · ${slugs.length} projects</strong></summary>
+
+Choose a cover to visit its repository.
+
+${exhibit}
+
+</details>
+
+<details>
+<summary><strong>Behind the desk · Four design stories</strong></summary>
+
+${stories}
+
 </details>
 
 <details>
@@ -1051,7 +1476,23 @@ ${posts}
 
 ${titles[2]}
 
+${pair('diary','Anan Island · Miso’s diary · '+local+' · '+diary.join(' '))}${hat?'\n\n**'+event+'** · Miso is wearing the '+hat[0].toLowerCase()+' today.':''}
+
+<details>
+<summary><strong>Adventure passport · ${slugs.length} stamps</strong></summary>
+
+${pair('stamps','Anan Island passport · '+slugs.map(s=>pretty[s]||s.replaceAll('-',' ')).join(', '))}
+
+[Explore the projects ↑](#user-content-01-studio) · [Open the passport](./profile/stamps.svg)
+
+</details>
+
+<details>
+<summary><strong>Today’s fortune · ${luck}</strong></summary>
+
 ${pair('fortune',luck+' · '+hint+' Lucky charm · '+charm)}
+
+</details>
 
 <details>
 <summary><strong>Milestone album · ${unlocked.length} of ${specimens.length} unlocked</strong></summary>
@@ -1060,6 +1501,8 @@ ${pair('badges','Personal milestones · '+repos.length+' projects · '+stars+' s
 
 ${pair('album','Unlocked milestones · '+unlocked.map(s=>s[0]).join(', '))}
 
+${pair('progress',progress.map(([name,v,n,left])=>name+' · '+v+' of '+n+' · '+left).join(' / '))}
+
 **Unlocked** · ${unlocked.map(s=>s[0]).join(' · ')||'Just getting started'}
 
 <sub>These are personal milestones based on public projects, stars, streaks, project languages and contribution history.</sub>
@@ -1067,9 +1510,11 @@ ${pair('album','Unlocked milestones · '+unlocked.map(s=>s[0]).join(', '))}
 </details>
 
 <details>
-<summary><strong>Meet the ${companion} · Level ${level}</strong></summary>
+<summary><strong>Meet Miso · ${companion} · Level ${level}</strong></summary>
 
 ${pair('forms','Sprout at 0 XP, Sailor at 100, Winged at 300, Crowned at 700')}
+
+[Miso’s island emblem](./profile/miso.svg) · Special outfits appear at New Year, Lunar New Year, Christmas and on my GitHub anniversary.
 
 Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. My cat picks up speed when I’m active.
 
@@ -1099,11 +1544,22 @@ ${titles[3]}
 
 **You found the underwater observatory!**
 
+${pair('reef','A whale swims above luminous corals and drifting jellyfish.')}
+
 ${pair('secret','Hidden room with a diving cat, jellyfish and a treasure chest')}
 
-The cat left you a postcard. Can you find the gem that changes with the seasons?
+Miso left a key in the sand. Look for the chest beneath the window.
+
+<details>
+<summary><strong>Open the treasure chest</strong></summary>
 
 <img width="100%" src="./assets/gallery/sky${secret}.webp" alt="A hidden illustration from my gallery">
+
+<a href="./profile/find-${found}.svg"><img width="320" src="./profile/find-${found}.svg" alt="${finds[found]} · Reef collection · ${found+1} of 9"></a>
+
+[Save today’s badge ↗](https://raw.githubusercontent.com/Anan-up/Anan-up/main/profile/find-${found}.svg) · The chest holds a new pair each day.
+
+</details>
 
 Thanks for exploring all the way down here. If you could bring one more object on your desk to life, what would it do?
 
