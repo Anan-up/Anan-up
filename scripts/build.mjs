@@ -3032,19 +3032,11 @@ function diaryPrint(night,day,caption,imageURL){
 
 
 
-// The interactive map is a standalone page. Keep the download available during Pages builds.
-const islandSite='https://anan-up.github.io/Anan-up/'
+// The deployed gh-pages branch serves the standalone game. Keep the offline edition on main.
+const gameURL='https://anan-up.github.io/Anan-up/'
 const travelFile=base+'/Anan-up/raw/refs/heads/main/docs/index.html'
-let islandOnline=false
-if(!process.env.PREVIEW_DATE){
- try{
-  const check=await fetch(islandSite,{signal:AbortSignal.timeout(7500)})
-  islandOnline=check.ok&&(await check.text()).includes('id="mapTitle"')
- }catch{}
-}
-const gameURL=islandOnline?islandSite:travelFile
-const stopURL=i=>gameURL+(islandOnline?'#stop-'+(i+1):'')
-const galleryURL=islandOnline?islandSite+'#gallery':blog+'/gallery'
+const stopURL=i=>gameURL+'#stop-'+(i+1)
+const galleryURL=gameURL+'#gallery'
 const questLog={
  xp,hits:monthlyTotal,date:today,monthKey:thisMonth,
  month:now.toLocaleString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}),
@@ -3082,7 +3074,7 @@ const annualPrints=Array.from({length:year-2024},(_,i)=>{
  return pair('annual-'+y,y+' · '+sum+' contribution'+(sum===1?'':'s')+' · '+active+' active day'+(active===1?'':'s')).replace('width="100%"','width="48%"')
 }).filter(Boolean).join(' ')
 const roleHP=Math.max(0,180-monthlyTotal)
-const playPrompt=islandOnline?'[Play online]('+islandSite+') · [Travel passport]('+islandSite+'#passport) · [Offline edition]('+travelFile+')':'[Download the island]('+travelFile+') and open the HTML file in your browser.'
+const playPrompt='[Play online]('+gameURL+') · [Travel passport]('+gameURL+'#passport) · [Offline edition]('+travelFile+')'
 const roadFork=`#### Two ways out
 
 <details>
