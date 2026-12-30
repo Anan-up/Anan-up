@@ -15,7 +15,7 @@
  <text x="339" y="106" text-anchor="start" fill="#04628a" font-family="Arial,sans-serif" font-size="24" font-weight="600">Web maker   /   Water</text>
  <text x="339" y="148" text-anchor="start" fill="#0b3055" font-family="Arial,sans-serif" font-size="26" font-weight="600">Epic  ·  Builder</text><path d="M0-13L4-4L14-4L6 3L9 13L0 7L-9 13L-6 3L-14-4L-4-4Z" fill="#955008" opacity="1" transform="translate(634 135)"/><path d="M0-13L4-4L14-4L6 3L9 13L0 7L-9 13L-6 3L-14-4L-4-4Z" fill="#955008" opacity="1" transform="translate(671 135)"/><path d="M0-13L4-4L14-4L6 3L9 13L0 7L-9 13L-6 3L-14-4L-4-4Z" fill="#955008" opacity="1" transform="translate(708 135)"/><path d="M0-13L4-4L14-4L6 3L9 13L0 7L-9 13L-6 3L-14-4L-4-4Z" fill="#04628a" opacity="0.22" transform="translate(745 135)"/>
  <path d="M340 169H756" stroke="url(#rim)" opacity=".75" stroke-width="2"/>
- <text x="340" y="208" text-anchor="start" fill="#0b3055" font-family="Arial,sans-serif" font-size="27" font-weight="500">Good evening, traveler!</text>
+ <text x="340" y="208" text-anchor="start" fill="#0b3055" font-family="Arial,sans-serif" font-size="27" font-weight="500">Good day, traveler!</text>
  <rect x="340" y="229" width="415" height="12" rx="6" fill="#c3deee"/>
  <rect x="340" y="229" width="91.30000000000001" height="12" rx="6" fill="#0086af"/>
  <text x="340" y="281" text-anchor="start" fill="#0b3055" font-family="Arial,sans-serif" font-size="24" font-weight="600">422 XP</text><text x="755" y="281" text-anchor="end" fill="#04628a" font-family="Arial,sans-serif" font-size="22" font-weight="500">78 XP to level up</text>

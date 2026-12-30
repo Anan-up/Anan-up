@@ -31,7 +31,7 @@ I like building things that feel familiar on the first click. Many of my project
 
 <a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="Pixel studio with a keyboard, clock, fan and air conditioner. Today’s spotlight is 24-Hour Clock."></picture></a>
 
-<sub>Winter · Snow · Follow the gold spark to try 24-Hour Clock.</sub>
+<sub>Winter · Clear · Follow the gold spark to try 24-Hour Clock.</sub>
 
 <a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-1-night.svg"><img width="100%" src="./profile/cover-1.svg" alt="24-Hour Clock · Open interactive demo"></picture></a>
 
@@ -107,9 +107,9 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/city-night.svg"><img width="100%" src="./profile/city.svg" alt="2026 contribution city. Each building shows one month of GitHub contributions."></picture>
 
 <details>
-<summary><strong>Daily quests · 3 of 3 complete</strong></summary>
+<summary><strong>Daily quests · 1 of 3 complete</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 1 of 1 / Reach three contributions today · 3 of 3 / Be active on three of seven days · 3 of 3"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 0 of 1 / Reach three contributions today · 0 of 3 / Be active on three of seven days · 3 of 3"></picture>
 
 <sub>Updated twice a day from the public contribution calendar. Daily goals follow UTC.</sub>
 
@@ -147,7 +147,7 @@ A repository may use more than one language.
 
 | Days on GitHub | Current streak | Longest streak |
 | :---: | :---: | :---: |
-| **513** | **4** | **5** |
+| **514** | **4** | **5** |
 
 <sub>Joined Aug 3, 2025. Streaks include today if active. Project totals exclude forks and this profile.</sub>
 
