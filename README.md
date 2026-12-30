@@ -15,7 +15,7 @@
 <details>
 <summary><strong>About me · Character card · Level 5</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 438 XP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 439 XP"></picture>
 
 I like the moment a digital object starts to feel familiar. A fan should coast after you cut the power. A keyboard should remember which keys you’ve tested. Many of my projects fit in one HTML file, so you can open one, change a few lines and see what happens.
 
@@ -137,11 +137,11 @@ Watch the flap open when the unit starts. The airflow changes color when you swi
 <sub>One star per recorded day in 2026. Brighter stars mean more contributions. Each planet counts projects using that language.</sub>
 
 <details>
-<summary><strong>Monthly report · December 2026 · 117 contributions</strong></summary>
+<summary><strong>Monthly report · December 2026 · 118 contributions</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/calendar-night.svg"><img width="100%" src="./profile/calendar.svg" alt="December 2026 · 117 contributions across 10 active days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/calendar-night.svg"><img width="100%" src="./profile/calendar.svg" alt="December 2026 · 118 contributions across 10 active days"></picture>
 
-**December 2026 · 117 contributions across 10 active days.** The busiest day was 2026-12-19 with 24 contributions.
+**December 2026 · 118 contributions across 10 active days.** The busiest day was 2026-12-19 with 24 contributions.
 
 New this month · [NIT Life](https://github.com/Anan-up/NIT-University-Life-Simulator)
 
@@ -199,7 +199,7 @@ A repository may use more than one language.
 
 #### Year in review
 
-- **2026 YTD** · 437 contributions across 29 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 438 contributions across 29 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
@@ -240,11 +240,11 @@ A repository may use more than one language.
 <details>
 <summary><strong>Achievement tower · Floor 8 · 5 of 6 badges · Fireworks tonight!</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/tower-night.svg"><img width="100%" src="./profile/tower.svg" alt="Achievement tower · 438 XP · 12 XP to the next floor"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/tower-night.svg"><img width="100%" src="./profile/tower.svg" alt="Achievement tower · 439 XP · 11 XP to the next floor"></picture>
 
 Every 50 XP lights a floor. Fireworks appear for seven days after I cross a 100 XP milestone.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/progress-night.svg"><img width="100%" src="./profile/progress.svg" alt="Tinkerer · 10 of 10 · Unlocked / Star catcher · 10 of 10 · Unlocked / Steady hand · 5 of 5 · Unlocked / Polyglot · 4 of 4 · Unlocked / Navigator · 400 of 400 · Unlocked / High flyer · 438 of 700 · 262 XP left"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/progress-night.svg"><img width="100%" src="./profile/progress.svg" alt="Tinkerer · 10 of 10 · Unlocked / Star catcher · 10 of 10 · Unlocked / Steady hand · 5 of 5 · Unlocked / Polyglot · 4 of 4 · Unlocked / Navigator · 400 of 400 · Unlocked / High flyer · 439 of 700 · 261 XP left"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/badges-night.svg"><img width="100%" src="./profile/badges.svg" alt="Personal milestones · 14 projects · 15 stars · 5 streak days"></picture>
 
@@ -278,7 +278,7 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 - ✓ **Lv. 4** · Lilac wings
 - ◇ **Lv. 8** · Sun crown
 
-**438 XP** · 262 XP until Crowned Cat.
+**439 XP** · 261 XP until Crowned Cat.
 
 </details>
 
@@ -351,7 +351,7 @@ On Sundays, a rare charm floats to the surface. The pool follows Beijing time.
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 58 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 59 contributions in 7 days</sub>
 
 </div>
 
