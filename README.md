@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Prologue · Anan Island · Afternoon in Winter"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Prologue · Anan Island · Sunset in Winter"></picture>
 
 **[Repositories](https://github.com/Anan-up?tab=repositories) · [Studio](#user-content-01-studio) · [Galaxy](#user-content-02-activity) · [Islands](#user-content-03-collection) · [Miso](#user-content-miso)**
 
@@ -15,7 +15,7 @@
 <details>
 <summary><strong>About me · Character card · Level 5</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 439 XP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 440 XP"></picture>
 
 I like the moment a digital object starts to feel familiar. A fan should coast after you cut the power. A keyboard should remember which keys you’ve tested. Many of my projects fit in one HTML file, so you can open one, change a few lines and see what happens.
 
@@ -33,7 +33,7 @@ I like the moment a digital object starts to feel familiar. A fan should coast a
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-0-night.svg"><img width="100%" src="./profile/rail-0.svg" alt="Harbor lighthouse · Anan Island Railway"></picture>
 
-<img width="358" alt="03 Featured projects" src="./profile/icon-0.svg">
+<img width="358" alt="03 Featured projects" src="./profile/chapter-03.svg">
 
 <a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-1-night.svg"><img width="100%" src="./profile/cover-1.svg" alt="24-Hour Clock · Open interactive demo"></picture></a>
 
@@ -47,7 +47,7 @@ Switch from 12 to 24 hours and watch the hands keep time.
 
 <a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="A pixel studio with a keyboard, clock, fan and air conditioner. The gold spark marks 24-Hour Clock."></picture></a>
 
-<sub>Winter · Clear · Follow the gold spark to try 24-Hour Clock.</sub>
+<sub>Winter · Snow · Follow the gold spark to try 24-Hour Clock.</sub>
 
 <a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-0-night.svg"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test · Open interactive demo"></picture></a>
 
@@ -130,18 +130,18 @@ Watch the flap open when the unit starts. The airflow changes color when you swi
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-1-night.svg"><img width="100%" src="./profile/rail-1.svg" alt="City skyline · Anan Island Railway"></picture>
 
-<img width="342" alt="04 Developer Galaxy" src="./profile/icon-1.svg">
+<img width="342" alt="04 Developer Galaxy" src="./profile/chapter-04.svg">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/galaxy-night.svg"><img width="100%" src="./profile/galaxy.svg" alt="Contribution Galaxy · 29 active days in 2026 · Languages by project count · HTML 13, CSS 4, JavaScript 4, PHP 1, Python 1, Shell 1"></picture>
 
 <sub>One star per recorded day in 2026. Brighter stars mean more contributions. Each planet counts projects using that language.</sub>
 
 <details>
-<summary><strong>Monthly report · December 2026 · 118 contributions</strong></summary>
+<summary><strong>Monthly report · December 2026 · 119 contributions</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/calendar-night.svg"><img width="100%" src="./profile/calendar.svg" alt="December 2026 · 118 contributions across 10 active days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/calendar-night.svg"><img width="100%" src="./profile/calendar.svg" alt="December 2026 · 119 contributions across 10 active days"></picture>
 
-**December 2026 · 118 contributions across 10 active days.** The busiest day was 2026-12-19 with 24 contributions.
+**December 2026 · 119 contributions across 10 active days.** The busiest day was 2026-12-19 with 24 contributions.
 
 New this month · [NIT Life](https://github.com/Anan-up/NIT-University-Life-Simulator)
 
@@ -199,7 +199,7 @@ A repository may use more than one language.
 
 #### Year in review
 
-- **2026 YTD** · 438 contributions across 29 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 439 contributions across 29 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
@@ -216,7 +216,7 @@ A repository may use more than one language.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-2-night.svg"><img width="100%" src="./profile/rail-2.svg" alt="Cherry blossoms · Anan Island Railway"></picture>
 
-<img width="358" alt="05 Island adventures" src="./profile/icon-2.svg">
+<img width="358" alt="05 Island adventures" src="./profile/chapter-05.svg">
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/flight-night.svg"><img width="100%" src="./profile/flight.svg" alt="A plane takes off from Anan Island and flies over the project islands."></picture>
 
@@ -240,11 +240,11 @@ A repository may use more than one language.
 <details>
 <summary><strong>Achievement tower · Floor 8 · 5 of 6 badges · Fireworks tonight!</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/tower-night.svg"><img width="100%" src="./profile/tower.svg" alt="Achievement tower · 439 XP · 11 XP to the next floor"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/tower-night.svg"><img width="100%" src="./profile/tower.svg" alt="Achievement tower · 440 XP · 10 XP to the next floor"></picture>
 
 Every 50 XP lights a floor. Fireworks appear for seven days after I cross a 100 XP milestone.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/progress-night.svg"><img width="100%" src="./profile/progress.svg" alt="Tinkerer · 10 of 10 · Unlocked / Star catcher · 10 of 10 · Unlocked / Steady hand · 5 of 5 · Unlocked / Polyglot · 4 of 4 · Unlocked / Navigator · 400 of 400 · Unlocked / High flyer · 439 of 700 · 261 XP left"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/progress-night.svg"><img width="100%" src="./profile/progress.svg" alt="Tinkerer · 10 of 10 · Unlocked / Star catcher · 10 of 10 · Unlocked / Steady hand · 5 of 5 · Unlocked / Polyglot · 4 of 4 · Unlocked / Navigator · 400 of 400 · Unlocked / High flyer · 440 of 700 · 260 XP left"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/badges-night.svg"><img width="100%" src="./profile/badges.svg" alt="Personal milestones · 14 projects · 15 stars · 5 streak days"></picture>
 
@@ -255,6 +255,8 @@ Every 50 XP lights a floor. Fireworks appear for seven days after I cross a 100 
 </details>
 
 <a name="miso"></a>&nbsp;
+
+<img width="100%" alt="" src="./profile/divider.svg">
 
 <img width="230" src="./profile/house-title.svg" alt="06 Miso’s Home">
 
@@ -278,7 +280,7 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 - ✓ **Lv. 4** · Lilac wings
 - ◇ **Lv. 8** · Sun crown
 
-**439 XP** · 261 XP until Crowned Cat.
+**440 XP** · 260 XP until Crowned Cat.
 
 </details>
 
@@ -286,7 +288,7 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/rail-3-night.svg"><img width="100%" src="./profile/rail-3.svg" alt="Coastal bridge · Anan Island Railway"></picture>
 
-<img width="265" alt="07 Art gallery" src="./profile/icon-3.svg">
+<img width="265" alt="07 Art gallery" src="./profile/chapter-07.svg">
 
 <a href="https://anan666.cn/gallery"><img width="100%" alt="Illustrations from my gallery" src="./profile/reel.svg"></a>
 
@@ -351,7 +353,7 @@ On Sundays, a rare charm floats to the surface. The pool follows Beijing time.
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 59 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 60 contributions in 7 days</sub>
 
 </div>
 
