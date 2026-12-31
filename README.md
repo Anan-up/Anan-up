@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan Island · Seasonal episode · Morning in Winter"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan Island · Seasonal episode · Sunset in Winter"></picture>
 
 **[Repositories ↗](https://github.com/Anan-up?tab=repositories) · [Island map](#user-content-03-collection) · [Blog ↗](https://anan666.cn)**
 
@@ -21,7 +21,7 @@
 <details>
 <summary><strong>About me · Character card · Level 5</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 480 XP"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/passport-night.svg"><img width="100%" src="./profile/passport.svg" alt="Anan · AN-250803 · Epic · Level 5 · 484 XP"></picture>
 
 I like the moment a digital object starts to feel familiar. A fan should coast after you cut the power. A keyboard should remember which keys you’ve tested. Many of my projects fit in one HTML file, so you can open one, change a few lines and see what happens.
 
@@ -53,7 +53,7 @@ Pick a speed, turn the fan off and watch the blades coast to a stop.
 
 <a href="https://game.anan666.cn/Small-fan/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="A pixel studio with a keyboard, clock, fan and air conditioner. The gold spark marks Desk Fan."></picture></a>
 
-<sub>Winter · Rain · Follow the gold spark to try Desk Fan.</sub>
+<sub>Winter · Snow · Follow the gold spark to try Desk Fan.</sub>
 
 <a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-0-night.svg"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test · Open interactive demo"></picture></a>
 
@@ -143,15 +143,15 @@ Watch the flap open when the unit starts. The airflow changes color when you swi
 <sub>One star per recorded day in 2026. Brighter stars mean more contributions. Each planet counts projects using that language.</sub>
 
 <details>
-<summary><strong>Monthly report · December 2026 · 159 contributions</strong></summary>
+<summary><strong>Monthly report · December 2026 · 163 contributions</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/calendar-night.svg"><img width="100%" src="./profile/calendar.svg" alt="December 2026 · 159 contributions across 11 active days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/calendar-night.svg"><img width="100%" src="./profile/calendar.svg" alt="December 2026 · 163 contributions across 11 active days"></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/gear-night.svg"><img width="100%" src="./profile/gear.svg" alt="Equipment and check-ins · 480 XP · 11 active days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/gear-night.svg"><img width="100%" src="./profile/gear.svg" alt="Equipment and check-ins · 484 XP · 11 active days"></picture>
 
 <sub>One stamp per active UTC day. Muted dates are upcoming or unavailable.</sub>
 
-**December 2026 · 159 contributions across 11 active days.** The busiest day was 2026-12-27 with 32 contributions.
+**December 2026 · 163 contributions across 11 active days.** The busiest day was 2026-12-27 with 32 contributions.
 
 New this month · [NIT Life](https://github.com/Anan-up/NIT-University-Life-Simulator)
 
@@ -159,9 +159,9 @@ New this month · [NIT Life](https://github.com/Anan-up/NIT-University-Life-Simu
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/city-night.svg"><img width="100%" src="./profile/city.svg" alt="2026 contribution city. Each building represents one month."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 1 of 1 / Reach three contributions today · 2 of 3 / Be active on three of seven days · 3 of 3"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 1 of 1 / Reach three contributions today · 3 of 3 / Be active on three of seven days · 3 of 3"></picture>
 
-**Daily quests** · 2 of 3 complete
+**Daily quests** · 3 of 3 complete
 
 </details>
 
@@ -172,22 +172,22 @@ New this month · [NIT Life](https://github.com/Anan-up/NIT-University-Life-Simu
 
 #### Recently pushed
 
-- 2026-12-31 · [Image Viewer](https://github.com/Anan-up/Image-Viewer)
-- 2026-12-31 · [Keyboard Test](https://github.com/Anan-up/Keyboard-Test)
-- 2026-12-31 · [24-Hour Clock](https://github.com/Anan-up/24-hour-clock)
+- 2026-12-31 · [Minimal Player](https://github.com/Anan-up/Minimal-Player)
+- 2026-12-31 · [Lan Drop](https://github.com/Anan-up/Lan-Drop)
+- 2026-12-31 · [Windows Simulator](https://github.com/Anan-up/Windows-Blue-Screen-Update-Webpage)
 
 | Project | Created | Last push |
 | :--- | :--- | :--- |
 | <img src="./profile/icon-message-board.svg" width="24" alt=""> [Message Board](https://github.com/Anan-up/message-board) | 2026-07-24 | 2026-12-30 |
 | <img src="./profile/icon-small-fan.svg" width="24" alt=""> [Desk Fan](https://github.com/Anan-up/Small-fan) | 2026-08-21 | 2026-12-30 |
 | <img src="./profile/icon-portable-mini-air-conditioner.svg" width="24" alt=""> [Mini AC](https://github.com/Anan-up/Portable-mini-air-conditioner) | 2026-08-21 | 2026-12-30 |
-| <img src="./profile/icon-windows-blue-screen-update-webpage.svg" width="24" alt=""> [Windows Simulator](https://github.com/Anan-up/Windows-Blue-Screen-Update-Webpage) | 2026-08-24 | 2026-12-30 |
+| <img src="./profile/icon-windows-blue-screen-update-webpage.svg" width="24" alt=""> [Windows Simulator](https://github.com/Anan-up/Windows-Blue-Screen-Update-Webpage) | 2026-08-24 | 2026-12-31 |
 | <img src="./profile/icon-24-hour-clock.svg" width="24" alt=""> [24-Hour Clock](https://github.com/Anan-up/24-hour-clock) | 2026-08-24 | 2026-12-31 |
 | <img src="./profile/icon-mac-desktop-web.svg" width="24" alt=""> [Mac Desktop](https://github.com/Anan-up/Mac-desktop-web) | 2026-08-25 | 2026-12-30 |
-| <img src="./profile/icon-minimal-player.svg" width="24" alt=""> [Minimal Player](https://github.com/Anan-up/Minimal-Player) | 2026-09-02 | 2026-12-30 |
+| <img src="./profile/icon-minimal-player.svg" width="24" alt=""> [Minimal Player](https://github.com/Anan-up/Minimal-Player) | 2026-09-02 | 2026-12-31 |
 | <img src="./profile/icon-keyboard-test.svg" width="24" alt=""> [Keyboard Test](https://github.com/Anan-up/Keyboard-Test) | 2026-09-03 | 2026-12-31 |
 | <img src="./profile/icon-minimalist-drawing-board.svg" width="24" alt=""> [Drawing Board](https://github.com/Anan-up/Minimalist-Drawing-Board) | 2026-09-04 | 2026-12-30 |
-| <img src="./profile/icon-lan-drop.svg" width="24" alt=""> [Lan Drop](https://github.com/Anan-up/Lan-Drop) | 2026-09-13 | 2026-12-30 |
+| <img src="./profile/icon-lan-drop.svg" width="24" alt=""> [Lan Drop](https://github.com/Anan-up/Lan-Drop) | 2026-09-13 | 2026-12-31 |
 | <img src="./profile/icon-image-viewer.svg" width="24" alt=""> [Image Viewer](https://github.com/Anan-up/Image-Viewer) | 2026-09-13 | 2026-12-31 |
 | <img src="./profile/icon-screencast-lite.svg" width="24" alt=""> [Screencast Lite](https://github.com/Anan-up/screencast-lite) | 2026-10-09 | 2026-12-30 |
 | <img src="./profile/icon-gomoku.svg" width="24" alt=""> [Gomoku](https://github.com/Anan-up/Gomoku) | 2026-11-21 | 2026-12-30 |
@@ -209,9 +209,9 @@ A repository may use more than one language.
 
 #### Year in review
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/annual-2026-night.svg"><img width="48%" src="./profile/annual-2026.svg" alt="2026 · 479 contributions · 30 active days"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/annual-2025-night.svg"><img width="48%" src="./profile/annual-2025.svg" alt="2025 · 1 contribution · 1 active day"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/annual-2026-night.svg"><img width="48%" src="./profile/annual-2026.svg" alt="2026 · 483 contributions · 30 active days"></picture> <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/annual-2025-night.svg"><img width="48%" src="./profile/annual-2025.svg" alt="2025 · 1 contribution · 1 active day"></picture>
 
-- **2026 YTD** · 479 contributions across 30 active days. Peak on Aug 25 (47).
+- **2026 YTD** · 483 contributions across 30 active days. Peak on Aug 25 (47).
 - **2025** · 1 contribution across 1 active day. Peak on Aug 3 (1).
 
 | Days on GitHub | Current streak | Longest streak |
@@ -249,9 +249,9 @@ Your decisions lead to three endings. Your stamps, stories and saved artwork sta
 </details>
 
 <details>
-<summary><strong>World boss · Stormfin · 21 / 180 HP</strong></summary>
+<summary><strong>World boss · Stormfin · 17 / 180 HP</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/stormfin-night.svg"><img width="100%" src="./profile/stormfin.svg" alt="Stormfin · 21 of 180 HP remaining · Dec 2026"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/stormfin-night.svg"><img width="100%" src="./profile/stormfin.svg" alt="Stormfin · 17 of 180 HP remaining · Dec 2026"></picture>
 
 Each contribution on my public GitHub calendar deals one hit. Stormfin returns each month at midnight UTC.
 
@@ -281,11 +281,11 @@ Each contribution on my public GitHub calendar deals one hit. Stormfin returns e
 <details>
 <summary><strong>Achievement tower · Floor 9 · 5 of 6 badges · Fireworks tonight!</strong></summary>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/tower-night.svg"><img width="100%" src="./profile/tower.svg" alt="Achievement tower · 480 XP · 20 XP to the next floor"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/tower-night.svg"><img width="100%" src="./profile/tower.svg" alt="Achievement tower · 484 XP · 16 XP to the next floor"></picture>
 
 Every 50 XP lights a floor. Fireworks appear for seven days after I cross a 100 XP milestone.
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/progress-night.svg"><img width="100%" src="./profile/progress.svg" alt="Tinkerer · 10 of 10 · Unlocked / Star catcher · 10 of 10 · Unlocked / Steady hand · 5 of 5 · Unlocked / Polyglot · 4 of 4 · Unlocked / Navigator · 400 of 400 · Unlocked / High flyer · 480 of 700 · 220 XP left"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/progress-night.svg"><img width="100%" src="./profile/progress.svg" alt="Tinkerer · 10 of 10 · Unlocked / Star catcher · 10 of 10 · Unlocked / Steady hand · 5 of 5 · Unlocked / Polyglot · 4 of 4 · Unlocked / Navigator · 400 of 400 · Unlocked / High flyer · 484 of 700 · 216 XP left"></picture>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/badges-night.svg"><img width="100%" src="./profile/badges.svg" alt="Personal milestones · 14 projects · 15 stars · 6 streak days"></picture>
 
@@ -331,7 +331,7 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 - ✓ **Lv. 4** · Lilac wings
 - ◇ **Lv. 8** · Sun crown
 
-**480 XP** · 220 XP until Crowned Cat.
+**484 XP** · 216 XP until Crowned Cat.
 
 </details>
 
@@ -376,7 +376,7 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 <details>
 <summary><strong>Open the treasure chest and follow the paw prints</strong></summary>
 
-<img width="100%" src="./assets/gallery/sky0.webp" alt="A hidden illustration from my gallery">
+<img width="100%" src="./assets/gallery/sky3.webp" alt="A hidden illustration from my gallery">
 
 <a href="./profile/find-2.svg"><img width="320" src="./profile/find-2.svg" alt="Sunflower · Reef collection · 3 of 9"></a>
 
@@ -442,10 +442,10 @@ Miso drops a brass key in your hand. The pier has one light left.
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 100 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 104 contributions in 7 days</sub>
 
 </div>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/shore-night.svg"><img width="100%" src="./profile/shore.svg" alt="Winged Cat at the shore · See you by the sea!"></picture>
 
-<!-- island-log {"xp":480,"hits":159,"date":"2026-12-31","monthKey":"2026-12","month":"Dec 2026","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1,24,8,21,0,0,0,0,12,32,18,8,28,2]} -->
+<!-- island-log {"xp":484,"hits":163,"date":"2026-12-31","monthKey":"2026-12","month":"Dec 2026","days":[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,1,24,8,21,0,0,0,0,12,32,18,8,28,6]} -->
