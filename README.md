@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan Island · Seasonal episode · Morning in Winter"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan Island · Seasonal episode · Sunset in Winter"></picture>
 
 **[Repositories ↗](https://github.com/Anan-up?tab=repositories) · [Island map](#user-content-03-collection) · [Blog ↗](https://anan666.cn)**
 
@@ -53,7 +53,7 @@ Switch the air conditioner on, set a temperature and follow the airflow.
 
 <a href="https://game.anan666.cn/Portable-mini-air-conditioner/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="A pixel studio with a keyboard, clock, fan and air conditioner. The gold spark marks Mini Air Conditioner."></picture></a>
 
-<sub>Winter · Storm · Follow the gold spark to try Mini Air Conditioner.</sub>
+<sub>Winter · Clear · Follow the gold spark to try Mini Air Conditioner.</sub>
 
 <a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-0-night.svg"><img width="100%" src="./profile/cover-0.svg" alt="Keyboard Test · Open interactive demo"></picture></a>
 
@@ -377,7 +377,7 @@ Each contribution on the public calendar earns 1 XP. Every 100 XP adds a level. 
 <details>
 <summary><strong>Open the treasure chest and follow the paw prints</strong></summary>
 
-<img width="100%" src="./assets/gallery/sky43.webp" alt="A hidden illustration from my gallery">
+<img width="100%" src="./assets/gallery/sky65.webp" alt="A hidden illustration from my gallery">
 
 <a href="./profile/find-4.svg"><img width="320" src="./profile/find-4.svg" alt="Seashell · Reef collection · 5 of 9"></a>
 
