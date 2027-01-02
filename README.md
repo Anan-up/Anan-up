@@ -1,6 +1,6 @@
 <div align="center">
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan Island · Seasonal episode · Midnight in Winter"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/dusk.svg"><img width="100%" src="./profile/day.svg" alt="Anan Island · Seasonal episode · Morning in Winter"></picture>
 
 **[Repositories ↗](https://github.com/Anan-up?tab=repositories) · [Island map](#user-content-03-collection) · [Blog ↗](https://anan666.cn)**
 
@@ -53,7 +53,7 @@ Press a key and watch it light up. Try a few together to test shortcuts.
 
 <a href="https://game.anan666.cn/Keyboard-Test/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/room-night.svg"><img width="100%" src="./profile/room.svg" alt="A pixel studio with a keyboard, clock, fan and air conditioner. The gold spark marks Keyboard Test."></picture></a>
 
-<sub>Winter · Rain · Follow the gold spark to try Keyboard Test.</sub>
+<sub>Winter · Snow · Follow the gold spark to try Keyboard Test.</sub>
 
 <a href="https://game.anan666.cn/24-hour-clock/"><picture><source media="(prefers-color-scheme: dark)" srcset="./profile/cover-1-night.svg"><img width="100%" src="./profile/cover-1.svg" alt="24-Hour Clock · Open interactive demo"></picture></a>
 
@@ -159,9 +159,9 @@ No new public projects this month.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/city-night.svg"><img width="100%" src="./profile/city.svg" alt="2027 contribution city. Each building represents one month."></picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 1 of 1 / Reach three contributions today · 2 of 3 / Be active on three of seven days · 3 of 3"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="./profile/quests-night.svg"><img width="100%" src="./profile/quests.svg" alt="Make a contribution today · 0 of 1 / Reach three contributions today · 0 of 3 / Be active on three of seven days · 3 of 3"></picture>
 
-**Daily quests** · 2 of 3 complete
+**Daily quests** · 1 of 3 complete
 
 </details>
 
@@ -217,7 +217,7 @@ A repository may use more than one language.
 
 | Days on GitHub | Current streak | Longest streak |
 | :---: | :---: | :---: |
-| **516** | **7** | **7** |
+| **517** | **7** | **7** |
 
 <sub>Joined Aug 3, 2025. Streaks include today if active.</sub>
 
@@ -441,10 +441,10 @@ Miso drops a brass key in your hand. The pier has one light left.
 
 ![Profile views](https://komarev.com/ghpvc/?username=Anan-up&label=Profile+views&color=5279a7&style=flat-square)
 
-<sub>Winged Cat · Sprinting · 106 contributions in 7 days</sub>
+<sub>Winged Cat · Sprinting · 94 contributions in 7 days</sub>
 
 </div>
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./profile/shore-night.svg"><img width="100%" src="./profile/shore.svg" alt="Winged Cat at the shore · See you by the sea!"></picture>
 
-<!-- island-log {"xp":486,"hits":2,"date":"2027-01-01","monthKey":"2027-01","month":"Jan 2027","days":[2,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]} -->
+<!-- island-log {"xp":486,"hits":2,"date":"2027-01-02","monthKey":"2027-01","month":"Jan 2027","days":[2,0,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]} -->
